@@ -32,7 +32,6 @@ export function loadAppsScript(codePath: string, spreadsheet: FakeSpreadsheet, a
       getScriptProperties: () => ({
         getProperty: (k: string) => properties.get(k) ?? null,
         setProperty: (k: string, v: string) => void properties.set(k, v),
-        deleteProperty: (k: string) => void properties.delete(k),
       }),
     },
     ContentService: {

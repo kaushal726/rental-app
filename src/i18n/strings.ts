@@ -20,10 +20,7 @@ export interface Strings {
     paidUp: Text; noPhone: Text;
   };
   roomsList: { subtitle: Fn<[number, number]>; perMonth: Fn<[string]> };
-  viewOnly: {
-    badge: Text; viewerText: Text; title: Text; text: Text; create: Text; creating: Text; copy: Text; copied: Text; share: Text; shareMessage: Fn<[string]>;
-    turnOff: Text; turnedOff: Text; renewNote: Text; offConfirmTitle: Text; offConfirmMessage: Text;
-  };
+  viewOnly: { badge: Text; title: Text; textOff: Text; textOn: Text; turnOn: Text; turnOff: Text; turnedOn: Text; turnedOff: Text };
   newRoom: { add: Text; title: Text; added: Text };
   install: { title: Fn<[string]>; text: Text; button: Text; iosSteps: Text; installed: Text; installedText: Text; notNow: Text };
   quickBill: {
@@ -75,7 +72,7 @@ export interface Strings {
 export type ErrorCode =
   | "unknown" | "unknown_action" | "no_key" | "wrong_key" | "not_found" | "headers_changed" | "room_occupied" | "no_tenants"
   | "duplicate_month" | "invalid_month" | "invalid_number" | "invalid_status" | "invalid_due_day" | "required"
-  | "network" | "timeout" | "http" | "view_only";
+  | "network" | "timeout" | "http";
 
 export const en: Strings = {
   monthNames: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
@@ -94,13 +91,10 @@ export const en: Strings = {
   },
   roomsList: { subtitle: (o, t) => `${o} of ${t} occupied`, perMonth: (a) => `${a} / month` },
   viewOnly: {
-    badge: "View only", viewerText: "This phone can only view. Changes are made from the owner's phone.",
-    title: "View-only access", text: "Make a link for another phone. It will see everything here but can't change anything.",
-    create: "Make view-only link", creating: "Making link…", copy: "Copy link", copied: "Link copied", share: "Send on WhatsApp",
-    shareMessage: (link) => `Open this link to see our rent book (view only): ${link}`,
-    turnOff: "Turn off view-only access", turnedOff: "View-only access is off. Old links no longer work.",
-    renewNote: "Making a new link stops the old one.", offConfirmTitle: "Turn off view-only access?",
-    offConfirmMessage: "Phones using the view-only link will stop seeing the data.",
+    badge: "View only", title: "View only",
+    textOff: "Turn on to make this phone view-only: it shows everything, but nothing can be changed.",
+    textOn: "This phone is view-only. Turn it off to make changes.",
+    turnOn: "Turn on view only", turnOff: "Turn off view only", turnedOn: "This phone is now view-only", turnedOff: "Changes are allowed on this phone",
   },
   newRoom: { add: "Add room", title: "New room", added: "Room added" },
   install: {
@@ -132,7 +126,6 @@ export const en: Strings = {
     network: "Couldn't reach the Sheet. Check the internet and try again.",
     timeout: "The Sheet took too long to answer. Try again.",
     http: "The Sheet didn't answer. Try again.",
-    view_only: "This device can only view. Changes are made from the owner's phone.",
   },
   gate: {
     connectTitle: "Connect your Google Sheet", connectText: "Both values come from the Apps Script setup (see the README). They stay on this device only.",
@@ -216,13 +209,10 @@ export const hi: Strings = {
   },
   roomsList: { subtitle: (o, t) => `${t} में से ${o} भरे हैं`, perMonth: (a) => `${a} / महीना` },
   viewOnly: {
-    badge: "सिर्फ़ देखने के लिए", viewerText: "इस फ़ोन पर सिर्फ़ देख सकते हैं। बदलाव मालिक के फ़ोन से होंगे।",
-    title: "सिर्फ़ देखने वाला लिंक", text: "दूसरे फ़ोन के लिए लिंक बनाएँ। वह सब कुछ देख पाएगा, पर कुछ बदल नहीं पाएगा।",
-    create: "देखने वाला लिंक बनाएँ", creating: "लिंक बन रहा है…", copy: "लिंक कॉपी करें", copied: "लिंक कॉपी हो गया", share: "WhatsApp पर भेजें",
-    shareMessage: (link) => `किराये का हिसाब देखने के लिए यह लिंक खोलें (सिर्फ़ देखने के लिए): ${link}`,
-    turnOff: "देखने वाला लिंक बंद करें", turnedOff: "देखने वाला लिंक बंद हो गया। पुराने लिंक अब काम नहीं करेंगे।",
-    renewNote: "नया लिंक बनाने पर पुराना लिंक बंद हो जाएगा।", offConfirmTitle: "देखने वाला लिंक बंद करें?",
-    offConfirmMessage: "जिन फ़ोन पर यह लिंक है, वे डेटा नहीं देख पाएँगे।",
+    badge: "सिर्फ़ देखने के लिए", title: "सिर्फ़ देखने वाला मोड",
+    textOff: "चालू करने पर यह फ़ोन सब कुछ दिखाएगा, पर कुछ बदला नहीं जा सकेगा।",
+    textOn: "यह फ़ोन सिर्फ़ देखने के लिए है। बदलाव करने के लिए इसे बंद करें।",
+    turnOn: "सिर्फ़ देखने वाला मोड चालू करें", turnOff: "सिर्फ़ देखने वाला मोड बंद करें", turnedOn: "अब यह फ़ोन सिर्फ़ देखने के लिए है", turnedOff: "इस फ़ोन पर बदलाव फिर से हो सकते हैं",
   },
   newRoom: { add: "कमरा जोड़ें", title: "नया कमरा", added: "कमरा जुड़ गया" },
   install: {
@@ -254,7 +244,6 @@ export const hi: Strings = {
     network: "शीट से जुड़ नहीं सके। इंटरनेट देखें और फिर कोशिश करें।",
     timeout: "शीट ने जवाब देने में बहुत देर लगाई। फिर कोशिश करें।",
     http: "शीट ने जवाब नहीं दिया। फिर कोशिश करें।",
-    view_only: "इस फ़ोन पर सिर्फ़ देख सकते हैं। बदलाव मालिक के फ़ोन से होंगे।",
   },
   gate: {
     connectTitle: "अपनी Google शीट जोड़ें", connectText: "दोनों जानकारी Apps Script सेटअप से मिलेगी (README देखें)। ये सिर्फ़ इसी फ़ोन में रहेंगी।",

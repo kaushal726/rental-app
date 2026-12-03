@@ -61,45 +61,14 @@
   color: var(--ink-2);
 }
 
-.linkBox {
-  width: 100%;
-  min-height: 44px;
-  margin-bottom: 12px;
-  padding: 0 12px;
-  border: none;
-  border-radius: 12px;
-  background: var(--surface-sunken);
-  font-size: 13px;
-  color: var(--ink-2);
-}
 
-.whatsapp {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: var(--touch);
-  padding: 0 16px;
-  border-radius: 12px;
-  background: var(--whatsapp);
-  color: #fff;
-  font-size: 14.5px;
-  font-weight: 600;
-}
 
-.note {
-  margin: 10px 0 0;
-  font-size: 12.5px;
-  color: var(--ink-3);
-}
 
-.spaced {
-  margin-top: 14px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line-soft);
-}
 
 .viewBadge {
   display: inline-block;
+  margin-left: 8px;
+  vertical-align: middle;
   padding: 3px 10px;
   border-radius: 999px;
   background: var(--primary-soft);
@@ -108,6 +77,3 @@
   font-weight: 700;
 }
 
-.viewText {
-  margin: 8px 0 0;
-}

@@ -1,5 +1,5 @@
 /* Full-screen steps before the app: connect to the Sheet, then choose or enter the PIN. */
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { FiDatabase, FiLock } from "react-icons/fi";
 import { BUILT_IN_API_URL, connectionFromHash, isValidApiUrl, isValidKey, setConnection } from "../api/connection";
 import { useI18n } from "../i18n/language";
@@ -35,14 +35,6 @@ export function ConnectScreen() {
   const [url, setUrl] = useState(fromLink.url ?? BUILT_IN_API_URL ?? "");
   const [key, setKey] = useState(fromLink.key ?? "");
   const [tried, setTried] = useState(false);
-
-  // A setup link (e.g. a view-only link) carries the key: connect without asking.
-  useEffect(() => {
-    if (fromLink.key && isValidKey(fromLink.key) && isValidApiUrl(url)) {
-      history.replaceState(null, "", import.meta.env.BASE_URL);
-      setConnection({ url, key: fromLink.key });
-    }
-  }, []); // once, for the link that opened the app
 
   const submit = (e: FormEvent) => {
     e.preventDefault();

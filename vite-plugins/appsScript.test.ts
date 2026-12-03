@@ -144,37 +144,6 @@ describe("dev seed", () => {
   });
 });
 
-describe("view-only access", () => {
-  it("tells the owner their role and lets them create a view-only key", () => {
-    startRoomA();
-    const reply = call("createViewKey");
-    expect(reply).toMatchObject({ ok: true, role: "owner" });
-    expect(typeof reply.viewKey).toBe("string");
-    expect(reply.viewKey.length).toBeGreaterThan(20);
-  });
-
-  it("lets a view-only key load but never write", () => {
-    startRoomA();
-    const viewKey = call("createViewKey").viewKey;
-    const view = (action: string, payload: Record<string, unknown> = {}) => callScript(script, action, payload, viewKey);
-    expect(view("load")).toMatchObject({ ok: true, role: "viewer" });
-    expect(view("load").data.tenants).toHaveLength(1);
-    for (const action of ["saveRoom", "saveTenant", "saveBill", "saveBills", "deleteBill", "startStay", "moveToHistory", "createViewKey", "removeViewKey"]) {
-      expect(view(action, { bill: bill({}), bills: [bill({})] })).toMatchObject({ ok: false, code: "view_only" });
-    }
-    expect(ok("load").bills).toEqual([]);
-  });
-
-  it("stops the old view-only key when a new one is made or access is turned off", () => {
-    const first = call("createViewKey").viewKey;
-    const second = call("createViewKey").viewKey;
-    expect(callScript(script, "load", {}, first)).toMatchObject({ ok: false, code: "wrong_key" });
-    expect(callScript(script, "load", {}, second).ok).toBe(true);
-    ok("removeViewKey");
-    expect(callScript(script, "load", {}, second)).toMatchObject({ ok: false, code: "wrong_key" });
-  });
-});
-
 describe("saveBills", () => {
   it("saves several bills in one call", () => {
     startRoomA();

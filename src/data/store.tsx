@@ -8,8 +8,9 @@
  * guess is dropped and the error is thrown to the caller.
  */
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { callApi, errorCode, type Action, type ApiReply, type Role } from "../api/client";
+import { callApi, errorCode, type Action, type ApiReply } from "../api/client";
 import type { Connection } from "../api/connection";
+import { useViewOnly } from "../app/viewOnly";
 import { clearCachedData, readCachedData, writeCachedData } from "./cache";
 import type { RentalData } from "./types";
 
@@ -23,7 +24,6 @@ type WriteAction = Exclude<Action, { action: "load" }>;
 
 interface Store {
   state: LoadState;
-  role: Role;
   /** A background refresh or save is in flight. */
   syncing: boolean;
   reload: () => void;
@@ -36,7 +36,6 @@ const StoreContext = createContext<Store | null>(null);
 export function StoreProvider({ connection, children }: { connection: Connection; children: ReactNode }) {
   const cached = useMemo(() => readCachedData(connection.url), [connection.url]);
   const [server, setServer] = useState<RentalData | null>(cached?.data ?? null);
-  const [role, setRole] = useState<Role>(cached?.role ?? "owner");
   const [loadError, setLoadError] = useState<string | null>(null);
   const [pending, setPending] = useState<{ id: number; apply: Change }[]>([]);
   const [inFlight, setInFlight] = useState(0);
@@ -46,9 +45,8 @@ export function StoreProvider({ connection, children }: { connection: Connection
 
   const accept = useCallback((reply: ApiReply) => {
     setServer(reply.data);
-    setRole(reply.role);
     setLoadError(null);
-    writeCachedData(connection.url, reply.data, reply.role);
+    writeCachedData(connection.url, reply.data);
   }, [connection.url]);
 
   useEffect(() => {
@@ -98,7 +96,7 @@ export function StoreProvider({ connection, children }: { connection: Connection
     return { status: "loading" };
   }, [server, pending, loadError]);
 
-  const value = useMemo(() => ({ state, role, syncing: inFlight > 0, reload, run }), [state, role, inFlight, reload, run]);
+  const value = useMemo(() => ({ state, syncing: inFlight > 0, reload, run }), [state, inFlight, reload, run]);
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }
 
@@ -108,7 +106,7 @@ export function useStore(): Store {
   return store;
 }
 
-/** True on the owner's devices; view-only devices can't change anything. */
+/** False while this phone's "View only" switch (Settings) is on. */
 export function useCanEdit(): boolean {
-  return useStore().role === "owner";
+  return !useViewOnly();
 }

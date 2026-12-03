@@ -1,13 +1,11 @@
 /* The last data the Sheet sent, kept on this device so the app opens instantly.
  * Tied to the Sheet's URL; cleared when the device disconnects or loses access. */
-import type { Role } from "../api/client";
 import type { RentalData } from "./types";
 
 const CACHE_KEY = "rental_app_cache_v1";
 
 interface Cached {
   url: string;
-  role: Role;
   data: RentalData;
 }
 
@@ -21,9 +19,9 @@ export function readCachedData(url: string): Cached | null {
   }
 }
 
-export function writeCachedData(url: string, data: RentalData, role: Role): void {
+export function writeCachedData(url: string, data: RentalData): void {
   try {
-    localStorage.setItem(CACHE_KEY, JSON.stringify({ url, role, data }));
+    localStorage.setItem(CACHE_KEY, JSON.stringify({ url, data }));
   } catch {
     // Storage full or blocked: the app just loads from the Sheet next time.
   }

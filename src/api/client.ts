@@ -1,5 +1,5 @@
-/* Talks to apps-script/Code.gs. Every action returns the full, fresh data set and the
- * caller's role, so the app never drifts from the Sheet. POST with a text/plain body: a
+/* Talks to apps-script/Code.gs. Every action returns the full, fresh data set, so the app
+ * never drifts from the Sheet. POST with a text/plain body: a
  * "simple" request, which Apps Script accepts without a CORS preflight.
  * Errors carry a code (not text), so the screen can show them in the chosen language.
  */
@@ -7,9 +7,6 @@ import type { Bill, RentalData, Room, Stay, Tenant, TenantDraft } from "../data/
 import type { Connection } from "./connection";
 
 const TIMEOUT_MS = 30000;
-
-/** "owner" can change things; "viewer" (a view-only device) can only look. */
-export type Role = "owner" | "viewer";
 
 export type Action =
   | { action: "load" }
@@ -19,15 +16,10 @@ export type Action =
   | { action: "saveBills"; bills: Partial<Bill>[] }
   | { action: "deleteBill"; billId: string }
   | { action: "startStay"; stay: Pick<Stay, "RoomId" | "Due day" | "Start month">; tenants: TenantDraft[] }
-  | { action: "moveToHistory"; stayId: string; endMonth: string }
-  | { action: "createViewKey" }
-  | { action: "removeViewKey" };
+  | { action: "moveToHistory"; stayId: string; endMonth: string };
 
 export interface ApiReply {
   data: RentalData;
-  role: Role;
-  /** Only from createViewKey. */
-  viewKey?: string;
 }
 
 export class ApiError extends Error {
@@ -45,8 +37,6 @@ interface RawReply {
   ok: boolean;
   code?: string;
   data?: RentalData;
-  role?: Role;
-  viewKey?: string;
 }
 
 export async function callApi(connection: Connection, body: Action): Promise<ApiReply> {
@@ -70,6 +60,5 @@ export async function callApi(connection: Connection, body: Action): Promise<Api
     window.clearTimeout(timer);
   }
   if (!reply.ok || !reply.data) throw new ApiError(reply.code || "unknown");
-  // Scripts deployed before view-only access existed send no role: they only had one key.
-  return { data: reply.data, role: reply.role ?? "owner", viewKey: reply.viewKey };
+  return { data: reply.data };
 }
