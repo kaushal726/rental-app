@@ -20,6 +20,11 @@ export interface Strings {
     paidUp: Text; noPhone: Text;
   };
   roomsList: { subtitle: Fn<[number, number]>; perMonth: Fn<[string]> };
+  viewOnly: {
+    badge: Text; viewerText: Text; title: Text; text: Text; create: Text; creating: Text; copy: Text; copied: Text; share: Text; shareMessage: Fn<[string]>;
+    turnOff: Text; turnedOff: Text; renewNote: Text; offConfirmTitle: Text; offConfirmMessage: Text;
+  };
+  newRoom: { add: Text; title: Text; added: Text };
   install: { title: Fn<[string]>; text: Text; button: Text; iosSteps: Text; installed: Text; installedText: Text; notNow: Text };
   quickBill: {
     readingLabel: Text; lastReading: Fn<[number]>; noLastReading: Text; calc: Fn<[number, string, string]>; receivedQ: Text;
@@ -29,7 +34,7 @@ export interface Strings {
   errors: Record<ErrorCode, Text>;
   gate: {
     connectTitle: Text; connectText: Text; keyOnlyText: Text; urlLabel: Text; urlError: Text; keyLabel: Text; keyError: Text; connect: Text;
-    chooseTitle: Text; chooseText: Text; enterTitle: Text; enterText: Text; pinLabel: Text; pinAgain: Text;
+    chooseTitle: Text; enterTitle: Text; enterText: Text; pinLabel: Text; pinAgain: Text;
     pinDigits: Fn<[number]>; pinMismatch: Text; wrongPin: Text; savePin: Text; unlock: Text; forgotPin: Text;
   };
   payment: Record<PaymentStatus, Text>;
@@ -61,7 +66,7 @@ export interface Strings {
   roomSettings: { title: Text; roomName: Text; electricRate: Text; dueDay: Text; notes: Text; saved: Text };
   history: { emptyTitle: Text; emptyText: Text; range: Fn<[string, string]>; billsCount: Fn<[number]>; notFound: Text; readOnly: Text };
   settings: {
-    language: Text; security: Text; lockNow: Text; connection: Text; connected: Text; disconnect: Text;
+    language: Text; security: Text; lockNow: Text; pinOffText: Text; pinOnText: Text; setPin: Text; removePin: Text; pinSet: Text; pinRemoved: Text; connection: Text; connected: Text; disconnect: Text;
     disconnectTitle: Text; disconnectMessage: Text; openSheet: Text; reload: Text; reloaded: Text;
   };
   validation: { required: Text; number: Text; dueDay: Text; month: Text };
@@ -70,7 +75,7 @@ export interface Strings {
 export type ErrorCode =
   | "unknown" | "unknown_action" | "no_key" | "wrong_key" | "not_found" | "headers_changed" | "room_occupied" | "no_tenants"
   | "duplicate_month" | "invalid_month" | "invalid_number" | "invalid_status" | "invalid_due_day" | "required"
-  | "network" | "timeout" | "http";
+  | "network" | "timeout" | "http" | "view_only";
 
 export const en: Strings = {
   monthNames: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
@@ -88,6 +93,16 @@ export const en: Strings = {
     received: "Marked as received", paidUp: "Paid", noPhone: "No phone number saved",
   },
   roomsList: { subtitle: (o, t) => `${o} of ${t} occupied`, perMonth: (a) => `${a} / month` },
+  viewOnly: {
+    badge: "View only", viewerText: "This phone can only view. Changes are made from the owner's phone.",
+    title: "View-only access", text: "Make a link for another phone. It will see everything here but can't change anything.",
+    create: "Make view-only link", creating: "Making link…", copy: "Copy link", copied: "Link copied", share: "Send on WhatsApp",
+    shareMessage: (link) => `Open this link to see our rent book (view only): ${link}`,
+    turnOff: "Turn off view-only access", turnedOff: "View-only access is off. Old links no longer work.",
+    renewNote: "Making a new link stops the old one.", offConfirmTitle: "Turn off view-only access?",
+    offConfirmMessage: "Phones using the view-only link will stop seeing the data.",
+  },
+  newRoom: { add: "Add room", title: "New room", added: "Room added" },
   install: {
     title: (name) => `Install ${name}`, text: "Opens from your home screen like an app, full screen.", button: "Install",
     iosSteps: "In Safari, tap Share, then 'Add to Home Screen'.", installed: "App installed", installedText: "You're using the installed app.", notNow: "Not now",
@@ -117,12 +132,13 @@ export const en: Strings = {
     network: "Couldn't reach the Sheet. Check the internet and try again.",
     timeout: "The Sheet took too long to answer. Try again.",
     http: "The Sheet didn't answer. Try again.",
+    view_only: "This device can only view. Changes are made from the owner's phone.",
   },
   gate: {
     connectTitle: "Connect your Google Sheet", connectText: "Both values come from the Apps Script setup (see the README). They stay on this device only.",
     keyOnlyText: "Enter the access key from the Apps Script editor. You only do this once on this device.",
     urlLabel: "Web app URL", urlError: "Paste the web app URL that ends in /exec", keyLabel: "Access key", keyError: "Paste the access key from the Apps Script editor", connect: "Connect",
-    chooseTitle: "Choose a PIN", chooseText: "Asked each time the app opens on this device, to keep tenant details private.",
+    chooseTitle: "Choose a PIN",
     enterTitle: "Enter your PIN", enterText: "Tenant details are locked.", pinLabel: "PIN", pinAgain: "PIN again",
     pinDigits: (n) => `Enter ${n} digits`, pinMismatch: "The two PINs don't match", wrongPin: "Wrong PIN", savePin: "Save PIN", unlock: "Unlock",
     forgotPin: "Forgot PIN? Reconnect with the access key",
@@ -133,7 +149,7 @@ export const en: Strings = {
     totalDue: "Still to collect", nothingDue: "Everything is paid", thisMonth: (m) => `${m} bills`, occupied: (o, t) => `${o} of ${t} rooms occupied`,
     missingBills: (n) => (n === 1 ? "1 room has no bill for this month" : `${n} rooms have no bill for this month`),
     noBillYet: (m) => `No bill for ${m} yet`, vacantText: "No tenants right now", addTenants: "Add tenants", dueAmount: (a) => `${a} due`, settled: "Paid up",
-    emptyTitle: "No rooms yet", emptyText: "Add rooms in the Rooms tab of your Google Sheet, then reload.",
+    emptyTitle: "No rooms yet", emptyText: "Add your first room to start.",
   },
   room: {
     statRent: "Rent", statRate: "Per unit", statDue: "Due date", dueValue: (d) => `Day ${d}`, addMonthBill: (m) => `Add ${m} bill`,
@@ -175,7 +191,8 @@ export const en: Strings = {
     range: (a, b) => `${a} – ${b}`, billsCount: (n) => (n === 1 ? "1 bill" : `${n} bills`), notFound: "This stay isn't in History.", readOnly: "Past stay: read only",
   },
   settings: {
-    language: "Language", security: "Security", lockNow: "Lock now", connection: "Google Sheet", connected: "Connected", disconnect: "Disconnect this device",
+    language: "Language", security: "PIN lock", lockNow: "Lock now", pinOffText: "Off. The app opens without a PIN on this device.",
+    pinOnText: "On. The PIN is asked when the app opens.", setPin: "Set a PIN", removePin: "Turn off PIN", pinSet: "PIN turned on", pinRemoved: "PIN turned off", connection: "Google Sheet", connected: "Connected", disconnect: "Disconnect this device",
     disconnectTitle: "Disconnect this device?", disconnectMessage: "Your data stays in the Sheet. You'll need the web app URL and access key to connect again.",
     openSheet: "Open the Sheet", reload: "Reload data", reloaded: "Data reloaded",
   },
@@ -198,6 +215,16 @@ export const hi: Strings = {
     received: "जमा हो गया", paidUp: "जमा", noPhone: "फ़ोन नंबर सेव नहीं है",
   },
   roomsList: { subtitle: (o, t) => `${t} में से ${o} भरे हैं`, perMonth: (a) => `${a} / महीना` },
+  viewOnly: {
+    badge: "सिर्फ़ देखने के लिए", viewerText: "इस फ़ोन पर सिर्फ़ देख सकते हैं। बदलाव मालिक के फ़ोन से होंगे।",
+    title: "सिर्फ़ देखने वाला लिंक", text: "दूसरे फ़ोन के लिए लिंक बनाएँ। वह सब कुछ देख पाएगा, पर कुछ बदल नहीं पाएगा।",
+    create: "देखने वाला लिंक बनाएँ", creating: "लिंक बन रहा है…", copy: "लिंक कॉपी करें", copied: "लिंक कॉपी हो गया", share: "WhatsApp पर भेजें",
+    shareMessage: (link) => `किराये का हिसाब देखने के लिए यह लिंक खोलें (सिर्फ़ देखने के लिए): ${link}`,
+    turnOff: "देखने वाला लिंक बंद करें", turnedOff: "देखने वाला लिंक बंद हो गया। पुराने लिंक अब काम नहीं करेंगे।",
+    renewNote: "नया लिंक बनाने पर पुराना लिंक बंद हो जाएगा।", offConfirmTitle: "देखने वाला लिंक बंद करें?",
+    offConfirmMessage: "जिन फ़ोन पर यह लिंक है, वे डेटा नहीं देख पाएँगे।",
+  },
+  newRoom: { add: "कमरा जोड़ें", title: "नया कमरा", added: "कमरा जुड़ गया" },
   install: {
     title: (name) => `${name} इंस्टॉल करें`, text: "होम स्क्रीन से ऐप की तरह, पूरी स्क्रीन पर खुलेगा।", button: "इंस्टॉल",
     iosSteps: "Safari में Share दबाएँ, फिर 'Add to Home Screen'।", installed: "ऐप इंस्टॉल है", installedText: "आप इंस्टॉल किया हुआ ऐप चला रहे हैं।", notNow: "अभी नहीं",
@@ -227,12 +254,13 @@ export const hi: Strings = {
     network: "शीट से जुड़ नहीं सके। इंटरनेट देखें और फिर कोशिश करें।",
     timeout: "शीट ने जवाब देने में बहुत देर लगाई। फिर कोशिश करें।",
     http: "शीट ने जवाब नहीं दिया। फिर कोशिश करें।",
+    view_only: "इस फ़ोन पर सिर्फ़ देख सकते हैं। बदलाव मालिक के फ़ोन से होंगे।",
   },
   gate: {
     connectTitle: "अपनी Google शीट जोड़ें", connectText: "दोनों जानकारी Apps Script सेटअप से मिलेगी (README देखें)। ये सिर्फ़ इसी फ़ोन में रहेंगी।",
     keyOnlyText: "Apps Script एडिटर वाली एक्सेस की डालें। इस फ़ोन पर यह सिर्फ़ एक बार करना है।",
     urlLabel: "वेब ऐप URL", urlError: "/exec पर खत्म होने वाला वेब ऐप URL डालें", keyLabel: "एक्सेस की", keyError: "Apps Script एडिटर वाली एक्सेस की डालें", connect: "जोड़ें",
-    chooseTitle: "PIN चुनें", chooseText: "इस फ़ोन पर ऐप खोलते समय हर बार पूछा जाएगा, ताकि किरायेदारों की जानकारी सुरक्षित रहे।",
+    chooseTitle: "PIN चुनें",
     enterTitle: "अपना PIN डालें", enterText: "किरायेदारों की जानकारी लॉक है।", pinLabel: "PIN", pinAgain: "PIN दोबारा",
     pinDigits: (n) => `${n} अंक डालें`, pinMismatch: "दोनों PIN एक जैसे नहीं हैं", wrongPin: "गलत PIN", savePin: "PIN सेव करें", unlock: "खोलें",
     forgotPin: "PIN भूल गए? एक्सेस की से फिर से जोड़ें",
@@ -243,7 +271,7 @@ export const hi: Strings = {
     totalDue: "वसूलना बाकी", nothingDue: "सब जमा हो गया", thisMonth: (m) => `${m} के बिल`, occupied: (o, t) => `${t} में से ${o} कमरे भरे हैं`,
     missingBills: (n) => `${n} कमरों का इस महीने का बिल नहीं बना`,
     noBillYet: (m) => `${m} का बिल अभी नहीं बना`, vacantText: "अभी कोई किरायेदार नहीं", addTenants: "किरायेदार जोड़ें", dueAmount: (a) => `${a} बाकी`, settled: "सब जमा",
-    emptyTitle: "अभी कोई कमरा नहीं", emptyText: "Google शीट के Rooms टैब में कमरे जोड़ें, फिर रीलोड करें।",
+    emptyTitle: "अभी कोई कमरा नहीं", emptyText: "शुरू करने के लिए पहला कमरा जोड़ें।",
   },
   room: {
     statRent: "किराया", statRate: "प्रति यूनिट", statDue: "तारीख", dueValue: (d) => `${d} तारीख`, addMonthBill: (m) => `${m} का बिल बनाएँ`,
@@ -285,7 +313,8 @@ export const hi: Strings = {
     range: (a, b) => `${a} – ${b}`, billsCount: (n) => `${n} बिल`, notFound: "यह रिकॉर्ड पुराने किरायेदारों में नहीं है।", readOnly: "पुराना रिकॉर्ड: सिर्फ़ देखने के लिए",
   },
   settings: {
-    language: "भाषा", security: "सुरक्षा", lockNow: "अभी लॉक करें", connection: "Google शीट", connected: "जुड़ा हुआ है", disconnect: "इस फ़ोन से हटाएँ",
+    language: "भाषा", security: "PIN लॉक", lockNow: "अभी लॉक करें", pinOffText: "बंद है। इस फ़ोन पर ऐप बिना PIN के खुलता है।",
+    pinOnText: "चालू है। ऐप खोलते समय PIN पूछा जाएगा।", setPin: "PIN लगाएँ", removePin: "PIN हटाएँ", pinSet: "PIN चालू हो गया", pinRemoved: "PIN हटा दिया", connection: "Google शीट", connected: "जुड़ा हुआ है", disconnect: "इस फ़ोन से हटाएँ",
     disconnectTitle: "इस फ़ोन से हटाएँ?", disconnectMessage: "आपका डेटा शीट में ही रहेगा। फिर से जोड़ने के लिए वेब ऐप URL और एक्सेस की चाहिए होगी।",
     openSheet: "शीट खोलें", reload: "डेटा रीलोड करें", reloaded: "डेटा रीलोड हो गया",
   },

@@ -1,11 +1,12 @@
 /* "Received": marks every Due part of the given bills as Paid (see paidVersion), after a
- * receipt-style confirmation listing what is being marked. Bills are saved one by one;
- * the Sheet's reply after each keeps the screen true even if a later one fails. */
+ * receipt-style confirmation listing what is being marked. The screen updates at once;
+ * all bills are saved in one call in the background. */
 import { useState } from "react";
 import { errorCode } from "../../api/client";
 import { amountDue, billAmounts, paidVersion } from "../../data/billing";
+import { withBillsPaid } from "../../data/changes";
 import { useStore } from "../../data/store";
-import type { Bill } from "../../data/types";
+import type { Bill, RentalData } from "../../data/types";
 import { useI18n } from "../../i18n/language";
 import { formatMoney } from "../../lib/format";
 import { useConfirm, type ConfirmLine } from "../../ui/Confirm";
@@ -43,15 +44,18 @@ export function useMarkReceived() {
       confirmLabel: t.home.confirmYes,
     });
     if (!ok) return;
+    // Shows as received at once; one call saves every bill in the background.
     setBusyId(key);
-    try {
-      for (const bill of due) await run({ action: "saveBill", bill: paidVersion(bill) });
-      toast(t.home.received);
-    } catch (err) {
-      toast(error(errorCode(err)), { tone: "error" });
-    } finally {
-      setBusyId(null);
-    }
+    toast(t.home.received);
+    const apply = (data: RentalData) => withBillsPaid(data, due);
+    run({ action: "saveBills", bills: due.map(paidVersion) }, apply)
+      .catch(async (err: unknown) => {
+        // A Sheet script from before batch saving: save the bills one by one instead.
+        if (errorCode(err) !== "unknown_action") throw err;
+        for (const bill of due) await run({ action: "saveBill", bill: paidVersion(bill) }, apply);
+      })
+      .catch((err: unknown) => toast(error(errorCode(err)), { tone: "error" }))
+      .finally(() => setBusyId(null));
   };
 
   return { markReceived, busyId };

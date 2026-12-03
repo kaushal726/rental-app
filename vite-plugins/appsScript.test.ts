@@ -143,3 +143,49 @@ describe("dev seed", () => {
     expect(data.historyStays).toHaveLength(1);
   });
 });
+
+describe("view-only access", () => {
+  it("tells the owner their role and lets them create a view-only key", () => {
+    startRoomA();
+    const reply = call("createViewKey");
+    expect(reply).toMatchObject({ ok: true, role: "owner" });
+    expect(typeof reply.viewKey).toBe("string");
+    expect(reply.viewKey.length).toBeGreaterThan(20);
+  });
+
+  it("lets a view-only key load but never write", () => {
+    startRoomA();
+    const viewKey = call("createViewKey").viewKey;
+    const view = (action: string, payload: Record<string, unknown> = {}) => callScript(script, action, payload, viewKey);
+    expect(view("load")).toMatchObject({ ok: true, role: "viewer" });
+    expect(view("load").data.tenants).toHaveLength(1);
+    for (const action of ["saveRoom", "saveTenant", "saveBill", "saveBills", "deleteBill", "startStay", "moveToHistory", "createViewKey", "removeViewKey"]) {
+      expect(view(action, { bill: bill({}), bills: [bill({})] })).toMatchObject({ ok: false, code: "view_only" });
+    }
+    expect(ok("load").bills).toEqual([]);
+  });
+
+  it("stops the old view-only key when a new one is made or access is turned off", () => {
+    const first = call("createViewKey").viewKey;
+    const second = call("createViewKey").viewKey;
+    expect(callScript(script, "load", {}, first)).toMatchObject({ ok: false, code: "wrong_key" });
+    expect(callScript(script, "load", {}, second).ok).toBe(true);
+    ok("removeViewKey");
+    expect(callScript(script, "load", {}, second)).toMatchObject({ ok: false, code: "wrong_key" });
+  });
+});
+
+describe("saveBills", () => {
+  it("saves several bills in one call", () => {
+    startRoomA();
+    ok("saveBill", { bill: bill({ "Rent status": "Due" }) });
+    ok("saveBill", { bill: bill({ Month: "2026-12", "Rent status": "Due" }) });
+    const data = ok("saveBills", { bills: [bill({ BillId: "B1", "Rent status": "Paid" }), bill({ BillId: "B2", Month: "2026-12", "Rent status": "Paid" })] });
+    expect(data.bills.map((b: { "Rent status": string }) => b["Rent status"])).toEqual(["Paid", "Paid"]);
+  });
+
+  it("adds a new room without tenants as vacant", () => {
+    const data = ok("saveRoom", { room: { Room: "New Room", "Electric rate": 8, "Due day": 5, Notes: "" } });
+    expect(data.rooms[0]).toMatchObject({ RoomId: "R1", Room: "New Room", Status: "Vacant" });
+  });
+});

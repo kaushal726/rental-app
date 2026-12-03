@@ -5,6 +5,7 @@
  * #fragment, which browsers never send to any server.
  */
 import { useSyncExternalStore } from "react";
+import { clearCachedData } from "../data/cache";
 
 export interface Connection {
   url: string;
@@ -57,6 +58,8 @@ export function getConnection(): Connection | null {
 }
 
 export function setConnection(connection: Connection | null): void {
+  // A different (or no) connection must never show the previous one's data.
+  clearCachedData();
   try {
     if (connection) localStorage.setItem(STORAGE_KEY, JSON.stringify({ url: connection.url.trim(), key: connection.key.trim() }));
     else localStorage.removeItem(STORAGE_KEY);

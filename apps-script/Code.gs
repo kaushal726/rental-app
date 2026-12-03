@@ -6,8 +6,9 @@
  * In the bill tabs, Units, Electric charge and Total are row formulas the script writes;
  * every other column is plain data.
  *
- * Every request must carry the access key stored in Script Properties (ACCESS_KEY):
- * the sheet holds Aadhaar and phone numbers, so the web-app URL alone must not be enough.
+ * Every request must carry a key stored in Script Properties: ACCESS_KEY (owner: can do
+ * everything) or VIEW_KEY (view-only devices: can only load). The sheet holds Aadhaar and
+ * phone numbers, so the web-app URL alone must not be enough.
  * Setup: see README.md, "Google Sheet backend".
  */
 
@@ -48,6 +49,9 @@ const PAYMENT_STATUSES = ["Paid", "Due", "N/A"];
 const ROOM_STATUSES = ["Occupied", "Vacant"];
 
 const ACCESS_KEY_PROPERTY = "ACCESS_KEY";
+const VIEW_KEY_PROPERTY = "VIEW_KEY";
+/** The only actions a view-only key may call. */
+const READ_ONLY_ACTIONS = ["load"];
 const LOCK_WAIT_MS = 30000;
 const MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -57,25 +61,30 @@ const TEXT_PREFIX = "'";
 
 function doPost(e) {
   return respond_(() => {
+    resetCache_();
     const body = JSON.parse(e.postData.contents);
-    checkAccessKey_(body.key);
+    const role = roleFor_(body.key);
     const handler = ACTIONS[body.action];
     if (!handler) fail_("unknown_action", "Unknown action");
+    if (role !== "owner" && READ_ONLY_ACTIONS.indexOf(body.action) < 0) fail_("view_only", "This device can only view");
     return withLock_(() => {
-      handler(body);
-      return {data: load_()};
+      const extra = handler(body);
+      return Object.assign({role: role, data: load_()}, extra || {});
     });
   });
 }
 
 const ACTIONS = {
   load: () => {},
-  saveRoom: body => saveRoom_(body.room || {}),
-  saveTenant: body => saveTenant_(body.tenant || {}),
-  saveBill: body => saveBill_(body.bill || {}),
-  deleteBill: body => deleteBill_(String(body.billId || "")),
-  startStay: body => startStay_(body.stay || {}, body.tenants || []),
-  moveToHistory: body => moveToHistory_(String(body.stayId || ""), String(body.endMonth || "")),
+  saveRoom: body => void saveRoom_(body.room || {}),
+  saveTenant: body => void saveTenant_(body.tenant || {}),
+  saveBill: body => void saveBill_(body.bill || {}),
+  saveBills: body => void (body.bills || []).forEach(bill => saveBill_(bill || {})),
+  createViewKey: () => ({viewKey: newViewKey_()}),
+  removeViewKey: () => void PropertiesService.getScriptProperties().deleteProperty(VIEW_KEY_PROPERTY),
+  deleteBill: body => void deleteBill_(String(body.billId || "")),
+  startStay: body => void startStay_(body.stay || {}, body.tenants || []),
+  moveToHistory: body => void moveToHistory_(String(body.stayId || ""), String(body.endMonth || "")),
 };
 
 function respond_(handler) {
@@ -105,10 +114,35 @@ function withLock_(fn) {
   }
 }
 
-function checkAccessKey_(given) {
-  const expected = PropertiesService.getScriptProperties().getProperty(ACCESS_KEY_PROPERTY);
-  if (!expected) fail_("no_key", "Access key not set up yet. Run createAccessKey in the Apps Script editor.");
-  if (typeof given !== "string" || given !== expected) fail_("wrong_key", "Wrong access key");
+/** "owner" for the access key, "viewer" for the view-only key; anything else fails. */
+function roleFor_(given) {
+  const props = PropertiesService.getScriptProperties();
+  const owner = props.getProperty(ACCESS_KEY_PROPERTY);
+  if (!owner) fail_("no_key", "Access key not set up yet. Run createAccessKey in the Apps Script editor.");
+  if (typeof given !== "string" || !given) fail_("wrong_key", "Wrong access key");
+  if (given === owner) return "owner";
+  const viewer = props.getProperty(VIEW_KEY_PROPERTY);
+  if (viewer && given === viewer) return "viewer";
+  fail_("wrong_key", "Wrong access key");
+}
+
+/** A fresh view-only key; the previous one stops working. */
+function newViewKey_() {
+  const key = Utilities.getUuid().replace(/-/g, "") + Utilities.getUuid().replace(/-/g, "");
+  PropertiesService.getScriptProperties().setProperty(VIEW_KEY_PROPERTY, key);
+  return key;
+}
+
+/* ---------- per-request cache: each tab is read from the Sheet at most once per call ---------- */
+
+let CACHE_ = {};
+
+function resetCache_() {
+  CACHE_ = {};
+}
+
+function forgetTab_(tab) {
+  delete CACHE_[tab];
 }
 
 /* ---------- setup (run by hand from the Apps Script editor) ---------- */
@@ -131,6 +165,11 @@ function load_() {
 
 /** Rows of a tab as {rowNumber, record}; derived bill columns are left out (the app computes them). */
 function readTab_(tab) {
+  if (!CACHE_[tab]) CACHE_[tab] = readTabFromSheet_(tab);
+  return CACHE_[tab];
+}
+
+function readTabFromSheet_(tab) {
   const sheet = sheetFor_(tab);
   const headers = headersOf_(sheet, tab);
   const lastRow = sheet.getLastRow();
@@ -199,8 +238,7 @@ function saveBill_(input) {
 }
 
 function deleteBill_(billId) {
-  const row = findRow_("bills", billId);
-  sheetFor_("bills").deleteRow(row.rowNumber);
+  deleteRows_("bills", [findRow_("bills", billId).rowNumber]);
 }
 
 function startStay_(stayInput, tenantInputs) {
@@ -280,6 +318,7 @@ function appendRecords_(tab, records) {
 }
 
 function writeRecords_(tab, startRow, records) {
+  forgetTab_(tab);
   const sheet = sheetFor_(tab);
   const headers = headersOf_(sheet, tab);
   const range = sheet.getRange(startRow, 1, records.length, headers.length);
@@ -294,6 +333,7 @@ function writeRecords_(tab, startRow, records) {
 
 /** Deletes rows bottom-up so earlier row numbers stay valid. */
 function deleteRows_(tab, rowNumbers) {
+  forgetTab_(tab);
   const sheet = sheetFor_(tab);
   rowNumbers.slice().sort((a, b) => b - a).forEach(n => sheet.deleteRow(n));
 }

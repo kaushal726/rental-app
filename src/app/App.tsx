@@ -36,7 +36,7 @@ function Gates() {
     if (connection && route.name === "connect") history.replaceState(null, "", href({ name: "home" }));
   }, [connection, route.name]);
   if (!connection) return <ConnectScreen />;
-  if (pin !== "unlocked") return <PinScreen mode={pin} />;
+  if (pin === "locked") return <PinScreen />;
   return (
     <StoreProvider connection={connection}>
       <Screen route={route.name === "connect" ? { name: "home" } : route} />

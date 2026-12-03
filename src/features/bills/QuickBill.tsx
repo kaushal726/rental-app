@@ -5,6 +5,7 @@
 import { useState, type FormEvent } from "react";
 import { FiFilePlus } from "react-icons/fi";
 import { billAmounts, nextBillDefaults } from "../../data/billing";
+import { withBill } from "../../data/changes";
 import type { Bill, Room } from "../../data/types";
 import { useI18n } from "../../i18n/language";
 import { formatMoney, parseNumberInput } from "../../lib/format";
@@ -37,13 +38,11 @@ export function QuickBill({ stayId, room, stayBills, onFullForm }: QuickBillProp
     if (value !== null && !(Number.isFinite(value) && value >= 0)) return setError(t.validation.number);
     // Without a rent from an earlier bill there is nothing to copy: use the full form.
     if (next.Rent === null) return onFullForm();
-    const ok = await save({
-      action: "saveBill",
-      bill: {
-        StayId: stayId, Month: next.Month, Rent: next.Rent, "Meter reading": value, "Previous reading": next["Previous reading"],
-        Rate: next.Rate, "Rent status": "Due", "Electric status": next["Previous reading"] === null ? "N/A" : "Due", Note: "",
-      },
-    }, t.quickBill.generated(month(next.Month), formatMoney(total)));
+    const bill = {
+      StayId: stayId, Month: next.Month, Rent: next.Rent, "Meter reading": value, "Previous reading": next["Previous reading"],
+      Rate: next.Rate, "Rent status": "Due" as const, "Electric status": next["Previous reading"] === null ? ("N/A" as const) : ("Due" as const), Note: "",
+    };
+    const ok = await save({ action: "saveBill", bill }, t.quickBill.generated(month(next.Month), formatMoney(total)), (data) => withBill(data, bill));
     if (ok) setReading("");
   };
 

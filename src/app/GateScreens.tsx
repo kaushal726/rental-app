@@ -1,5 +1,5 @@
 /* Full-screen steps before the app: connect to the Sheet, then choose or enter the PIN. */
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { FiDatabase, FiLock } from "react-icons/fi";
 import { BUILT_IN_API_URL, connectionFromHash, isValidApiUrl, isValidKey, setConnection } from "../api/connection";
 import { useI18n } from "../i18n/language";
@@ -36,6 +36,14 @@ export function ConnectScreen() {
   const [key, setKey] = useState(fromLink.key ?? "");
   const [tried, setTried] = useState(false);
 
+  // A setup link (e.g. a view-only link) carries the key: connect without asking.
+  useEffect(() => {
+    if (fromLink.key && isValidKey(fromLink.key) && isValidApiUrl(url)) {
+      history.replaceState(null, "", import.meta.env.BASE_URL);
+      setConnection({ url, key: fromLink.key });
+    }
+  }, []); // once, for the link that opened the app
+
   const submit = (e: FormEvent) => {
     e.preventDefault();
     setTried(true);
@@ -59,10 +67,10 @@ export function ConnectScreen() {
   );
 }
 
-export function PinScreen({ mode }: { mode: "choose" | "locked" }) {
+/** Lock screen, shown only when a PIN has been turned on in Settings. */
+export function PinScreen() {
   const { t } = useI18n();
   const [pin, setPin] = useState("");
-  const [confirm, setConfirm] = useState("");
   const [error, setError] = useState<string>();
   const [busy, setBusy] = useState(false);
 
@@ -70,11 +78,9 @@ export function PinScreen({ mode }: { mode: "choose" | "locked" }) {
     e.preventDefault();
     setError(undefined);
     if (!isValidPin(pin)) return setError(t.gate.pinDigits(PIN_LENGTH));
-    if (mode === "choose" && pin !== confirm) return setError(t.gate.pinMismatch);
     setBusy(true);
     try {
-      if (mode === "choose") await choosePin(pin);
-      else if (!(await unlockWithPin(pin))) {
+      if (!(await unlockWithPin(pin))) {
         setPin("");
         setError(t.gate.wrongPin);
       }
@@ -88,16 +94,47 @@ export function PinScreen({ mode }: { mode: "choose" | "locked" }) {
     setConnection(null);
   };
 
-  const digitsOnly = (set: (v: string) => void) => (v: string) => set(v.replace(/\D/g, ""));
-  const pinProps = { type: "password", inputMode: "numeric", maxLength: PIN_LENGTH, autoComplete: "off", pattern: "[0-9]*" } as const;
   return (
-    <Gate icon={<FiLock />} title={mode === "choose" ? t.gate.chooseTitle : t.gate.enterTitle} text={mode === "choose" ? t.gate.chooseText : t.gate.enterText}>
+    <Gate icon={<FiLock />} title={t.gate.enterTitle} text={t.gate.enterText}>
       <form onSubmit={submit} noValidate>
-        <TextField label={t.gate.pinLabel} value={pin} onChange={digitsOnly(setPin)} autoFocus error={mode === "locked" ? error : undefined} {...pinProps} />
-        {mode === "choose" && <TextField label={t.gate.pinAgain} value={confirm} onChange={digitsOnly(setConfirm)} error={error} {...pinProps} />}
-        <Button type="submit" variant="primary" block disabled={busy}>{mode === "choose" ? t.gate.savePin : t.gate.unlock}</Button>
+        <TextField label={t.gate.pinLabel} value={pin} onChange={(v) => setPin(v.replace(/\D/g, ""))} autoFocus error={error} {...PIN_INPUT} />
+        <Button type="submit" variant="primary" block disabled={busy}>{t.gate.unlock}</Button>
       </form>
-      {mode === "locked" && <button type="button" className={styles.link} onClick={forgot}>{t.gate.forgotPin}</button>}
+      <button type="button" className={styles.link} onClick={forgot}>{t.gate.forgotPin}</button>
     </Gate>
+  );
+}
+
+const PIN_INPUT = { type: "password", inputMode: "numeric", maxLength: PIN_LENGTH, autoComplete: "off", pattern: "[0-9]*" } as const;
+
+/** Choose a PIN (used from Settings). Calls onDone once it is saved. */
+export function ChoosePinForm({ onDone }: { onDone: () => void }) {
+  const { t } = useI18n();
+  const [pin, setPin] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [error, setError] = useState<string>();
+  const [busy, setBusy] = useState(false);
+
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    setError(undefined);
+    if (!isValidPin(pin)) return setError(t.gate.pinDigits(PIN_LENGTH));
+    if (pin !== confirm) return setError(t.gate.pinMismatch);
+    setBusy(true);
+    try {
+      await choosePin(pin);
+      onDone();
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const digitsOnly = (set: (v: string) => void) => (v: string) => set(v.replace(/\D/g, ""));
+  return (
+    <form onSubmit={submit} noValidate>
+      <TextField label={t.gate.pinLabel} value={pin} onChange={digitsOnly(setPin)} autoFocus {...PIN_INPUT} />
+      <TextField label={t.gate.pinAgain} value={confirm} onChange={digitsOnly(setConfirm)} error={error} {...PIN_INPUT} />
+      <Button type="submit" variant="primary" block disabled={busy}>{t.gate.savePin}</Button>
+    </form>
   );
 }

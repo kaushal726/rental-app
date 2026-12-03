@@ -125,13 +125,14 @@ export function MoveToHistorySheet({ room, active, onClose }: { room: Room; acti
   );
 }
 
-export function RoomSettingsSheet({ room, onClose, onMoveToHistory }: { room: Room; onClose: () => void; onMoveToHistory?: () => void }) {
+/** Edits a room, or adds a new (empty) one when `room` is absent. */
+export function RoomSettingsSheet({ room, onClose, onMoveToHistory }: { room?: Room; onClose: () => void; onMoveToHistory?: () => void }) {
   const { t } = useI18n();
   const { save, busy } = useSave();
-  const [name, setName] = useState(room.Room);
-  const [rate, setRate] = useState(numberToInput(room["Electric rate"]));
-  const [dueDay, setDueDay] = useState(numberToInput(room["Due day"]));
-  const [notes, setNotes] = useState(room.Notes);
+  const [name, setName] = useState(room?.Room ?? "");
+  const [rate, setRate] = useState(numberToInput(room?.["Electric rate"]));
+  const [dueDay, setDueDay] = useState(numberToInput(room?.["Due day"]));
+  const [notes, setNotes] = useState(room?.Notes ?? "");
   const [tried, setTried] = useState(false);
 
   const rateValue = parseNumberInput(rate);
@@ -145,12 +146,15 @@ export function RoomSettingsSheet({ room, onClose, onMoveToHistory }: { room: Ro
     e.preventDefault();
     setTried(true);
     if (Object.values(errors).some(Boolean)) return;
-    const ok = await save({ action: "saveRoom", room: { RoomId: room.RoomId, Room: name, "Electric rate": rateValue, "Due day": parseNumberInput(dueDay), Status: room.Status, Notes: notes } }, t.roomSettings.saved);
+    const fields = { Room: name, "Electric rate": rateValue, "Due day": parseNumberInput(dueDay), Notes: notes };
+    const ok = room
+      ? await save({ action: "saveRoom", room: { ...fields, RoomId: room.RoomId, Status: room.Status } }, t.roomSettings.saved)
+      : await save({ action: "saveRoom", room: { ...fields, Status: "Vacant" } }, t.newRoom.added);
     if (ok) onClose();
   };
 
   return (
-    <Sheet open onClose={onClose} title={t.roomSettings.title} subtitle={room.Room}
+    <Sheet open onClose={onClose} title={room ? t.roomSettings.title : t.newRoom.title} subtitle={room?.Room}
       footer={<Button variant="primary" block type="submit" form="room-form" disabled={busy}>{busy ? t.common.saving : t.common.save}</Button>}>
       <form id="room-form" onSubmit={submit} noValidate>
         <TextField label={t.roomSettings.roomName} value={name} onChange={setName} error={tried ? errors.name : undefined} />

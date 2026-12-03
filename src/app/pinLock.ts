@@ -1,13 +1,15 @@
-/* App PIN, chosen on each device the first time the app opens. Keeps someone who picks up
- * the phone out of tenant details. Only a salted SHA-256 is stored (localStorage); being
- * unlocked lasts until the browser session ends (sessionStorage).
+/* Optional app PIN (Settings → PIN lock). Off by default: the app opens straight away.
+ * When turned on, it is asked once per browser session. Only a salted SHA-256 is stored
+ * (localStorage); being unlocked lasts until the session ends (sessionStorage).
  * The real protection for the data is the Sheet's access key; forgetting the PIN means
- * disconnecting and entering that key again (see Settings → "Forgot PIN").
+ * disconnecting and entering that key again ("Forgot PIN" on the lock screen).
  */
 import { useSyncExternalStore } from "react";
 
 export const PIN_LENGTH = 4;
-const PIN_KEY = "rental_app_pin_v1";
+// v2: PINs set before the PIN became optional are ignored, so nobody is asked unexpectedly.
+const PIN_KEY = "rental_app_pin_v2";
+const OLD_PIN_KEY = "rental_app_pin_v1";
 const SESSION_KEY = "rental_app_unlocked_v1";
 
 interface StoredPin {
@@ -97,9 +99,16 @@ export function forgetPin(): void {
   setUnlocked(false);
 }
 
-export function usePinState(): "choose" | "locked" | "unlocked" {
+/** "off": no PIN set, the app opens directly. */
+export function usePinState(): "off" | "locked" | "unlocked" {
   return useSyncExternalStore((l) => {
     listeners.add(l);
     return () => listeners.delete(l);
-  }, () => (!hasPin() ? "choose" : isUnlocked() ? "unlocked" : "locked"));
+  }, () => (!hasPin() ? "off" : isUnlocked() ? "unlocked" : "locked"));
+}
+
+try {
+  localStorage.removeItem(OLD_PIN_KEY);
+} catch {
+  // Storage blocked: nothing to clean up.
 }

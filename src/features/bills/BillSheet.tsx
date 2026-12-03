@@ -4,6 +4,7 @@
 import { useState, type FormEvent } from "react";
 import { FiChevronDown, FiChevronUp, FiTrash2 } from "react-icons/fi";
 import { billAmounts, nextBillDefaults, readingWentDown } from "../../data/billing";
+import { withBill, withoutBill } from "../../data/changes";
 import { isMonthKey } from "../../data/months";
 import type { Bill, PaymentStatus, Room } from "../../data/types";
 import { useI18n } from "../../i18n/language";
@@ -82,20 +83,18 @@ export function BillSheet(props: BillSheetProps) {
       if (errors.Month || errors.Rent || errors.Rate) setShowDetails(true);
       return;
     }
-    const saved = await save({
-      action: "saveBill",
-      bill: {
-        ...(bill ? { BillId: bill.BillId, "Entry date": bill["Entry date"] } : {}),
-        StayId: stayId, Month: form.Month, Rent: numbers.Rent, "Meter reading": numbers.reading, "Previous reading": numbers.previous,
-        Rate: numbers.Rate, "Rent status": form.rentStatus, "Electric status": form.electricStatus, Note: form.Note,
-      },
-    }, t.bill.saved);
+    const next = {
+      ...(bill ? { BillId: bill.BillId, "Entry date": bill["Entry date"] } : {}),
+      StayId: stayId, Month: form.Month, Rent: numbers.Rent, "Meter reading": numbers.reading, "Previous reading": numbers.previous,
+      Rate: numbers.Rate, "Rent status": form.rentStatus, "Electric status": form.electricStatus, Note: form.Note,
+    };
+    const saved = await save({ action: "saveBill", bill: next }, t.bill.saved, (data) => withBill(data, next));
     if (saved) onClose();
   };
 
   const remove = async () => {
     if (!bill || !(await ask({ title: t.bill.deleteTitle, message: t.bill.deleteMessage, confirmLabel: t.common.delete, danger: true }))) return;
-    if (await save({ action: "deleteBill", billId: bill.BillId }, t.bill.deleted)) onClose();
+    if (await save({ action: "deleteBill", billId: bill.BillId }, t.bill.deleted, (data) => withoutBill(data, bill.BillId))) onClose();
   };
 
   const statusOptions = STATUSES.map((s) => ({ value: s, label: t.payment[s] }));

@@ -8,7 +8,7 @@ import { collection, type OwesRow } from "../../data/collection";
 import { addMonths, currentMonth } from "../../data/months";
 import { tenantNames, type RoomView } from "../../data/selectors";
 import type { Bill } from "../../data/types";
-import { useStore } from "../../data/store";
+import { useCanEdit, useStore } from "../../data/store";
 import { useI18n } from "../../i18n/language";
 import { telHref, whatsappHref } from "../../lib/contact";
 import { cx } from "../../lib/cx";
@@ -28,6 +28,7 @@ export function HomePage() {
   const { t, month: monthLabel } = useI18n();
   const [month, setMonth] = useState(currentMonth());
   const [billFor, setBillFor] = useState<{ view: RoomView; bill?: Bill } | null>(null);
+  const canEdit = useCanEdit();
 
   if (state.status === "loading") return <LoadingCards count={4} height={120} />;
   if (state.status === "error") return <LoadError code={state.code} onRetry={reload} />;
@@ -40,6 +41,7 @@ export function HomePage() {
 
   return (
     <div className={"enter " + styles.page}>
+      {!canEdit && <p className={styles.viewOnly}>{t.viewOnly.badge}</p>}
       <InstallCard dismissible />
       <div className={styles.monthSwitch}>
         <button type="button" className={styles.monthArrow} aria-label={t.home.prevMonth} onClick={() => setMonth(addMonths(month, -1))}><FiChevronLeft /></button>
@@ -94,7 +96,7 @@ export function HomePage() {
                   <span className={styles.rowTitle}>{v.room.Room}</span>
                   <span className={styles.rowSub}>{tenantNames(v.active?.tenants ?? [])}</span>
                 </a>
-                {v.active && <QuickBill stayId={v.active.stay.StayId} room={v.room} stayBills={v.active.bills} onFullForm={() => setBillFor({ view: v })} />}
+                {canEdit && v.active && <QuickBill stayId={v.active.stay.StayId} room={v.room} stayBills={v.active.bills} onFullForm={() => setBillFor({ view: v })} />}
               </li>
             ))}
           </ul>
@@ -126,7 +128,7 @@ export function HomePage() {
               <li key={v.room.RoomId}>
                 <a className={styles.row} href={href({ name: "room", id: v.room.RoomId })}>
                   <span className={styles.rowMain}><span className={styles.rowTitle}>{v.room.Room}</span></span>
-                  <span className={styles.link}><FiUserPlus aria-hidden /> {t.rooms.addTenants}</span>
+                  {canEdit && <span className={styles.link}><FiUserPlus aria-hidden /> {t.rooms.addTenants}</span>}
                 </a>
               </li>
             ))}
@@ -144,6 +146,7 @@ export function HomePage() {
 
 function OwesCard({ row }: { row: OwesRow }) {
   const { t, month } = useI18n();
+  const canEdit = useCanEdit();
   const { markReceived, busyId } = useMarkReceived();
   const { view, amount, daysLate, dueBills, oldestMonth } = row;
   const tenants = view.active?.tenants ?? [];
@@ -181,9 +184,11 @@ function OwesCard({ row }: { row: OwesRow }) {
         ) : (
           <span className={cx(styles.iconAction, styles.disabled)} aria-label={t.home.noPhone}><WhatsAppIcon /></span>
         )}
-        <Button className={styles.receive} variant="primary" icon={<FiCheck />} disabled={busyId === key} onClick={() => markReceived(key, dueBills, view.room.Room)}>
-          {busyId === key ? t.common.saving : t.home.markPaid}
-        </Button>
+        {canEdit && (
+          <Button className={styles.receive} variant="primary" icon={<FiCheck />} disabled={busyId === key} onClick={() => markReceived(key, dueBills, view.room.Room)}>
+            {busyId === key ? t.common.saving : t.home.markPaid}
+          </Button>
+        )}
       </div>
     </article>
   );
