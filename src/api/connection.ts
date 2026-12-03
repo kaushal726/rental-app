@@ -13,7 +13,7 @@ export interface Connection {
 }
 
 /** The live Sheet's web app. Dev builds leave it out so they talk to the local mock instead. */
-const LIVE_SHEET_API_URL = "https://script.google.com/macros/s/AKfycbyb601Uvjmf51evls8qfmJf8-g04Op8IVHD6B5B0hx4_4kg9Hip6uIGV-L_h6p3gRaGSQ/exec";
+const LIVE_SHEET_API_URL = "https://script.google.com/macros/s/AKfycbx4OryBfFgpN5NgOfQ1tKi8eg9BNr6fFw0RGOqJ8m_juTRQNuimCHBCb71g46T4I8JGdw/exec";
 export const BUILT_IN_API_URL: string | null = import.meta.env.DEV ? null : LIVE_SHEET_API_URL;
 
 const STORAGE_KEY = "rental_app_connection_v1";
@@ -49,7 +49,9 @@ export function getConnection(): Connection | null {
   cachedRaw = raw;
   try {
     const parsed = raw ? (JSON.parse(raw) as Partial<Connection>) : null;
-    const url = parsed?.url || BUILT_IN_API_URL || "";
+    // The live app always uses its built-in URL, so a device saved with an older deployment's
+    // URL moves to the current one by itself. Only dev builds use a saved URL.
+    const url = BUILT_IN_API_URL || parsed?.url || "";
     cached = parsed && isValidApiUrl(url) && isValidKey(parsed.key ?? "") ? { url, key: parsed.key! } : null;
   } catch {
     cached = null;
