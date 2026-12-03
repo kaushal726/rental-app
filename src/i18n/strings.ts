@@ -14,7 +14,7 @@ export interface Strings {
   nav: { rooms: Text; history: Text; settings: Text };
   errors: Record<ErrorCode, Text>;
   gate: {
-    connectTitle: Text; connectText: Text; urlLabel: Text; urlError: Text; keyLabel: Text; keyError: Text; connect: Text;
+    connectTitle: Text; connectText: Text; keyOnlyText: Text; urlLabel: Text; urlError: Text; keyLabel: Text; keyError: Text; connect: Text;
     chooseTitle: Text; chooseText: Text; enterTitle: Text; enterText: Text; pinLabel: Text; pinAgain: Text;
     pinDigits: Fn<[number]>; pinMismatch: Text; wrongPin: Text; savePin: Text; unlock: Text; forgotPin: Text;
   };
@@ -81,6 +81,7 @@ export const en: Strings = {
   },
   gate: {
     connectTitle: "Connect your Google Sheet", connectText: "Both values come from the Apps Script setup (see the README). They stay on this device only.",
+    keyOnlyText: "Enter the access key from the Apps Script editor. You only do this once on this device.",
     urlLabel: "Web app URL", urlError: "Paste the web app URL that ends in /exec", keyLabel: "Access key", keyError: "Paste the access key from the Apps Script editor", connect: "Connect",
     chooseTitle: "Choose a PIN", chooseText: "Asked each time the app opens on this device, to keep tenant details private.",
     enterTitle: "Enter your PIN", enterText: "Tenant details are locked.", pinLabel: "PIN", pinAgain: "PIN again",
@@ -164,6 +165,7 @@ export const hi: Strings = {
   },
   gate: {
     connectTitle: "अपनी Google शीट जोड़ें", connectText: "दोनों जानकारी Apps Script सेटअप से मिलेगी (README देखें)। ये सिर्फ़ इसी फ़ोन में रहेंगी।",
+    keyOnlyText: "Apps Script एडिटर वाली एक्सेस की डालें। इस फ़ोन पर यह सिर्फ़ एक बार करना है।",
     urlLabel: "वेब ऐप URL", urlError: "/exec पर खत्म होने वाला वेब ऐप URL डालें", keyLabel: "एक्सेस की", keyError: "Apps Script एडिटर वाली एक्सेस की डालें", connect: "जोड़ें",
     chooseTitle: "PIN चुनें", chooseText: "इस फ़ोन पर ऐप खोलते समय हर बार पूछा जाएगा, ताकि किरायेदारों की जानकारी सुरक्षित रहे।",
     enterTitle: "अपना PIN डालें", enterText: "किरायेदारों की जानकारी लॉक है।", pinLabel: "PIN", pinAgain: "PIN दोबारा",

@@ -1,6 +1,7 @@
 /* Where the Sheet backend lives (Apps Script /exec URL) and the access key it requires.
- * Kept in localStorage on this device only; nothing secret is in the code or the repo.
- * A setup link (/connect#url=...&key=...) fills both in one tap; the values sit in the
+ * The URL of the live Sheet is built in (it returns nothing without the key); the key is
+ * typed once per device and kept in localStorage there, never in the code or the repo.
+ * A setup link (/connect#url=...&key=...) can fill both in one tap; the values sit in the
  * #fragment, which browsers never send to any server.
  */
 import { useSyncExternalStore } from "react";
@@ -9,6 +10,10 @@ export interface Connection {
   url: string;
   key: string;
 }
+
+/** The live Sheet's web app. Dev builds leave it out so they talk to the local mock instead. */
+const LIVE_SHEET_API_URL = "https://script.google.com/macros/s/AKfycbyb601Uvjmf51evls8qfmJf8-g04Op8IVHD6B5B0hx4_4kg9Hip6uIGV-L_h6p3gRaGSQ/exec";
+export const BUILT_IN_API_URL: string | null = import.meta.env.DEV ? null : LIVE_SHEET_API_URL;
 
 const STORAGE_KEY = "rental_app_connection_v1";
 const API_URL_PATTERNS = [
@@ -42,8 +47,9 @@ export function getConnection(): Connection | null {
   if (raw === cachedRaw) return cached;
   cachedRaw = raw;
   try {
-    const parsed = raw ? (JSON.parse(raw) as Connection) : null;
-    cached = parsed && isValidApiUrl(parsed.url) && isValidKey(parsed.key) ? parsed : null;
+    const parsed = raw ? (JSON.parse(raw) as Partial<Connection>) : null;
+    const url = parsed?.url || BUILT_IN_API_URL || "";
+    cached = parsed && isValidApiUrl(url) && isValidKey(parsed.key ?? "") ? { url, key: parsed.key! } : null;
   } catch {
     cached = null;
   }

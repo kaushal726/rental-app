@@ -1,7 +1,7 @@
 /* Full-screen steps before the app: connect to the Sheet, then choose or enter the PIN. */
 import { useState, type FormEvent, type ReactNode } from "react";
 import { FiDatabase, FiLock } from "react-icons/fi";
-import { connectionFromHash, isValidApiUrl, isValidKey, setConnection } from "../api/connection";
+import { BUILT_IN_API_URL, connectionFromHash, isValidApiUrl, isValidKey, setConnection } from "../api/connection";
 import { useI18n } from "../i18n/language";
 import { Button } from "../ui/Button";
 import { TextField } from "../ui/Field";
@@ -30,7 +30,9 @@ function Gate({ icon, title, text, children }: { icon: ReactNode; title: string;
 export function ConnectScreen() {
   const { t } = useI18n();
   const fromLink = connectionFromHash(location.hash);
-  const [url, setUrl] = useState(fromLink.url ?? "");
+  // The live app knows its Sheet; only dev (or a setup link) asks for the URL too.
+  const askUrl = !BUILT_IN_API_URL || Boolean(fromLink.url);
+  const [url, setUrl] = useState(fromLink.url ?? BUILT_IN_API_URL ?? "");
   const [key, setKey] = useState(fromLink.key ?? "");
   const [tried, setTried] = useState(false);
 
@@ -43,10 +45,12 @@ export function ConnectScreen() {
   };
 
   return (
-    <Gate icon={<FiDatabase />} title={t.gate.connectTitle} text={t.gate.connectText}>
+    <Gate icon={<FiDatabase />} title={t.gate.connectTitle} text={askUrl ? t.gate.connectText : t.gate.keyOnlyText}>
       <form onSubmit={submit} noValidate>
-        <TextField label={t.gate.urlLabel} value={url} onChange={setUrl} placeholder="https://script.google.com/macros/s/…/exec" inputMode="url" autoComplete="off"
-          error={tried && !isValidApiUrl(url) ? t.gate.urlError : undefined} />
+        {askUrl && (
+          <TextField label={t.gate.urlLabel} value={url} onChange={setUrl} placeholder="https://script.google.com/macros/s/…/exec" inputMode="url" autoComplete="off"
+            error={tried && !isValidApiUrl(url) ? t.gate.urlError : undefined} />
+        )}
         <TextField label={t.gate.keyLabel} value={key} onChange={setKey} type="password" autoComplete="off"
           error={tried && !isValidKey(key) ? t.gate.keyError : undefined} />
         <Button type="submit" variant="primary" block>{t.gate.connect}</Button>
