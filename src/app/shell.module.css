@@ -107,10 +107,9 @@
   grid-template-columns: repeat(4, 1fr);
   height: calc(var(--tabbar-height) + var(--safe-bottom));
   padding-bottom: var(--safe-bottom);
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
-  backdrop-filter: saturate(1.6) blur(14px);
-  -webkit-backdrop-filter: saturate(1.6) blur(14px);
+  background: var(--surface);
   border-top: 1px solid var(--line);
+  box-shadow: 0 -2px 12px rgba(15, 23, 42, 0.04);
 }
 
 .tab {

@@ -1,4 +1,4 @@
-/* Offline shell for Kiraya Khata. Pages: network first, falling back to the cached app.
+/* Offline shell for RentBook. Pages: network first, falling back to the cached app.
  * Built files (hashed names, icons): cache first. Calls to the Google Sheet are never
  * cached: tenant data is only ever read live. */
 const CACHE = "kiraya-shell-v1";

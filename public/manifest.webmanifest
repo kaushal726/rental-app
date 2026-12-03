@@ -1,6 +1,6 @@
 {
-  "name": "Kiraya Khata",
-  "short_name": "Kiraya",
+  "name": "RentBook",
+  "short_name": "RentBook",
   "description": "Rent, electricity and tenants of your rooms, kept in your Google Sheet.",
   "lang": "hi",
   "start_url": "./",
