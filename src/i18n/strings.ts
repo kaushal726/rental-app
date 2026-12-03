@@ -11,7 +11,21 @@ type Fn<A extends unknown[]> = (...args: A) => string;
 export interface Strings {
   monthNames: string[];
   common: { save: Text; cancel: Text; saving: Text; retry: Text; edit: Text; delete: Text; call: Text; optional: Text; loadErrorTitle: Text };
-  nav: { rooms: Text; history: Text; settings: Text };
+  nav: { home: Text; rooms: Text; history: Text; settings: Text };
+  home: {
+    title: Text; monthTotal: Text; left: Text; older: Fn<[string]>; collected: Text; of: Fn<[string]>; toCollect: Text; percent: Fn<[number]>; prevMonth: Text; nextMonth: Text;
+    owes: Text; needsBill: Text; paid: Text; vacant: Text; allCollected: Text; allCollectedText: Text;
+    daysLate: Fn<[number]>; dueBy: Fn<[string]>; months: Fn<[number]>; whatsapp: Text; markPaid: Text; makeBill: Text;
+    reminder: Fn<[string, string, string]>; confirmTitle: Text; confirmYes: Text; received: Text;
+    paidUp: Text; noPhone: Text;
+  };
+  roomsList: { subtitle: Fn<[number, number]>; perMonth: Fn<[string]> };
+  install: { title: Fn<[string]>; text: Text; button: Text; iosSteps: Text; installed: Text; installedText: Text; notNow: Text };
+  quickBill: {
+    readingLabel: Text; lastReading: Fn<[number]>; noLastReading: Text; calc: Fn<[number, string, string]>; receivedQ: Text;
+    notYet: Text; received: Text; editDetails: Text; hideDetails: Text; forMonth: Fn<[string]>;
+    inlineLabel: Fn<[string]>; readingPending: Text; generate: Text; generated: Fn<[string, string]>; fullForm: Text; preview: Fn<[string]>;
+  };
   errors: Record<ErrorCode, Text>;
   gate: {
     connectTitle: Text; connectText: Text; keyOnlyText: Text; urlLabel: Text; urlError: Text; keyLabel: Text; keyError: Text; connect: Text;
@@ -25,9 +39,10 @@ export interface Strings {
     noBillYet: Fn<[string]>; vacantText: Text; addTenants: Text; dueAmount: Fn<[string]>; settled: Text; emptyTitle: Text; emptyText: Text;
   };
   room: {
+    statRent: Text; statRate: Text; statDue: Text; dueValue: Fn<[number]>; addMonthBill: Fn<[string]>; pendingPill: Fn<[string]>; options: Text; danger: Text;
     tenants: Text; bills: Text; addBill: Text; noBillsTitle: Text; noBillsText: Text; rate: Fn<[string]>; dueDay: Fn<[number]>;
     since: Fn<[string]>; moveToHistory: Text; roomSettings: Text; vacantTitle: Text; vacantText: Text; notFound: Text;
-    units: Fn<[number]>; noReading: Text; readingWentDown: Text; rent: Text; electricity: Text; person: Fn<[number]>; addTenant: Text;
+    pageNotFound: Text; units: Fn<[number]>; noReading: Text; readingWentDown: Text; rent: Text; electricity: Text; person: Fn<[number]>; addTenant: Text;
     markPaid: Text; markedPaid: Text;
   };
   bill: {
@@ -39,6 +54,7 @@ export interface Strings {
     newTitle: Text; sectionPersonal: Text; sectionFamily: Text; saved: Text; nameRequired: Text; fields: Record<TenantField, Text>;
   };
   startStay: {
+    moreDetails: Text; lessDetails: Text;
     title: Text; startMonth: Text; dueDay: Text; tenantN: Fn<[number]>; addPerson: Text; removePerson: Text; started: Text; needOne: Text;
   };
   move: { title: Text; endMonth: Text; message: Fn<[string]>; confirm: Text; moved: Text };
@@ -59,7 +75,30 @@ export type ErrorCode =
 export const en: Strings = {
   monthNames: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
   common: { save: "Save", cancel: "Cancel", saving: "Saving…", retry: "Try again", edit: "Edit", delete: "Delete", call: "Call", optional: "optional", loadErrorTitle: "Couldn't load your data" },
-  nav: { rooms: "Rooms", history: "History", settings: "Settings" },
+  nav: { home: "Home", rooms: "Rooms", history: "History", settings: "Settings" },
+  home: {
+    title: "Collection", monthTotal: "This month's total", left: "Still due", older: (a) => `Also ${a} due from earlier months`, collected: "Collected", of: (a) => `of ${a}`, toCollect: "Still to collect", percent: (p) => `${p}% collected`,
+    prevMonth: "Previous month", nextMonth: "Next month",
+    owes: "To collect", needsBill: "Bill not made yet", paid: "Paid up", vacant: "Empty rooms",
+    allCollected: "All collected", allCollectedText: "Nobody owes anything right now.",
+    daysLate: (n) => (n === 1 ? "1 day late" : `${n} days late`), dueBy: (d) => `Due ${d}`, months: (n) => `${n} months`,
+    whatsapp: "WhatsApp", markPaid: "Received", makeBill: "Make bill",
+    reminder: (name, amount, month) => `Hello ${name}, your rent of ${amount} for ${month} is pending. Please pay when you can. Thank you.`,
+    confirmTitle: "Mark as received?", confirmYes: "Yes, received",
+    received: "Marked as received", paidUp: "Paid", noPhone: "No phone number saved",
+  },
+  roomsList: { subtitle: (o, t) => `${o} of ${t} occupied`, perMonth: (a) => `${a} / month` },
+  install: {
+    title: (name) => `Install ${name}`, text: "Opens from your home screen like an app, full screen.", button: "Install",
+    iosSteps: "In Safari, tap Share, then 'Add to Home Screen'.", installed: "App installed", installedText: "You're using the installed app.", notNow: "Not now",
+  },
+  quickBill: {
+    readingLabel: "Meter reading", lastReading: (n) => `Last month: ${n}`, noLastReading: "First month, no electricity yet",
+    calc: (units, rate, charge) => `${units} units × ${rate} = ${charge}`, receivedQ: "Money received?", notYet: "Not yet", received: "Received",
+    editDetails: "Change month, rent or rate", hideDetails: "Hide details", forMonth: (m) => `Bill for ${m}`,
+    inlineLabel: (m) => `${m} meter reading`, readingPending: "Meter reading pending", generate: "Make bill", generated: (m, total) => `${m} bill made: ${total}`,
+    fullForm: "Full form", preview: (total) => `Bill will be ${total}`,
+  },
   errors: {
     unknown: "Something went wrong. Try again.",
     unknown_action: "This app is newer than the Sheet script. Update the Apps Script and deploy again.",
@@ -97,10 +136,12 @@ export const en: Strings = {
     emptyTitle: "No rooms yet", emptyText: "Add rooms in the Rooms tab of your Google Sheet, then reload.",
   },
   room: {
+    statRent: "Rent", statRate: "Per unit", statDue: "Due date", dueValue: (d) => `Day ${d}`, addMonthBill: (m) => `Add ${m} bill`,
+    pendingPill: (a) => `${a} due`, options: "Room options", danger: "Tenants leaving",
     tenants: "Tenants", bills: "Monthly bills", addBill: "Add month", noBillsTitle: "No bills yet", noBillsText: "Add the first month's rent and meter reading.",
     rate: (r) => `${r} per unit`, dueDay: (d) => `Due on day ${d}`, since: (m) => `Since ${m}`, moveToHistory: "Move to History", roomSettings: "Room settings",
     vacantTitle: "This room is empty", vacantText: "Add the new tenants to start their monthly bills.", notFound: "This room isn't in the Sheet any more.",
-    units: (u) => `${u} units`, noReading: "No reading", readingWentDown: "Reading is lower than last month", rent: "Rent", electricity: "Electricity",
+    pageNotFound: "This page doesn't exist.", units: (u) => `${u} units`, noReading: "No reading", readingWentDown: "Reading is lower than last month", rent: "Rent", electricity: "Electricity",
     person: (n) => `Person ${n}`, addTenant: "Add person", markPaid: "Mark paid", markedPaid: "Marked as paid",
   },
   bill: {
@@ -120,6 +161,7 @@ export const en: Strings = {
     },
   },
   startStay: {
+    moreDetails: "Add more details (Aadhaar, address…)", lessDetails: "Fewer details",
     title: "Add tenants", startMonth: "Starting month", dueDay: "Rent due day", tenantN: (n) => `Person ${n}`, addPerson: "Add another person",
     removePerson: "Remove", started: "Tenants added", needOne: "Enter at least one name",
   },
@@ -143,7 +185,30 @@ export const en: Strings = {
 export const hi: Strings = {
   monthNames: ["जन", "फ़र", "मार्च", "अप्रै", "मई", "जून", "जुला", "अग", "सित", "अक्टू", "नव", "दिस"],
   common: { save: "सेव करें", cancel: "रद्द करें", saving: "सेव हो रहा है…", retry: "फिर से कोशिश करें", edit: "बदलें", delete: "हटाएँ", call: "कॉल करें", optional: "ज़रूरी नहीं", loadErrorTitle: "डेटा लोड नहीं हो सका" },
-  nav: { rooms: "कमरे", history: "पुराने किरायेदार", settings: "सेटिंग्स" },
+  nav: { home: "होम", rooms: "कमरे", history: "पुराने", settings: "सेटिंग्स" },
+  home: {
+    title: "वसूली", monthTotal: "इस महीने का कुल", left: "बाकी", older: (a) => `पिछले महीनों का ${a} भी बाकी`, collected: "आया", of: (a) => `${a} में से`, toCollect: "वसूलना बाकी", percent: (p) => `${p}% आ गया`,
+    prevMonth: "पिछला महीना", nextMonth: "अगला महीना",
+    owes: "वसूलना है", needsBill: "बिल बनाना बाकी", paid: "जमा हो गया", vacant: "खाली कमरे",
+    allCollected: "सब आ गया", allCollectedText: "अभी किसी का कुछ बाकी नहीं है।",
+    daysLate: (n) => `${n} दिन लेट`, dueBy: (d) => `${d} तक`, months: (n) => `${n} महीने`,
+    whatsapp: "WhatsApp", markPaid: "मिल गया", makeBill: "बिल बनाएँ",
+    reminder: (name, amount, month) => `नमस्ते ${name}, ${month} का किराया ${amount} बाकी है। कृपया जल्दी जमा कर दें। धन्यवाद।`,
+    confirmTitle: "पैसा मिल गया?", confirmYes: "हाँ, मिल गया",
+    received: "जमा हो गया", paidUp: "जमा", noPhone: "फ़ोन नंबर सेव नहीं है",
+  },
+  roomsList: { subtitle: (o, t) => `${t} में से ${o} भरे हैं`, perMonth: (a) => `${a} / महीना` },
+  install: {
+    title: (name) => `${name} इंस्टॉल करें`, text: "होम स्क्रीन से ऐप की तरह, पूरी स्क्रीन पर खुलेगा।", button: "इंस्टॉल",
+    iosSteps: "Safari में Share दबाएँ, फिर 'Add to Home Screen'।", installed: "ऐप इंस्टॉल है", installedText: "आप इंस्टॉल किया हुआ ऐप चला रहे हैं।", notNow: "अभी नहीं",
+  },
+  quickBill: {
+    readingLabel: "मीटर रीडिंग", lastReading: (n) => `पिछले महीने: ${n}`, noLastReading: "पहला महीना, अभी बिजली नहीं",
+    calc: (units, rate, charge) => `${units} यूनिट × ${rate} = ${charge}`, receivedQ: "पैसा मिल गया?", notYet: "अभी नहीं", received: "मिल गया",
+    editDetails: "महीना, किराया या रेट बदलें", hideDetails: "कम दिखाएँ", forMonth: (m) => `${m} का बिल`,
+    inlineLabel: (m) => `${m} की मीटर रीडिंग`, readingPending: "बिजली की रीडिंग बाकी", generate: "बिल बनाएँ", generated: (m, total) => `${m} का बिल बन गया: ${total}`,
+    fullForm: "पूरा फ़ॉर्म", preview: (total) => `बिल ${total} बनेगा`,
+  },
   errors: {
     unknown: "कुछ गड़बड़ हो गई। फिर से कोशिश करें।",
     unknown_action: "ऐप शीट की स्क्रिप्ट से नया है। Apps Script अपडेट करके फिर से डिप्लॉय करें।",
@@ -181,10 +246,12 @@ export const hi: Strings = {
     emptyTitle: "अभी कोई कमरा नहीं", emptyText: "Google शीट के Rooms टैब में कमरे जोड़ें, फिर रीलोड करें।",
   },
   room: {
+    statRent: "किराया", statRate: "प्रति यूनिट", statDue: "तारीख", dueValue: (d) => `${d} तारीख`, addMonthBill: (m) => `${m} का बिल बनाएँ`,
+    pendingPill: (a) => `${a} बाकी`, options: "कमरे के विकल्प", danger: "किरायेदार जा रहे हैं",
     tenants: "किरायेदार", bills: "महीने के बिल", addBill: "महीना जोड़ें", noBillsTitle: "अभी कोई बिल नहीं", noBillsText: "पहले महीने का किराया और मीटर रीडिंग जोड़ें।",
     rate: (r) => `${r} प्रति यूनिट`, dueDay: (d) => `हर महीने ${d} तारीख को`, since: (m) => `${m} से`, moveToHistory: "पुराने किरायेदारों में भेजें", roomSettings: "कमरे की सेटिंग",
     vacantTitle: "यह कमरा खाली है", vacantText: "नए किरायेदार जोड़ें ताकि उनके महीने के बिल शुरू हों।", notFound: "यह कमरा अब शीट में नहीं है।",
-    units: (u) => `${u} यूनिट`, noReading: "रीडिंग नहीं", readingWentDown: "रीडिंग पिछले महीने से कम है", rent: "किराया", electricity: "बिजली",
+    pageNotFound: "यह पेज मौजूद नहीं है।", units: (u) => `${u} यूनिट`, noReading: "रीडिंग नहीं", readingWentDown: "रीडिंग पिछले महीने से कम है", rent: "किराया", electricity: "बिजली",
     person: (n) => `व्यक्ति ${n}`, addTenant: "व्यक्ति जोड़ें", markPaid: "जमा करें", markedPaid: "जमा हो गया",
   },
   bill: {
@@ -204,6 +271,7 @@ export const hi: Strings = {
     },
   },
   startStay: {
+    moreDetails: "और जानकारी (आधार, पता…)", lessDetails: "कम जानकारी",
     title: "किरायेदार जोड़ें", startMonth: "किस महीने से", dueDay: "किराये की तारीख", tenantN: (n) => `व्यक्ति ${n}`, addPerson: "एक और व्यक्ति जोड़ें",
     removePerson: "हटाएँ", started: "किरायेदार जुड़ गए", needOne: "कम से कम एक नाम डालें",
   },

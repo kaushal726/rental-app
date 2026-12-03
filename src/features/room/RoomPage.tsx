@@ -1,17 +1,19 @@
 import { useState } from "react";
-import { FiArchive, FiFileText, FiPlus, FiSettings, FiUserPlus } from "react-icons/fi";
+import { FiCheck, FiFileText, FiMoreHorizontal, FiPlus, FiUserPlus } from "react-icons/fi";
 import { currentMonth } from "../../data/months";
-import { roomView } from "../../data/selectors";
+import { roomView, tenantNames } from "../../data/selectors";
 import { useStore } from "../../data/store";
 import type { Bill, Tenant } from "../../data/types";
 import { useI18n } from "../../i18n/language";
 import { formatMoney } from "../../lib/format";
 import { Button, IconButton } from "../../ui/Button";
-import { Chip, EmptyState } from "../../ui/feedback";
+import { EmptyState } from "../../ui/feedback";
+import { Group } from "../../ui/Group";
 import { LoadError, LoadingCards } from "../../ui/PageStates";
 import { BillList } from "../bills/BillList";
 import { BillSheet } from "../bills/BillSheet";
-import { useSave } from "../common/useSave";
+import { QuickBill } from "../bills/QuickBill";
+import { useMarkReceived } from "../common/useMarkReceived";
 import { TenantList } from "../tenants/TenantList";
 import { TenantSheet } from "../tenants/TenantSheet";
 import styles from "./room.module.css";
@@ -25,11 +27,10 @@ type Open =
   | { kind: "settings" }
   | null;
 
-/** The room's header actions live in the page; the Shell renders this component's title. */
 export function RoomPage({ roomId }: { roomId: string }) {
   const { state, reload } = useStore();
   const { t, month } = useI18n();
-  const { save, busy } = useSave();
+  const { markReceived, busyId } = useMarkReceived();
   const [open, setOpen] = useState<Open>(null);
   const close = () => setOpen(null);
 
@@ -39,21 +40,24 @@ export function RoomPage({ roomId }: { roomId: string }) {
   if (!view) return <EmptyState icon={<FiFileText />} title={t.room.notFound} />;
 
   const { room, active } = view;
-  const markPaid = (bill: Bill) =>
-    save({ action: "saveBill", bill: { ...bill, "Rent status": "Paid", "Electric status": bill["Electric status"] === "Due" ? "Paid" : bill["Electric status"] } }, t.room.markedPaid);
+  const lastRent = active?.bills[active.bills.length - 1]?.Rent;
+  const dueBills = active?.bills.filter((b) => b["Rent status"] === "Due" || b["Electric status"] === "Due") ?? [];
 
   return (
-    <>
-      <section className={styles.head}>
-        <div className={styles.headText}>
-          <h2 className={styles.roomName}>{room.Room}</h2>
-          <p className={styles.facts}>
-            {room["Electric rate"] !== null && <span>{t.room.rate(formatMoney(room["Electric rate"]))}</span>}
-            {active?.stay["Due day"] && <span>{t.room.dueDay(active.stay["Due day"])}</span>}
-            {active && <span>{t.room.since(month(active.stay["Start month"]))}</span>}
-          </p>
+    <div className="enter stack">
+      <section className={styles.headCard}>
+        <div className={styles.head}>
+          <div className={styles.headText}>
+            <h2 className={styles.roomName}>{room.Room}</h2>
+            <p className={styles.headSub}>{active ? tenantNames(active.tenants) : t.roomStatus.Vacant}</p>
+          </div>
+          <IconButton label={t.room.options} icon={<FiMoreHorizontal />} onClick={() => setOpen({ kind: "settings" })} />
         </div>
-        <IconButton label={t.room.roomSettings} icon={<FiSettings />} onClick={() => setOpen({ kind: "settings" })} />
+        <div className={styles.stats}>
+          <Stat label={t.room.statRent} value={lastRent != null ? formatMoney(lastRent) : "–"} />
+          <Stat label={t.room.statRate} value={room["Electric rate"] != null ? formatMoney(room["Electric rate"]) : "–"} />
+          <Stat label={t.room.statDue} value={(active?.stay["Due day"] ?? room["Due day"]) ? t.room.dueValue((active?.stay["Due day"] ?? room["Due day"])!) : "–"} />
+        </div>
       </section>
 
       {!active ? (
@@ -61,28 +65,36 @@ export function RoomPage({ roomId }: { roomId: string }) {
           action={<Button variant="primary" icon={<FiUserPlus />} onClick={() => setOpen({ kind: "start" })}>{t.rooms.addTenants}</Button>} />
       ) : (
         <>
-          {active.due > 0 && <div className={styles.dueBanner}><Chip tone="due">{t.rooms.dueAmount(formatMoney(active.due))}</Chip></div>}
-
-          <div className={styles.sectionHead}>
-            <h3 className={styles.sectionTitle}>{t.room.tenants}</h3>
-            <Button size="sm" variant="ghost" icon={<FiPlus />} onClick={() => setOpen({ kind: "tenant" })}>{t.room.addTenant}</Button>
-          </div>
-          <TenantList tenants={active.tenants} onOpen={(tenant) => setOpen({ kind: "tenant", tenant })} />
-
-          <div className={styles.sectionHead}>
-            <h3 className={styles.sectionTitle}>{t.room.bills}</h3>
-            <Button size="sm" variant="primary" icon={<FiPlus />} onClick={() => setOpen({ kind: "bill" })}>{t.room.addBill}</Button>
-          </div>
-          {active.bills.length ? (
-            <BillList bills={active.bills} onOpen={(bill) => setOpen({ kind: "bill", bill })} onMarkPaid={markPaid} busy={busy} />
-          ) : (
-            <EmptyState icon={<FiFileText />} title={t.room.noBillsTitle} message={t.room.noBillsText}
-              action={<Button variant="primary" icon={<FiPlus />} onClick={() => setOpen({ kind: "bill" })}>{t.room.addBill}</Button>} />
+          {active.due > 0 && (
+            <div className={styles.dueBanner}>
+              <div>
+                <p className={styles.dueLabel}>{t.home.toCollect}</p>
+                <p className={styles.dueAmount + " num"}>{formatMoney(active.due)}</p>
+              </div>
+              <Button variant="primary" icon={<FiCheck />} disabled={busyId === active.stay.StayId}
+                onClick={() => markReceived(active.stay.StayId, dueBills, room.Room)}>
+                {busyId === active.stay.StayId ? t.common.saving : t.home.markPaid}
+              </Button>
+            </div>
           )}
 
-          <div className={styles.moveWrap}>
-            <Button variant="danger" block icon={<FiArchive />} onClick={() => setOpen({ kind: "move" })}>{t.room.moveToHistory}</Button>
-          </div>
+          <section className={styles.headCard}>
+            <QuickBill stayId={active.stay.StayId} room={room} stayBills={active.bills} onFullForm={() => setOpen({ kind: "bill" })} />
+          </section>
+
+          <Group title={t.room.tenants} count={active.tenants.length}
+            action={<Button size="sm" variant="ghost" icon={<FiPlus />} onClick={() => setOpen({ kind: "tenant" })}>{t.room.addTenant}</Button>}>
+            <TenantList tenants={active.tenants} onOpen={(tenant) => setOpen({ kind: "tenant", tenant })} />
+          </Group>
+
+          {active.bills.length ? (
+            <Group title={t.room.bills} count={active.bills.length}>
+              <BillList bills={active.bills} onOpen={(bill) => setOpen({ kind: "bill", bill })} busyId={busyId}
+                onMarkPaid={(bill) => markReceived(bill.BillId, [bill], `${room.Room}, ${month(bill.Month)}`)} />
+            </Group>
+          ) : (
+            <EmptyState icon={<FiFileText />} title={t.room.noBillsTitle} message={t.room.noBillsText} />
+          )}
         </>
       )}
 
@@ -90,7 +102,18 @@ export function RoomPage({ roomId }: { roomId: string }) {
       {open?.kind === "tenant" && active && <TenantSheet tenant={open.tenant} stayId={active.stay.StayId} roomName={room.Room} onClose={close} />}
       {open?.kind === "start" && <StartStaySheet room={room} onClose={close} />}
       {open?.kind === "move" && active && <MoveToHistorySheet room={room} active={active} onClose={close} />}
-      {open?.kind === "settings" && <RoomSettingsSheet room={room} onClose={close} />}
-    </>
+      {open?.kind === "settings" && (
+        <RoomSettingsSheet room={room} onClose={close} onMoveToHistory={active ? () => setOpen({ kind: "move" }) : undefined} />
+      )}
+    </div>
+  );
+}
+
+function Stat({ label, value }: { label: string; value: string }) {
+  return (
+    <div className={styles.stat}>
+      <span className={styles.statLabel}>{label}</span>
+      <span className={styles.statValue + " num"}>{value}</span>
+    </div>
   );
 }

@@ -40,12 +40,6 @@
   font-weight: 700;
 }
 
-.confirmMessage {
-  margin: 4px 4px 8px;
-  color: var(--ink-2);
-  font-size: 14.5px;
-  line-height: 1.5;
-}
 
 @media (min-width: 900px) {
   .toastRegion {

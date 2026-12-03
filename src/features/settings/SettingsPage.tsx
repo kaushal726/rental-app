@@ -1,11 +1,13 @@
 import { FiLock, FiLogOut, FiRefreshCw } from "react-icons/fi";
 import { setConnection, useConnection } from "../../api/connection";
+import { APP_NAME } from "../../app/brand";
 import { forgetPin, lock } from "../../app/pinLock";
 import { useStore } from "../../data/store";
 import { useI18n } from "../../i18n/language";
 import { Button } from "../../ui/Button";
 import { useConfirm } from "../../ui/Confirm";
 import { LanguageSwitch } from "../../ui/LanguageSwitch";
+import { InstallCard } from "../common/InstallCard";
 import { useToast } from "../../ui/Toast";
 import styles from "./settings.module.css";
 
@@ -24,6 +26,7 @@ export function SettingsPage() {
 
   return (
     <div className={styles.stack}>
+      <InstallCard />
       <section className={styles.card}>
         <h2 className={styles.heading}>{t.settings.language}</h2>
         <LanguageSwitch />
@@ -42,9 +45,8 @@ export function SettingsPage() {
       <section className={styles.card}>
         <h2 className={styles.heading}>{t.settings.security}</h2>
         <Button icon={<FiLock />} onClick={lock}>{t.settings.lockNow}</Button>
+        <p className={styles.version}>{APP_NAME} v{__APP_VERSION__}</p>
       </section>
-
-      <p className={styles.version}>v{__APP_VERSION__}</p>
     </div>
   );
 }

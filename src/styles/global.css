@@ -1,93 +1,60 @@
+/* Light only: the app always opens in light mode, whatever the phone's setting. */
 :root {
   color-scheme: light;
 
-  --bg: #f5f6f8;
+  --bg: #f4f6f8;
   --surface: #ffffff;
-  --surface-hover: #fafbfc;
-  --surface-sunken: #eef0f3;
-  --line: #e6e8ec;
-  --line-soft: #f0f1f4;
-  --line-strong: #d3d7de;
-  --line-dashed: #d8dce2;
-  --ink: #111827;
-  --ink-2: #4b5563;
-  --ink-3: #8b93a1;
+  --surface-hover: #f9fafb;
+  --surface-sunken: #eef1f4;
+  --line: #e6e9ee;
+  --line-soft: #f0f2f5;
+  --line-strong: #d4d9e0;
+  --line-dashed: #d8dde4;
+  --ink: #0f172a;
+  --ink-2: #475569;
+  --ink-3: #8a94a6;
 
   --primary: #1985d3;
   --primary-hover: #1474ba;
-  --primary-soft: #e8f3fb;
+  --primary-soft: #eaf4fc;
   --primary-tint: #e3f0fa;
   --on-primary: #ffffff;
 
-  --due: #b42318;
-  --due-bg: #fef3f2;
-  --due-strong: #912018;
-  --due-border: #f5c6c1;
-  --paid: #067647;
+  /* Money states: paid = green, pending = calm amber, late = red (used sparingly). */
+  --paid: #15803d;
   --paid-bg: #ecfdf3;
-  --neutral: #475467;
-  --neutral-bg: #f2f4f7;
-  --warn: #b54708;
-  --warn-bg: #fffaeb;
+  --pending: #b45309;
+  --pending-bg: #fff7ed;
+  --due: #c0262d;
+  --due-bg: #fef2f2;
+  --due-strong: #991b1b;
+  --due-border: #fecaca;
+  --neutral: #475569;
+  --neutral-bg: #f1f5f9;
+  --warn: #b45309;
+  --warn-bg: #fff7ed;
+  --whatsapp: #128c4b;
 
-  --overlay: rgba(17, 24, 39, 0.42);
-  --toast-bg: #1f2937;
+  --overlay: rgba(15, 23, 42, 0.38);
+  --toast-bg: #0f172a;
   --toast-ink: #ffffff;
   --toast-warn: #9fd3f7;
-  --skeleton: #eaecf0;
+  --skeleton: #e9edf1;
 
-  --radius: 14px;
-  --radius-sm: 10px;
-  --shadow-float: 0 6px 16px rgba(16, 24, 40, 0.18);
-  --shadow-sheet: 0 -8px 30px rgba(16, 24, 40, 0.12);
-  --font: -apple-system, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --radius-lg: 20px;
+  --radius: 16px;
+  --radius-sm: 12px;
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-float: 0 8px 24px rgba(15, 23, 42, 0.14);
+  --shadow-sheet: 0 -8px 30px rgba(15, 23, 42, 0.1);
+  --font: -apple-system, "SF Pro Text", "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", Helvetica, Arial, sans-serif;
 
   --tabbar-height: 64px;
-  --content-max: 760px;
+  --content-max: 720px;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --touch: 44px;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --bg: #0f1116;
-    --surface: #171a21;
-    --surface-hover: #1d212a;
-    --surface-sunken: #1f232b;
-    --line: #272c35;
-    --line-soft: #1f232b;
-    --line-strong: #39404c;
-    --line-dashed: #39404c;
-    --ink: #e9ebef;
-    --ink-2: #a9b0bc;
-    --ink-3: #7d8593;
-
-    --primary: #4aa8ec;
-    --primary-hover: #6db9f0;
-    --primary-soft: #16283a;
-    --primary-tint: #182c40;
-    --on-primary: #0b1520;
-
-    --due: #ff7a6d;
-    --due-bg: #2b1815;
-    --due-strong: #ff9a90;
-    --due-border: #4a2622;
-    --paid: #4ed292;
-    --paid-bg: #12251b;
-    --neutral: #aab2be;
-    --neutral-bg: #232831;
-    --warn: #e5a44a;
-    --warn-bg: #2a2114;
-
-    --overlay: rgba(0, 0, 0, 0.6);
-    --toast-bg: #2c323d;
-    --toast-ink: #f3f5f8;
-    --skeleton: #232831;
-    --shadow-float: 0 6px 16px rgba(0, 0, 0, 0.55);
-    --shadow-sheet: 0 -8px 30px rgba(0, 0, 0, 0.5);
-  }
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 *,
@@ -107,7 +74,7 @@ body,
 body {
   font-family: var(--font);
   font-size: 15px;
-  line-height: 1.4;
+  line-height: 1.45;
   color: var(--ink);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
@@ -143,4 +110,24 @@ a {
 
 .num {
   font-variant-numeric: tabular-nums;
+}
+
+/* Vertical rhythm between cards on a page. */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Gentle entrance for page content; off for people who prefer less motion. */
+.enter {
+  animation: enter 0.28s var(--ease) both;
+}
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter { animation: none; }
 }

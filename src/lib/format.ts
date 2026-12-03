@@ -14,8 +14,3 @@ export function parseNumberInput(text: string): number | null {
 export function numberToInput(value: number | null | undefined): string {
   return value === null || value === undefined ? "" : String(value);
 }
-
-/** Digits only, for tel: links. */
-export function telHref(phone: string): string {
-  return "tel:" + phone.replace(/[^\d+]/g, "");
-}

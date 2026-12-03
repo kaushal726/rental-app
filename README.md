@@ -1,4 +1,4 @@
-# Rentbook
+# Kiraya Khata (किराया खाता)
 
 A small web app for managing rented rooms, in English and Hindi. A Google Sheet is the
 database: the app reads and writes it through an Apps Script web app, and you can still

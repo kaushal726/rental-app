@@ -17,8 +17,9 @@ interface SheetProps {
   children: ReactNode;
   footer?: ReactNode;
   headerAction?: ReactNode;
-  /** "full" = full-screen on phones, for longer forms. */
-  size?: "auto" | "full";
+  /** "full" = full-screen on phones, for longer forms; "dialog" = small, no header bar
+   * (the title stays for screen readers), for confirmations. */
+  size?: "auto" | "full" | "dialog";
 }
 
 let openCount = 0;
@@ -64,8 +65,8 @@ function SheetPanel({ onClose, title, subtitle, children, footer, headerAction, 
   return createPortal(
     <div className={styles.root}>
       <div className={styles.backdrop} onClick={close} aria-hidden />
-      <div ref={panelRef} className={cx(styles.panel, size === "full" && styles.full)} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1}>
-        <header className={styles.header}>
+      <div ref={panelRef} className={cx(styles.panel, size === "full" && styles.full, size === "dialog" && styles.dialog)} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1}>
+        <header className={cx(styles.header, size === "dialog" && styles.hiddenHeader)}>
           <IconButton label="Close" icon={<FiX />} bare onClick={close} />
           <div className={styles.titleWrap}>
             <h2 id={titleId} className={styles.title}>{title}</h2>

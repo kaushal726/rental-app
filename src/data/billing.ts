@@ -31,6 +31,22 @@ export function readingWentDown(bill: Pick<Bill, "Meter reading" | "Previous rea
   return has(reading) && has(previous) && reading !== 0 && reading < previous;
 }
 
+/** Electricity is marked Due but can't be worked out yet: the meter reading is missing. */
+export function readingPending(bill: Bill): boolean {
+  return bill["Electric status"] === "Due" && billAmounts(bill).charge === null;
+}
+
+/** The bill after "received": only parts with an amount become Paid; electricity
+ * without a meter reading stays Due. */
+export function paidVersion(bill: Bill): Bill {
+  const hasCharge = billAmounts(bill).charge !== null;
+  return {
+    ...bill,
+    "Rent status": bill["Rent status"] === "Due" ? "Paid" : bill["Rent status"],
+    "Electric status": bill["Electric status"] === "Due" && hasCharge ? "Paid" : bill["Electric status"],
+  };
+}
+
 /** What is still owed on a bill: the parts marked Due. */
 export function amountDue(bill: Bill): number {
   const { charge } = billAmounts(bill);

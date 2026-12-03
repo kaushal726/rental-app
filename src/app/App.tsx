@@ -3,6 +3,7 @@ import { FiCompass } from "react-icons/fi";
 import { useConnection } from "../api/connection";
 import { StoreProvider, useStore } from "../data/store";
 import { HistoryPage, HistoryStayPage } from "../features/history/HistoryPages";
+import { HomePage } from "../features/home/HomePage";
 import { RoomPage } from "../features/room/RoomPage";
 import { RoomsPage } from "../features/rooms/RoomsPage";
 import { SettingsPage } from "../features/settings/SettingsPage";
@@ -32,13 +33,13 @@ function Gates() {
   const pin = usePinState();
   const route = useRoute();
   useEffect(() => {
-    if (connection && route.name === "connect") history.replaceState(null, "", href({ name: "rooms" }));
+    if (connection && route.name === "connect") history.replaceState(null, "", href({ name: "home" }));
   }, [connection, route.name]);
   if (!connection) return <ConnectScreen />;
   if (pin !== "unlocked") return <PinScreen mode={pin} />;
   return (
     <StoreProvider connection={connection}>
-      <Screen route={route.name === "connect" ? { name: "rooms" } : route} />
+      <Screen route={route.name === "connect" ? { name: "home" } : route} />
     </StoreProvider>
   );
 }
@@ -49,6 +50,8 @@ function Screen({ route }: { route: Route }) {
   const data = state.status === "ready" ? state.data : null;
 
   switch (route.name) {
+    case "home":
+      return <Shell route={route} title={t.home.title}><HomePage /></Shell>;
     case "rooms":
       return <Shell route={route} title={t.nav.rooms}><RoomsPage /></Shell>;
     case "room": {
@@ -65,8 +68,8 @@ function Screen({ route }: { route: Route }) {
       return <Shell route={route} title={t.nav.settings}><SettingsPage /></Shell>;
     default:
       return (
-        <Shell route={route} title="" back={{ name: "rooms" }}>
-          <EmptyState icon={<FiCompass />} title={t.room.notFound} />
+        <Shell route={route} title="" back={{ name: "home" }}>
+          <EmptyState icon={<FiCompass />} title={t.room.pageNotFound} />
         </Shell>
       );
   }

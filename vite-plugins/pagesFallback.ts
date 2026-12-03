@@ -1,5 +1,5 @@
 /* Build-time pieces of the app shell:
- * - fills %APP_NAME% / %APP_DESCRIPTION% / %THEME_COLOR%(_DARK) in index.html from src/app/brand.ts
+ * - fills %APP_NAME% / %APP_DESCRIPTION% / %THEME_COLOR% in index.html from src/app/brand.ts
  * - emits 404.html as a copy of index.html, so GitHub Pages serves the app for any path
  *   (a reload on /rooms/R1 would otherwise hit GitHub's own 404 page)
  */
@@ -9,7 +9,6 @@ interface Options {
   appName: string;
   description: string;
   themeColor: string;
-  themeColorDark: string;
 }
 
 export function pagesFallback(options: Options): Plugin {
@@ -19,7 +18,6 @@ export function pagesFallback(options: Options): Plugin {
       return html
         .replaceAll("%APP_NAME%", options.appName)
         .replaceAll("%APP_DESCRIPTION%", options.description)
-        .replaceAll("%THEME_COLOR_DARK%", options.themeColorDark)
         .replaceAll("%THEME_COLOR%", options.themeColor);
     },
     enforce: "post",

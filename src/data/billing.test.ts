@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { amountDue, billAmounts, lastReading, nextBillDefaults, readingWentDown } from "./billing";
+import { amountDue, billAmounts, lastReading, nextBillDefaults, paidVersion, readingPending, readingWentDown } from "./billing";
 import type { Bill, PaymentStatus, Room } from "./types";
 
 function bill(extra: Partial<Bill>): Bill {
@@ -99,5 +99,16 @@ describe("next bill defaults", () => {
 
   it("rolls over the year", () => {
     expect(nextBillDefaults([bill({ Month: "2026-12" })], room).Month).toBe("2027-01");
+  });
+});
+
+describe("marking received", () => {
+  it("never marks electricity Paid when there is no reading to charge for", () => {
+    const unread = bill({ "Previous reading": 746, Rate: 9, "Rent status": "Due", "Electric status": "Due" });
+    expect(paidVersion(unread)).toMatchObject({ "Rent status": "Paid", "Electric status": "Due" });
+    const read = bill({ "Meter reading": 760, "Previous reading": 746, Rate: 9, "Rent status": "Due", "Electric status": "Due" });
+    expect(paidVersion(read)).toMatchObject({ "Rent status": "Paid", "Electric status": "Paid" });
+    expect(readingPending(paidVersion(unread))).toBe(true);
+    expect(readingPending(paidVersion(read))).toBe(false);
   });
 });

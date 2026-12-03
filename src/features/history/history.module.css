@@ -1,10 +1,11 @@
 .list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.list > li + li {
+  border-top: 1px solid var(--line-soft);
 }
 
 .row {
@@ -13,13 +14,9 @@
   gap: 10px;
   min-height: 64px;
   padding: 12px 12px 12px 16px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
 }
 
-.row:hover {
-  border-color: var(--line-strong);
+.row:active {
   background: var(--surface-hover);
 }
 
@@ -47,7 +44,11 @@
 }
 
 .head {
-  margin: 4px 0 8px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
 }
 
 .title {
@@ -67,7 +68,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  margin: 10px 0;
+  margin: 10px 0 0;
   font-size: 13px;
   font-weight: 600;
   color: var(--ink-3);

@@ -4,31 +4,52 @@
   flex-direction: column;
 }
 
-.header {
+/* Top-level screens: the title sits in a white bar, never on the bare page. */
+.top {
   position: sticky;
   top: 0;
   z-index: 20;
   padding-top: var(--safe-top);
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: saturate(1.4) blur(12px);
-  -webkit-backdrop-filter: saturate(1.4) blur(12px);
-  border-bottom: 1px solid var(--line-soft);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
 }
 
-.headerInner {
+.topInner {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
+  max-width: var(--content-max);
+  min-height: 60px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.pageTitle {
+  flex: 1;
+  margin: 0;
+  font-size: 22px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+/* Inner screens: compact sticky bar with a back arrow. */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding-top: var(--safe-top);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.barInner {
+  display: flex;
+  align-items: center;
+  gap: 4px;
   max-width: var(--content-max);
   min-height: 56px;
   margin: 0 auto;
-  padding: 0 8px 0 16px;
-}
-
-.brand {
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  padding: 0 8px;
 }
 
 .back {
@@ -37,24 +58,25 @@
   justify-content: center;
   width: var(--touch);
   height: var(--touch);
-  margin-left: -10px;
   border-radius: 12px;
-  font-size: 20px;
+  font-size: 21px;
+  transition: background 0.15s ease;
 }
 
-.back:hover {
+.back:active {
   background: var(--surface-sunken);
 }
 
-.title {
+/* Inner pages show their own large heading; the bar keeps the title for screen readers. */
+.barTitle {
   flex: 1;
   min-width: 0;
   margin: 0;
-  font-size: 16.5px;
-  font-weight: 650;
-  white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  font-size: 1px;
+  color: transparent;
 }
 
 .action {
@@ -68,14 +90,7 @@
   width: 100%;
   max-width: var(--content-max);
   margin: 0 auto;
-  padding: 8px 16px calc(var(--tabbar-height) + var(--safe-bottom) + 32px);
-}
-
-.pageTitle {
-  margin: 8px 0 16px;
-  font-size: 26px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  padding: 14px 16px calc(var(--tabbar-height) + var(--safe-bottom) + 28px);
 }
 
 .topTabs {
@@ -89,10 +104,12 @@
   bottom: 0;
   z-index: 20;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   height: calc(var(--tabbar-height) + var(--safe-bottom));
   padding-bottom: var(--safe-bottom);
-  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: saturate(1.6) blur(14px);
+  -webkit-backdrop-filter: saturate(1.6) blur(14px);
   border-top: 1px solid var(--line);
 }
 
@@ -105,21 +122,26 @@
   font-size: 11.5px;
   font-weight: 600;
   color: var(--ink-3);
+  transition: color 0.15s ease;
 }
 
 .tabIcon {
-  font-size: 21px;
   display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 28px;
+  border-radius: 999px;
+  font-size: 20px;
+  transition: background 0.2s var(--ease);
 }
 
 .tab.active {
   color: var(--primary);
 }
 
-@media (max-width: 767px) {
-  .titleHiddenOnPhone {
-    display: none;
-  }
+.tab.active .tabIcon {
+  background: var(--primary-soft);
 }
 
 @media (min-width: 768px) {
@@ -131,10 +153,6 @@
     padding-bottom: 48px;
   }
 
-  .titleHiddenOnPhone {
-    visibility: hidden;
-  }
-
   .topTabs {
     display: flex;
     gap: 4px;
@@ -144,7 +162,7 @@
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    min-height: 38px;
+    min-height: 40px;
     padding: 0 12px;
     border-radius: 10px;
     font-size: 14px;

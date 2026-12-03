@@ -1,7 +1,7 @@
 /* The room-level forms: add tenants to an empty room, move the current tenants to
  * History, and the room's own settings. */
 import { useState, type FormEvent } from "react";
-import { FiPlus, FiX } from "react-icons/fi";
+import { FiArchive, FiChevronDown, FiChevronUp, FiPlus, FiX } from "react-icons/fi";
 import { addMonths, currentMonth, isMonthKey } from "../../data/months";
 import { tenantNames, type StayView } from "../../data/selectors";
 import type { Room, TenantDraft, TenantField } from "../../data/types";
@@ -9,14 +9,16 @@ import { useI18n } from "../../i18n/language";
 import { numberToInput, parseNumberInput } from "../../lib/format";
 import { Button } from "../../ui/Button";
 import { TextAreaField, TextField } from "../../ui/Field";
+import { MonthField } from "../../ui/MonthField";
 import { Sheet } from "../../ui/Sheet";
 import { useSave } from "../common/useSave";
 import { fieldInputProps } from "../tenants/TenantSheet";
 import styles from "./room.module.css";
 
 const MAX_PEOPLE = 4;
-/** The rest of a tenant's details can be filled in later from their own page. */
-const QUICK_FIELDS: TenantField[] = ["Name", "Phone", "Aadhaar", "Address", "College"];
+/** Name and phone first; the rest is one tap away (and can be filled in later too). */
+const QUICK_FIELDS: TenantField[] = ["Name", "Phone"];
+const MORE_FIELDS: TenantField[] = ["Aadhaar", "Address", "College"];
 
 const isDueDay = (n: number | null) => n !== null && Number.isInteger(n) && n >= 1 && n <= 31;
 
@@ -26,6 +28,7 @@ export function StartStaySheet({ room, onClose }: { room: Room; onClose: () => v
   const [startMonth, setStartMonth] = useState(currentMonth());
   const [dueDay, setDueDay] = useState(numberToInput(room["Due day"]));
   const [people, setPeople] = useState<TenantDraft[]>([{}]);
+  const [more, setMore] = useState<boolean[]>([false]);
   const [tried, setTried] = useState(false);
 
   const named = people.filter((p) => p.Name?.trim());
@@ -36,6 +39,14 @@ export function StartStaySheet({ room, onClose }: { room: Room; onClose: () => v
   };
 
   const setPerson = (i: number, field: TenantField, value: string) => setPeople((list) => list.map((p, j) => (j === i ? { ...p, [field]: value } : p)));
+  const addPerson = () => {
+    setPeople((list) => [...list, {}]);
+    setMore((list) => [...list, false]);
+  };
+  const removePerson = (i: number) => {
+    setPeople((list) => list.filter((_, j) => j !== i));
+    setMore((list) => list.filter((_, j) => j !== i));
+  };
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -50,25 +61,33 @@ export function StartStaySheet({ room, onClose }: { room: Room; onClose: () => v
       footer={<Button variant="primary" block type="submit" form="stay-form" disabled={busy}>{busy ? t.common.saving : t.common.save}</Button>}>
       <form id="stay-form" onSubmit={submit} noValidate>
         <div className={styles.grid2}>
-          <TextField label={t.startStay.startMonth} type="month" value={startMonth} onChange={setStartMonth} error={tried ? errors.month : undefined} />
+          <MonthField label={t.startStay.startMonth} value={startMonth} onChange={setStartMonth} error={tried ? errors.month : undefined} />
           <TextField label={t.startStay.dueDay} inputMode="numeric" value={dueDay} onChange={setDueDay} error={tried ? errors.dueDay : undefined} />
         </div>
+
         {people.map((person, i) => (
-          <fieldset key={i} className={styles.person}>
+          <section key={i} className={styles.person} aria-label={t.startStay.tenantN(i + 1)}>
             <div className={styles.personHead}>
-              <legend className={styles.personTitle}>{t.startStay.tenantN(i + 1)}</legend>
+              <span className={styles.badge} aria-hidden>{i + 1}</span>
+              <h3 className={styles.personTitle}>{t.startStay.tenantN(i + 1)}</h3>
               {people.length > 1 && (
-                <Button size="sm" icon={<FiX />} onClick={() => setPeople((list) => list.filter((_, j) => j !== i))}>{t.startStay.removePerson}</Button>
+                <button type="button" className={styles.remove} onClick={() => removePerson(i)} aria-label={t.startStay.removePerson}><FiX /></button>
               )}
             </div>
-            {QUICK_FIELDS.map((f) => (
+            {[...QUICK_FIELDS, ...(more[i] ? MORE_FIELDS : [])].map((f) => (
               <TextField key={f} label={t.tenant.fields[f]} optional={f !== "Name"} autoComplete="off" value={person[f] ?? ""}
                 onChange={(v) => setPerson(i, f, v)} error={tried && i === 0 && f === "Name" ? errors.people : undefined} {...fieldInputProps(f)} />
             ))}
-          </fieldset>
+            <button type="button" className={styles.moreToggle} aria-expanded={more[i]}
+              onClick={() => setMore((list) => list.map((v, j) => (j === i ? !v : v)))}>
+              <span>{more[i] ? t.startStay.lessDetails : t.startStay.moreDetails}</span>
+              {more[i] ? <FiChevronUp aria-hidden /> : <FiChevronDown aria-hidden />}
+            </button>
+          </section>
         ))}
+
         {people.length < MAX_PEOPLE && (
-          <Button block icon={<FiPlus />} onClick={() => setPeople((list) => [...list, {}])}>{t.startStay.addPerson}</Button>
+          <button type="button" className={styles.addPerson} onClick={addPerson}><FiPlus aria-hidden /> {t.startStay.addPerson}</button>
         )}
       </form>
     </Sheet>
@@ -100,13 +119,13 @@ export function MoveToHistorySheet({ room, active, onClose }: { room: Room; acti
       }>
       <form id="move-form" onSubmit={submit} noValidate>
         <p className={styles.message}>{t.move.message(tenantNames(active.tenants))}</p>
-        <TextField label={t.move.endMonth} type="month" value={endMonth} onChange={setEndMonth} error={error} />
+        <MonthField label={t.move.endMonth} value={endMonth} onChange={setEndMonth} error={error} />
       </form>
     </Sheet>
   );
 }
 
-export function RoomSettingsSheet({ room, onClose }: { room: Room; onClose: () => void }) {
+export function RoomSettingsSheet({ room, onClose, onMoveToHistory }: { room: Room; onClose: () => void; onMoveToHistory?: () => void }) {
   const { t } = useI18n();
   const { save, busy } = useSave();
   const [name, setName] = useState(room.Room);
@@ -141,6 +160,12 @@ export function RoomSettingsSheet({ room, onClose }: { room: Room; onClose: () =
         </div>
         <TextAreaField label={t.roomSettings.notes} optional value={notes} onChange={setNotes} />
       </form>
+      {onMoveToHistory && (
+        <section className={styles.dangerZone}>
+          <h3 className={styles.dangerTitle}>{t.room.danger}</h3>
+          <Button variant="danger" block icon={<FiArchive />} onClick={onMoveToHistory}>{t.room.moveToHistory}</Button>
+        </section>
+      )}
     </Sheet>
   );
 }

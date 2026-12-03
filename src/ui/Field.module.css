@@ -6,7 +6,7 @@
 }
 
 .label {
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--ink-2);
   padding-left: 2px;
@@ -19,11 +19,11 @@
 
 .input {
   width: 100%;
-  min-height: var(--touch);
-  padding: 10px 12px;
-  border: 1px solid var(--line);
+  min-height: 48px;
+  padding: 11px 14px;
+  border: 1.5px solid transparent;
   border-radius: 12px;
-  background: var(--surface);
+  background: var(--surface-sunken);
   font-size: 16px; /* 16px stops iOS zooming into the field */
   color: var(--ink);
   outline: none;
@@ -36,7 +36,19 @@
 
 .input:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px var(--primary-soft);
+  background: var(--surface);
+  box-shadow: 0 0 0 4px var(--primary-soft);
+}
+
+.input[readonly] {
+  background: var(--bg);
+  color: var(--ink-2);
+  cursor: default;
+}
+
+.input[readonly]:focus {
+  border-color: transparent;
+  box-shadow: none;
 }
 
 .invalid,

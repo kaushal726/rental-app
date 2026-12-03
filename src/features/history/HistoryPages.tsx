@@ -8,6 +8,7 @@ import type { Tenant } from "../../data/types";
 import { useI18n } from "../../i18n/language";
 import { formatMoney } from "../../lib/format";
 import { Chip, EmptyState } from "../../ui/feedback";
+import { Group } from "../../ui/Group";
 import { LoadError, LoadingCards } from "../../ui/PageStates";
 import { BillList } from "../bills/BillList";
 import { TenantList } from "../tenants/TenantList";
@@ -23,6 +24,7 @@ export function HistoryPage() {
   const views = historyViews(state.data);
   if (!views.length) return <EmptyState icon={<FiArchive />} title={t.history.emptyTitle} message={t.history.emptyText} />;
   return (
+    <Group className="enter" title={t.nav.history} count={views.length}>
     <ul className={styles.list}>
       {views.map(({ stay, tenants, bills, due }) => (
         <li key={stay.StayId}>
@@ -37,6 +39,7 @@ export function HistoryPage() {
         </li>
       ))}
     </ul>
+    </Group>
   );
 }
 
@@ -51,7 +54,7 @@ export function HistoryStayPage({ stayId }: { stayId: string }) {
   if (!view) return <EmptyState icon={<FiArchive />} title={t.history.notFound} />;
   const { stay, tenants, bills, due } = view;
   return (
-    <>
+    <div className="enter stack">
       <section className={styles.head}>
         <h2 className={styles.title}>{stay.Room}</h2>
         <p className={styles.facts}>{t.history.range(month(stay["Start month"]), month(stay["End month"]))}</p>
@@ -59,11 +62,15 @@ export function HistoryStayPage({ stayId }: { stayId: string }) {
         {stay.Note && <p className={styles.note}>{stay.Note}</p>}
         {due > 0 && <Chip tone="due">{t.rooms.dueAmount(formatMoney(due))}</Chip>}
       </section>
-      <h3 className={styles.sectionTitle}>{t.room.tenants}</h3>
-      <TenantList tenants={tenants} onOpen={setTenant} />
-      <h3 className={styles.sectionTitle}>{t.room.bills}</h3>
-      {bills.length ? <BillList bills={bills} /> : <EmptyState icon={<FiArchive />} title={t.room.noBillsTitle} />}
+      <Group title={t.room.tenants} count={tenants.length}>
+        <TenantList tenants={tenants} onOpen={setTenant} />
+      </Group>
+      {bills.length ? (
+        <Group title={t.room.bills} count={bills.length}><BillList bills={bills} /></Group>
+      ) : (
+        <EmptyState icon={<FiArchive />} title={t.room.noBillsTitle} />
+      )}
       {tenant && <TenantSheet tenant={tenant} roomName={stay.Room} readOnly onClose={() => setTenant(null)} />}
-    </>
+    </div>
   );
 }

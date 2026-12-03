@@ -1,8 +1,9 @@
 /* A tenant's details: an edit form for current tenants, a read-only list for History. */
 import { useState, type FormEvent } from "react";
+import { FiChevronDown, FiChevronUp } from "react-icons/fi";
 import { TENANT_FIELDS, type Tenant, type TenantField } from "../../data/types";
 import { useI18n } from "../../i18n/language";
-import { telHref } from "../../lib/format";
+import { telHref } from "../../lib/contact";
 import { Button } from "../../ui/Button";
 import { TextField } from "../../ui/Field";
 import { Sheet } from "../../ui/Sheet";
@@ -36,6 +37,7 @@ export function TenantSheet({ tenant, stayId, roomName, readOnly, onClose }: Ten
   const [form, setForm] = useState<Record<TenantField, string>>(() =>
     Object.fromEntries(TENANT_FIELDS.map((f) => [f, tenant?.[f] ?? ""])) as Record<TenantField, string>);
   const [tried, setTried] = useState(false);
+  const [showFamily, setShowFamily] = useState(() => FAMILY_FIELDS.some((f) => tenant?.[f]));
   const nameError = tried && !form.Name.trim() ? t.tenant.nameRequired : undefined;
 
   if (readOnly && tenant) {
@@ -65,8 +67,10 @@ export function TenantSheet({ tenant, stayId, roomName, readOnly, onClose }: Ten
       <form id="tenant-form" onSubmit={submit} noValidate>
         <h3 className={styles.section}>{t.tenant.sectionPersonal}</h3>
         {PERSONAL_FIELDS.map(field)}
-        <h3 className={styles.section}>{t.tenant.sectionFamily}</h3>
-        {FAMILY_FIELDS.map(field)}
+        <button type="button" className={styles.disclosure} onClick={() => setShowFamily((v) => !v)} aria-expanded={showFamily}>
+          {t.tenant.sectionFamily} {showFamily ? <FiChevronUp aria-hidden /> : <FiChevronDown aria-hidden />}
+        </button>
+        {showFamily && FAMILY_FIELDS.map(field)}
       </form>
     </Sheet>
   );

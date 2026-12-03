@@ -1,7 +1,7 @@
 import { FiChevronRight, FiPhone } from "react-icons/fi";
 import type { Tenant } from "../../data/types";
 import { useI18n } from "../../i18n/language";
-import { telHref } from "../../lib/format";
+import { telHref } from "../../lib/contact";
 import styles from "./tenants.module.css";
 
 /** People in a stay; tapping one opens their details. */
