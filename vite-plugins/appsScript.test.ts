@@ -158,3 +158,23 @@ describe("saveBills", () => {
     expect(data.rooms[0]).toMatchObject({ RoomId: "R1", Room: "New Room", Status: "Vacant" });
   });
 });
+
+describe("changing a room's rate", () => {
+  it("updates bills whose electricity is due, never paid ones", () => {
+    startRoomA();
+    ok("saveBill", { bill: bill({ Month: "2026-11", Rate: 9, "Previous reading": 90, "Electric status": "Paid" }) });
+    ok("saveBill", { bill: bill({ Month: "2026-12", Rate: 9, "Meter reading": 110, "Previous reading": 100, "Electric status": "Due" }) });
+    ok("saveBill", { bill: bill({ Month: "2027-01", Rate: 9, "Meter reading": null, "Previous reading": 110, "Electric status": "Due" }) });
+    const data = ok("saveRoom", { room: { ...room, RoomId: "R1", Status: "Occupied", "Electric rate": 10 } });
+    expect(data.bills.map((b: { Rate: number }) => b.Rate)).toEqual([9, 10, 10]);
+    // Only the Rate cells change: the charge formula stays, so the Sheet shows units × new rate.
+    expect(sheet.getSheetByName("Bills")!.getRange(3, 12, 1, 1).getValues()[0][0]).toBe('=IF(OR(J3="",K3=""),"",J3*K3)');
+  });
+
+  it("leaves bills alone when only the name changes", () => {
+    startRoomA();
+    ok("saveBill", { bill: bill({ Month: "2026-12", Rate: 7, "Previous reading": 90, "Electric status": "Due" }) });
+    const data = ok("saveRoom", { room: { ...room, RoomId: "R1", Status: "Occupied", Room: "Renamed" } });
+    expect(data.bills[0].Rate).toBe(7);
+  });
+});

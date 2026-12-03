@@ -185,8 +185,29 @@ function saveRoom_(input) {
   requireText_(room.Room, "Room name");
   requireNumber_(room["Electric rate"], "Electric rate");
   requireDueDay_(room["Due day"]);
-  if (ROOM_STATUSES.indexOf(room.Status) < 0) room.Status = room.RoomId ? findRow_("rooms", room.RoomId).record.Status : "Vacant";
+  const before = room.RoomId ? findRow_("rooms", room.RoomId).record : null;
+  if (ROOM_STATUSES.indexOf(room.Status) < 0) room.Status = before ? before.Status : "Vacant";
   upsert_("rooms", room);
+  if (before && Number(before["Electric rate"]) !== Number(room["Electric rate"])) applyRateToDueBills_(room.RoomId, Number(room["Electric rate"]));
+}
+
+/** A new rate also counts for this room's bills whose electricity is not paid yet;
+ * paid bills keep the rate they were paid at. One write covering the changed rows. */
+function applyRateToDueBills_(roomId, rate) {
+  const rows = readTab_("bills");
+  const due = rows.filter(r => r.record.RoomId === roomId && r.record["Electric status"] === "Due" && r.record.Rate !== rate);
+  if (!due.length) return;
+  const first = Math.min.apply(null, due.map(r => r.rowNumber));
+  const last = Math.max.apply(null, due.map(r => r.rowNumber));
+  const dueRows = new Set(due.map(r => r.rowNumber));
+  const byRow = {};
+  rows.forEach(r => (byRow[r.rowNumber] = r.record.Rate));
+  const values = [];
+  for (let row = first; row <= last; row++) values.push([toCell_("Rate", dueRows.has(row) ? rate : byRow[row])]);
+  const sheet = sheetFor_("bills");
+  const column = headersOf_(sheet, "bills").indexOf("Rate") + 1;
+  forgetTab_("bills");
+  sheet.getRange(first, column, values.length, 1).setValues(values);
 }
 
 function saveTenant_(input) {
