@@ -13,7 +13,7 @@ export interface Connection {
 }
 
 /** The live Sheet's web app. Dev builds leave it out so they talk to the local mock instead. */
-const LIVE_SHEET_API_URL = "https://script.google.com/macros/s/AKfycbx4OryBfFgpN5NgOfQ1tKi8eg9BNr6fFw0RGOqJ8m_juTRQNuimCHBCb71g46T4I8JGdw/exec";
+const LIVE_SHEET_API_URL = "https://script.google.com/macros/s/AKfycbyJqXZYo5J5PC-vjBilQ9Dm4Zado-uGlRgFrRem6XEcH6B3XcsUoQOgYICQJD3BqbAcHA/exec";
 export const BUILT_IN_API_URL: string | null = import.meta.env.DEV ? null : LIVE_SHEET_API_URL;
 
 const STORAGE_KEY = "rental_app_connection_v1";
