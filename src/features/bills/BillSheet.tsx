@@ -2,11 +2,11 @@
  * and one question (money received?); month, rent, rate, previous reading, separate
  * statuses and a note sit behind "Change". Totals follow the same rule as the Sheet. */
 import { useState, type FormEvent } from "react";
-import { FiChevronDown, FiChevronUp, FiTrash2 } from "react-icons/fi";
-import { billAmounts, nextBillDefaults, readingWentDown } from "../../data/billing";
+import { HiOutlineChevronDown, HiOutlineChevronUp, HiOutlineTrash } from "react-icons/hi2";
+import { billAmounts, billDefaultsForMonth, nextBillDefaults, readingWentDown } from "../../data/billing";
 import { withBill, withoutBill } from "../../data/changes";
 import { isMonthKey } from "../../data/months";
-import type { Bill, PaymentStatus, Room } from "../../data/types";
+import type { Bill, MonthKey, PaymentStatus, Room } from "../../data/types";
 import { useI18n } from "../../i18n/language";
 import { formatMoney, numberToInput, parseNumberInput } from "../../lib/format";
 import { Button } from "../../ui/Button";
@@ -22,6 +22,7 @@ interface BillSheetProps {
   stayId: string;
   room: Room;
   stayBills: Bill[];
+  targetMonth?: MonthKey;
   /** The bill being edited; a new month when absent. */
   bill?: Bill;
   onClose: () => void;
@@ -30,8 +31,8 @@ interface BillSheetProps {
 const STATUSES: PaymentStatus[] = ["Paid", "Due", "N/A"];
 type Received = "no" | "yes";
 
-function initialForm({ bill, stayBills, room }: BillSheetProps) {
-  const source = bill ?? { ...nextBillDefaults(stayBills, room), "Meter reading": null, "Rent status": "Due" as PaymentStatus, Note: "" };
+function initialForm({ bill, stayBills, room, targetMonth }: BillSheetProps) {
+  const source = bill ?? { ...(targetMonth ? billDefaultsForMonth(stayBills, room, targetMonth) : nextBillDefaults(stayBills, room)), "Meter reading": null, "Rent status": "Due" as PaymentStatus, Note: "" };
   return {
     Month: source.Month,
     Rent: numberToInput(source.Rent),
@@ -102,7 +103,7 @@ export function BillSheet(props: BillSheetProps) {
     <Sheet open onClose={onClose} size="full" title={isMonthKey(form.Month) ? t.quickBill.forMonth(month(form.Month)) : t.bill.newTitle} subtitle={props.room.Room}
       footer={
         <>
-          {bill && <Button variant="danger" icon={<FiTrash2 />} onClick={remove} disabled={busy} aria-label={t.common.delete}>{t.common.delete}</Button>}
+          {bill && <Button variant="danger" icon={<HiOutlineTrash />} onClick={remove} disabled={busy} aria-label={t.common.delete}>{t.common.delete}</Button>}
           <Button className={styles.saveButton} variant="primary" type="submit" form="bill-form" disabled={busy}>{busy ? t.common.saving : t.common.save}</Button>
         </>
       }>
@@ -138,7 +139,7 @@ export function BillSheet(props: BillSheetProps) {
         )}
 
         <button type="button" className={styles.disclosure} onClick={() => setShowDetails((v) => !v)} aria-expanded={showDetails}>
-          {showDetails ? <FiChevronUp aria-hidden /> : <FiChevronDown aria-hidden />}
+          {showDetails ? <HiOutlineChevronUp aria-hidden /> : <HiOutlineChevronDown aria-hidden />}
           {showDetails ? t.quickBill.hideDetails : t.quickBill.editDetails}
         </button>
 

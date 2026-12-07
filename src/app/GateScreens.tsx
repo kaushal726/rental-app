@@ -1,6 +1,6 @@
 /* Full-screen steps before the app: connect to the Sheet, then choose or enter the PIN. */
 import { useState, type FormEvent, type ReactNode } from "react";
-import { FiDatabase, FiLock } from "react-icons/fi";
+import { HiOutlineCircleStack, HiOutlineLockClosed } from "react-icons/hi2";
 import { BUILT_IN_API_URL, connectionFromHash, isValidApiUrl, isValidKey, setConnection } from "../api/connection";
 import { useI18n } from "../i18n/language";
 import { Button } from "../ui/Button";
@@ -45,7 +45,7 @@ export function ConnectScreen() {
   };
 
   return (
-    <Gate icon={<FiDatabase />} title={t.gate.connectTitle} text={askUrl ? t.gate.connectText : t.gate.keyOnlyText}>
+    <Gate icon={<HiOutlineCircleStack />} title={t.gate.connectTitle} text={askUrl ? t.gate.connectText : t.gate.keyOnlyText}>
       <form onSubmit={submit} noValidate>
         {askUrl && (
           <TextField label={t.gate.urlLabel} value={url} onChange={setUrl} placeholder="https://script.google.com/macros/s/…/exec" inputMode="url" autoComplete="off"
@@ -87,7 +87,7 @@ export function PinScreen() {
   };
 
   return (
-    <Gate icon={<FiLock />} title={t.gate.enterTitle} text={t.gate.enterText}>
+    <Gate icon={<HiOutlineLockClosed />} title={t.gate.enterTitle} text={t.gate.enterText}>
       <form onSubmit={submit} noValidate>
         <TextField label={t.gate.pinLabel} value={pin} onChange={(v) => setPin(v.replace(/\D/g, ""))} autoFocus error={error} {...PIN_INPUT} />
         <Button type="submit" variant="primary" block disabled={busy}>{t.gate.unlock}</Button>

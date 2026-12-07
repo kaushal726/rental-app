@@ -14,8 +14,8 @@
   align-items: center;
   gap: 12px;
   width: 100%;
-  min-height: 64px;
-  padding: 12px 16px;
+  min-height: 72px;
+  padding: 14px 18px;
   border: none;
   background: none;
   text-align: left;
@@ -35,7 +35,7 @@ button.row:active {
 
 .month {
   font-size: 15px;
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .breakdown {
@@ -62,7 +62,7 @@ button.row:active {
 
 .total {
   font-size: 15.5px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .pill {
@@ -107,10 +107,10 @@ button.row:active {
   min-height: 64px;
   padding: 8px 16px;
   border: 1.5px solid var(--line-strong);
-  border-radius: 16px;
+  border-radius: 12px;
   background: var(--surface);
   font-size: 30px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.01em;
   outline: none;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -145,8 +145,8 @@ button.row:active {
 .result {
   margin-bottom: 20px;
   padding: 6px 16px;
-  border-radius: 16px;
-  background: var(--surface);
+  border-radius: 12px;
+  background: var(--bg);
   border: 1px solid var(--line);
 }
 
@@ -167,7 +167,7 @@ button.row:active {
 .resultTotal {
   border-top: 1px dashed var(--line-strong);
   font-size: 17px;
-  font-weight: 750;
+  font-weight: 600;
   color: var(--ink);
 }
 
@@ -210,6 +210,7 @@ button.row:active {
   grid-template-columns: 1fr 1fr;
   gap: 0 12px;
 }
+@media (max-width:470px) { .grid2 { grid-template-columns:1fr; } }
 
 .saveButton {
   flex: 1;

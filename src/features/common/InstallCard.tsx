@@ -1,7 +1,7 @@
 /* Offers to install the app: a button where the browser allows it, Share → Add to Home
  * Screen steps on iPhone. `dismissible` adds "Not now" (used on Home). */
 import { useState } from "react";
-import { FiDownload, FiX } from "react-icons/fi";
+import { HiOutlineArrowDownTray, HiOutlineXMark } from "react-icons/hi2";
 import { APP_NAME } from "../../app/brand";
 import { dismissInstall, isInstallDismissed, promptInstall, useInstallState } from "../../app/install";
 import { useI18n } from "../../i18n/language";
@@ -23,11 +23,11 @@ export function InstallCard({ dismissible }: { dismissible?: boolean }) {
         <p className={styles.sub}>{state === "ios" ? t.install.iosSteps : state === "installed" ? t.install.installedText : t.install.text}</p>
       </div>
       {state === "available" && (
-        <Button size="sm" variant="primary" icon={<FiDownload />} onClick={() => void promptInstall()}>{t.install.button}</Button>
+        <Button size="sm" variant="primary" icon={<HiOutlineArrowDownTray />} onClick={() => void promptInstall()}>{t.install.button}</Button>
       )}
       {dismissible && (
         <button type="button" className={styles.close} aria-label={t.install.notNow}
-          onClick={() => { dismissInstall(); setHidden(true); }}><FiX /></button>
+          onClick={() => { dismissInstall(); setHidden(true); }}><HiOutlineXMark /></button>
       )}
     </section>
   );

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FiEdit3, FiEye, FiLock, FiLogOut, FiRefreshCw, FiUnlock } from "react-icons/fi";
+import { HiOutlinePencilSquare, HiOutlineEye, HiOutlineLockClosed, HiOutlineArrowRightOnRectangle, HiOutlineArrowPath, HiOutlineLockOpen } from "react-icons/hi2";
 import { setConnection, useConnection } from "../../api/connection";
 import { APP_NAME } from "../../app/brand";
 import { ChoosePinForm } from "../../app/GateScreens";
@@ -44,8 +44,8 @@ export function SettingsPage() {
         <p className={styles.status}><span className={styles.dot} aria-hidden /> {t.settings.connected}</p>
         {connection && <p className={styles.url}>{connection.url}</p>}
         <div className={styles.actions}>
-          <Button icon={<FiRefreshCw />} onClick={() => { reload(); toast(t.settings.reloaded); }}>{t.settings.reload}</Button>
-          <Button variant="danger" icon={<FiLogOut />} onClick={disconnect}>{t.settings.disconnect}</Button>
+          <Button icon={<HiOutlineArrowPath />} onClick={() => { reload(); toast(t.settings.reloaded); }}>{t.settings.reload}</Button>
+          <Button variant="danger" icon={<HiOutlineArrowRightOnRectangle />} onClick={disconnect}>{t.settings.disconnect}</Button>
         </div>
       </section>
 
@@ -55,7 +55,7 @@ export function SettingsPage() {
           {!canEdit && <span className={styles.viewBadge}>{t.viewOnly.badge}</span>}
         </h2>
         <p className={styles.pinText}>{canEdit ? t.viewOnly.textOff : t.viewOnly.textOn}</p>
-        <Button variant={canEdit ? "secondary" : "primary"} icon={canEdit ? <FiEye /> : <FiEdit3 />}
+        <Button variant={canEdit ? "secondary" : "primary"} icon={canEdit ? <HiOutlineEye /> : <HiOutlinePencilSquare />}
           onClick={() => { setViewOnly(canEdit); toast(canEdit ? t.viewOnly.turnedOn : t.viewOnly.turnedOff); }}>
           {canEdit ? t.viewOnly.turnOn : t.viewOnly.turnOff}
         </Button>
@@ -66,11 +66,11 @@ export function SettingsPage() {
         <p className={styles.pinText}>{pin === "off" ? t.settings.pinOffText : t.settings.pinOnText}</p>
         <div className={styles.actions}>
           {pin === "off" ? (
-            <Button icon={<FiLock />} onClick={() => setChoosing(true)}>{t.settings.setPin}</Button>
+            <Button icon={<HiOutlineLockClosed />} onClick={() => setChoosing(true)}>{t.settings.setPin}</Button>
           ) : (
             <>
-              <Button icon={<FiLock />} onClick={lock}>{t.settings.lockNow}</Button>
-              <Button icon={<FiUnlock />} onClick={() => { forgetPin(); toast(t.settings.pinRemoved); }}>{t.settings.removePin}</Button>
+              <Button icon={<HiOutlineLockClosed />} onClick={lock}>{t.settings.lockNow}</Button>
+              <Button icon={<HiOutlineLockOpen />} onClick={() => { forgetPin(); toast(t.settings.pinRemoved); }}>{t.settings.removePin}</Button>
             </>
           )}
         </div>

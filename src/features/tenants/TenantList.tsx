@@ -1,4 +1,4 @@
-import { FiChevronRight, FiPhone } from "react-icons/fi";
+import { HiOutlineChevronRight, HiOutlinePhone } from "react-icons/hi2";
 import type { Tenant } from "../../data/types";
 import { useI18n } from "../../i18n/language";
 import { telHref } from "../../lib/contact";
@@ -17,10 +17,10 @@ export function TenantList({ tenants, onOpen }: { tenants: Tenant[]; onOpen: (te
               <span className={styles.name}>{tenant.Name}</span>
               <span className={styles.sub}>{[tenant.Phone, tenant.College || tenant.Purpose].filter(Boolean).join(" · ")}</span>
             </span>
-            <FiChevronRight className={styles.chevron} aria-hidden />
+            <HiOutlineChevronRight className={styles.chevron} aria-hidden />
           </button>
           {tenant.Phone && (
-            <a className={styles.call} href={telHref(tenant.Phone)} aria-label={`${t.common.call} ${tenant.Name}`}><FiPhone /></a>
+            <a className={styles.call} href={telHref(tenant.Phone)} aria-label={`${t.common.call} ${tenant.Name}`}><HiOutlinePhone /></a>
           )}
         </li>
       ))}

@@ -1,6 +1,6 @@
 /* Monthly bills, newest first, one calm row each. Used by a room (editable) and by History
  * (read only). One pill per row: "Paid" or "₹X due". */
-import { FiAlertTriangle, FiCheck } from "react-icons/fi";
+import { HiOutlineExclamationTriangle, HiOutlineCheck } from "react-icons/hi2";
 import { amountDue, billAmounts, readingPending, readingWentDown } from "../../data/billing";
 import type { Bill } from "../../data/types";
 import { useI18n } from "../../i18n/language";
@@ -36,7 +36,7 @@ function BillRow({ bill, onOpen, onMarkPaid, busyId }: { bill: Bill } & Omit<Bil
           {t.room.rent} {formatMoney(bill.Rent ?? 0)}
           {charge !== null && <> · {t.room.electricity} {formatMoney(charge)} ({t.room.units(units ?? 0)})</>}
         </span>
-        {readingWentDown(bill) && <span className={styles.warn}><FiAlertTriangle aria-hidden /> {t.room.readingWentDown}</span>}
+        {readingWentDown(bill) && <span className={styles.warn}><HiOutlineExclamationTriangle aria-hidden /> {t.room.readingWentDown}</span>}
       </span>
       <span className={styles.rowEnd}>
         <span className={styles.total + " num"}>{formatMoney(total)}</span>
@@ -45,7 +45,7 @@ function BillRow({ bill, onOpen, onMarkPaid, busyId }: { bill: Bill } & Omit<Bil
         ) : readingPending(bill) ? (
           <span className={cx(styles.pill, styles.pillDue)}>{t.quickBill.readingPending}</span>
         ) : (
-          <span className={cx(styles.pill, styles.pillPaid)}><FiCheck aria-hidden /> {t.home.paidUp}</span>
+          <span className={cx(styles.pill, styles.pillPaid)}><HiOutlineCheck aria-hidden /> {t.home.paidUp}</span>
         )}
       </span>
     </>
@@ -55,7 +55,7 @@ function BillRow({ bill, onOpen, onMarkPaid, busyId }: { bill: Bill } & Omit<Bil
       {onOpen ? <button type="button" className={styles.row} onClick={() => onOpen(bill)}>{content}</button> : <div className={styles.row}>{content}</div>}
       {onMarkPaid && due > 0 && (
         <div className={styles.rowAction}>
-          <Button size="sm" icon={<FiCheck />} disabled={busyId === bill.BillId} onClick={() => onMarkPaid(bill)}>
+          <Button size="sm" icon={<HiOutlineCheck />} disabled={busyId === bill.BillId} onClick={() => onMarkPaid(bill)}>
             {busyId === bill.BillId ? t.common.saving : t.home.markPaid}
           </Button>
         </div>

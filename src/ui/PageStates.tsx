@@ -1,4 +1,4 @@
-import { FiAlertCircle } from "react-icons/fi";
+import { HiOutlineExclamationCircle } from "react-icons/hi2";
 import { useI18n } from "../i18n/language";
 import { Button } from "./Button";
 import { EmptyState, Skeleton } from "./feedback";
@@ -16,7 +16,7 @@ export function LoadingCards({ count = 4, height = 112 }: { count?: number; heig
 export function LoadError({ code, onRetry }: { code: string; onRetry: () => void }) {
   const { t, error } = useI18n();
   return (
-    <EmptyState icon={<FiAlertCircle />} title={t.common.loadErrorTitle} message={error(code)}
+    <EmptyState icon={<HiOutlineExclamationCircle />} title={t.common.loadErrorTitle} message={error(code)}
       action={<Button variant="primary" onClick={onRetry}>{t.common.retry}</Button>} />
   );
 }

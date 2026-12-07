@@ -21,9 +21,9 @@
   width: 100%;
   min-height: 48px;
   padding: 11px 14px;
-  border: 1.5px solid transparent;
-  border-radius: 12px;
-  background: var(--surface-sunken);
+  border: 1px solid var(--line-strong);
+  border-radius: 11px;
+  background: var(--surface);
   font-size: 16px; /* 16px stops iOS zooming into the field */
   color: var(--ink);
   outline: none;

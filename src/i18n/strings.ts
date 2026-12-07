@@ -10,16 +10,17 @@ type Fn<A extends unknown[]> = (...args: A) => string;
 
 export interface Strings {
   monthNames: string[];
-  common: { save: Text; cancel: Text; saving: Text; retry: Text; edit: Text; delete: Text; call: Text; optional: Text; loadErrorTitle: Text };
+  common: { save: Text; cancel: Text; back: Text; close: Text; saving: Text; retry: Text; edit: Text; delete: Text; call: Text; optional: Text; loadErrorTitle: Text };
   nav: { home: Text; rooms: Text; history: Text; settings: Text };
+  create: { title: Text; action: Text; room: Text; roomHint: Text; stay: Text; stayHint: Text; tenant: Text; tenantHint: Text; bill: Text; billHint: Text; chooseRoom: Text; noVacant: Text; noOccupied: Text; back: Text };
   home: {
-    title: Text; monthTotal: Text; left: Text; older: Fn<[string]>; collected: Text; of: Fn<[string]>; toCollect: Text; percent: Fn<[number]>; prevMonth: Text; nextMonth: Text;
+    title: Text; monthTotal: Text; left: Text; older: Fn<[string]>; collected: Text; of: Fn<[string]>; toCollect: Text; percent: Fn<[number]>; prevMonth: Text; nextMonth: Text; chooseMonth: Text; currentMonth: Text; upcomingMonth: Text;
     owes: Text; needsBill: Text; paid: Text; vacant: Text; allCollected: Text; allCollectedText: Text;
     daysLate: Fn<[number]>; dueBy: Fn<[string]>; months: Fn<[number]>; whatsapp: Text; markPaid: Text; makeBill: Text;
     reminder: Fn<[string, string, string]>; confirmTitle: Text; confirmYes: Text; received: Text;
     paidUp: Text; noPhone: Text;
   };
-  roomsList: { subtitle: Fn<[number, number]>; perMonth: Fn<[string]> };
+  roomsList: { subtitle: Fn<[number, number]>; perMonth: Fn<[string]>; search: Text; all: Text; occupied: Text; vacant: Text; noMatches: Text };
   viewOnly: { badge: Text; title: Text; textOff: Text; textOn: Text; turnOn: Text; turnOff: Text; turnedOn: Text; turnedOff: Text };
   newRoom: { add: Text; title: Text; added: Text };
   install: { title: Fn<[string]>; text: Text; button: Text; iosSteps: Text; installed: Text; installedText: Text; notNow: Text };
@@ -53,7 +54,7 @@ export interface Strings {
     readingDownHint: Text; saved: Text; deleted: Text; deleteTitle: Text; deleteMessage: Text; firstMonthHint: Text;
   };
   tenant: {
-    newTitle: Text; sectionPersonal: Text; sectionFamily: Text; saved: Text; nameRequired: Text; fields: Record<TenantField, Text>;
+    newTitle: Text; sectionPersonal: Text; sectionFamily: Text; moreDetails: Text; lessDetails: Text; saved: Text; nameRequired: Text; fields: Record<TenantField, Text>;
   };
   startStay: {
     moreDetails: Text; lessDetails: Text;
@@ -76,11 +77,12 @@ export type ErrorCode =
 
 export const en: Strings = {
   monthNames: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-  common: { save: "Save", cancel: "Cancel", saving: "Saving…", retry: "Try again", edit: "Edit", delete: "Delete", call: "Call", optional: "optional", loadErrorTitle: "Couldn't load your data" },
+  common: { save: "Save", cancel: "Cancel", back: "Back", close: "Close", saving: "Saving…", retry: "Try again", edit: "Edit", delete: "Delete", call: "Call", optional: "optional", loadErrorTitle: "Couldn't load your data" },
   nav: { home: "Home", rooms: "Rooms", history: "History", settings: "Settings" },
+  create: { title: "Add to RentBook", action: "Add", room: "Room", roomHint: "Create a new space", stay: "Move in tenants", stayHint: "Start a stay in an empty room", tenant: "Person", tenantHint: "Add to an occupied room", bill: "Monthly bill", billHint: "Record rent and meter reading", chooseRoom: "Choose a room", noVacant: "No empty rooms. Add a room first.", noOccupied: "No occupied rooms yet. Move in tenants first.", back: "Back to choices" },
   home: {
     title: "Collection", monthTotal: "This month's total", left: "Still due", older: (a) => `Also ${a} due from earlier months`, collected: "Collected", of: (a) => `of ${a}`, toCollect: "Still to collect", percent: (p) => `${p}% collected`,
-    prevMonth: "Previous month", nextMonth: "Next month",
+    prevMonth: "Previous month", nextMonth: "Next month", chooseMonth: "Choose month", currentMonth: "Current month", upcomingMonth: "Upcoming month",
     owes: "To collect", needsBill: "Bill not made yet", paid: "Paid up", vacant: "Empty rooms",
     allCollected: "All collected", allCollectedText: "Nobody owes anything right now.",
     daysLate: (n) => (n === 1 ? "1 day late" : `${n} days late`), dueBy: (d) => `Due ${d}`, months: (n) => `${n} months`,
@@ -89,7 +91,7 @@ export const en: Strings = {
     confirmTitle: "Mark as received?", confirmYes: "Yes, received",
     received: "Marked as received", paidUp: "Paid", noPhone: "No phone number saved",
   },
-  roomsList: { subtitle: (o, t) => `${o} of ${t} occupied`, perMonth: (a) => `${a} / month` },
+  roomsList: { subtitle: (o, t) => `${o} of ${t} occupied`, perMonth: (a) => `${a} / month`, search: "Search rooms or tenants", all: "All", occupied: "Occupied", vacant: "Vacant", noMatches: "No rooms match your search." },
   viewOnly: {
     badge: "View only", title: "View only",
     textOff: "Turn on to make this phone view-only: it shows everything, but nothing can be changed.",
@@ -106,7 +108,7 @@ export const en: Strings = {
     calc: (units, rate, charge) => `${units} units × ${rate} = ${charge}`, receivedQ: "Money received?", notYet: "Not yet", received: "Received",
     editDetails: "Change month, rent or rate", hideDetails: "Hide details", forMonth: (m) => `Bill for ${m}`,
     inlineLabel: (m) => `${m} meter reading`, readingPending: "Meter reading pending", generate: "Make bill", generated: (m, total) => `${m} bill made: ${total}`,
-    fullForm: "Full form", preview: (total) => `Bill will be ${total}`,
+    fullForm: "Set rent & payment", preview: (total) => `Bill will be ${total}`,
   },
   errors: {
     unknown: "Something went wrong. Try again.",
@@ -161,7 +163,7 @@ export const en: Strings = {
     firstMonthHint: "First month: electricity starts from next month's reading.",
   },
   tenant: {
-    newTitle: "New person", sectionPersonal: "Personal details", sectionFamily: "Family", saved: "Details saved", nameRequired: "Name is required",
+    newTitle: "New person", sectionPersonal: "Personal details", sectionFamily: "Family", moreDetails: "More personal details", lessDetails: "Fewer details", saved: "Details saved", nameRequired: "Name is required",
     fields: {
       Name: "Name", Phone: "Phone", "Phone 2": "Second phone", Email: "Email", Aadhaar: "Aadhaar", PAN: "PAN", Address: "Address", City: "City",
       Purpose: "Purpose of stay", College: "School / college", "Father name": "Father's name", "Father phone": "Father's phone",
@@ -194,11 +196,12 @@ export const en: Strings = {
 
 export const hi: Strings = {
   monthNames: ["जन", "फ़र", "मार्च", "अप्रै", "मई", "जून", "जुला", "अग", "सित", "अक्टू", "नव", "दिस"],
-  common: { save: "सेव करें", cancel: "रद्द करें", saving: "सेव हो रहा है…", retry: "फिर से कोशिश करें", edit: "बदलें", delete: "हटाएँ", call: "कॉल करें", optional: "ज़रूरी नहीं", loadErrorTitle: "डेटा लोड नहीं हो सका" },
+  common: { save: "सेव करें", cancel: "रद्द करें", back: "वापस", close: "बंद करें", saving: "सेव हो रहा है…", retry: "फिर से कोशिश करें", edit: "बदलें", delete: "हटाएँ", call: "कॉल करें", optional: "ज़रूरी नहीं", loadErrorTitle: "डेटा लोड नहीं हो सका" },
   nav: { home: "होम", rooms: "कमरे", history: "पुराने", settings: "सेटिंग्स" },
+  create: { title: "RentBook में जोड़ें", action: "जोड़ें", room: "कमरा", roomHint: "नया कमरा बनाएँ", stay: "किरायेदार रखें", stayHint: "खाली कमरे में रहना शुरू करें", tenant: "व्यक्ति", tenantHint: "भरे हुए कमरे में जोड़ें", bill: "महीने का बिल", billHint: "किराया और मीटर रीडिंग दर्ज करें", chooseRoom: "कमरा चुनें", noVacant: "कोई कमरा खाली नहीं है। पहले कमरा जोड़ें।", noOccupied: "अभी कोई कमरा भरा नहीं है। पहले किरायेदार रखें।", back: "विकल्पों पर लौटें" },
   home: {
     title: "वसूली", monthTotal: "इस महीने का कुल", left: "बाकी", older: (a) => `पिछले महीनों का ${a} भी बाकी`, collected: "आया", of: (a) => `${a} में से`, toCollect: "वसूलना बाकी", percent: (p) => `${p}% आ गया`,
-    prevMonth: "पिछला महीना", nextMonth: "अगला महीना",
+    prevMonth: "पिछला महीना", nextMonth: "अगला महीना", chooseMonth: "महीना चुनें", currentMonth: "इस महीने", upcomingMonth: "आने वाला महीना",
     owes: "वसूलना है", needsBill: "बिल बनाना बाकी", paid: "जमा हो गया", vacant: "खाली कमरे",
     allCollected: "सब आ गया", allCollectedText: "अभी किसी का कुछ बाकी नहीं है।",
     daysLate: (n) => `${n} दिन लेट`, dueBy: (d) => `${d} तक`, months: (n) => `${n} महीने`,
@@ -207,7 +210,7 @@ export const hi: Strings = {
     confirmTitle: "पैसा मिल गया?", confirmYes: "हाँ, मिल गया",
     received: "जमा हो गया", paidUp: "जमा", noPhone: "फ़ोन नंबर सेव नहीं है",
   },
-  roomsList: { subtitle: (o, t) => `${t} में से ${o} भरे हैं`, perMonth: (a) => `${a} / महीना` },
+  roomsList: { subtitle: (o, t) => `${t} में से ${o} भरे हैं`, perMonth: (a) => `${a} / महीना`, search: "कमरा या किरायेदार खोजें", all: "सभी", occupied: "भरे", vacant: "खाली", noMatches: "इस खोज से कोई कमरा नहीं मिला।" },
   viewOnly: {
     badge: "सिर्फ़ देखने के लिए", title: "सिर्फ़ देखने वाला मोड",
     textOff: "चालू करने पर यह फ़ोन सब कुछ दिखाएगा, पर कुछ बदला नहीं जा सकेगा।",
@@ -224,7 +227,7 @@ export const hi: Strings = {
     calc: (units, rate, charge) => `${units} यूनिट × ${rate} = ${charge}`, receivedQ: "पैसा मिल गया?", notYet: "अभी नहीं", received: "मिल गया",
     editDetails: "महीना, किराया या रेट बदलें", hideDetails: "कम दिखाएँ", forMonth: (m) => `${m} का बिल`,
     inlineLabel: (m) => `${m} की मीटर रीडिंग`, readingPending: "बिजली की रीडिंग बाकी", generate: "बिल बनाएँ", generated: (m, total) => `${m} का बिल बन गया: ${total}`,
-    fullForm: "पूरा फ़ॉर्म", preview: (total) => `बिल ${total} बनेगा`,
+    fullForm: "किराया और भुगतान बदलें", preview: (total) => `बिल ${total} बनेगा`,
   },
   errors: {
     unknown: "कुछ गड़बड़ हो गई। फिर से कोशिश करें।",
@@ -279,7 +282,7 @@ export const hi: Strings = {
     firstMonthHint: "पहला महीना: बिजली अगले महीने की रीडिंग से जुड़ेगी।",
   },
   tenant: {
-    newTitle: "नया व्यक्ति", sectionPersonal: "व्यक्तिगत जानकारी", sectionFamily: "परिवार", saved: "जानकारी सेव हो गई", nameRequired: "नाम ज़रूरी है",
+    newTitle: "नया व्यक्ति", sectionPersonal: "व्यक्तिगत जानकारी", sectionFamily: "परिवार", moreDetails: "और व्यक्तिगत जानकारी", lessDetails: "कम जानकारी", saved: "जानकारी सेव हो गई", nameRequired: "नाम ज़रूरी है",
     fields: {
       Name: "नाम", Phone: "फ़ोन", "Phone 2": "दूसरा फ़ोन", Email: "ईमेल", Aadhaar: "आधार", PAN: "पैन", Address: "पता", City: "शहर",
       Purpose: "रहने का कारण", College: "स्कूल / कॉलेज", "Father name": "पिता का नाम", "Father phone": "पिता का फ़ोन",

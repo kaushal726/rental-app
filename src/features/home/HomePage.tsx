@@ -1,11 +1,11 @@
 /* Home: this month's collection at a glance, then who still owes (with call, WhatsApp
  * and one-tap "received"), rooms that need a bill, rooms paid up, and empty rooms. */
 import { useState } from "react";
-import { FiCheck, FiCheckCircle, FiChevronLeft, FiChevronRight, FiPhone, FiUserPlus } from "react-icons/fi";
+import { HiOutlineCheck, HiOutlineCheckCircle, HiOutlinePhone, HiOutlineUserPlus } from "react-icons/hi2";
 import { href } from "../../app/router";
 import { billAmounts } from "../../data/billing";
 import { collection, type OwesRow } from "../../data/collection";
-import { addMonths, currentMonth } from "../../data/months";
+import { currentMonth } from "../../data/months";
 import { tenantNames, type RoomView } from "../../data/selectors";
 import type { Bill } from "../../data/types";
 import { useCanEdit, useStore } from "../../data/store";
@@ -18,14 +18,14 @@ import { Group } from "../../ui/Group";
 import { LoadError, LoadingCards } from "../../ui/PageStates";
 import { BillSheet } from "../bills/BillSheet";
 import { QuickBill } from "../bills/QuickBill";
-import { InstallCard } from "../common/InstallCard";
 import { useMarkReceived } from "../common/useMarkReceived";
 import { WhatsAppIcon } from "../common/WhatsAppIcon";
+import { MonthNavigator } from "./MonthNavigator";
 import styles from "./home.module.css";
 
 export function HomePage() {
   const { state, reload } = useStore();
-  const { t, month: monthLabel } = useI18n();
+  const { t } = useI18n();
   const [month, setMonth] = useState(currentMonth());
   const [billFor, setBillFor] = useState<{ view: RoomView; bill?: Bill } | null>(null);
   const canEdit = useCanEdit();
@@ -37,17 +37,11 @@ export function HomePage() {
   const percent = c.expected > 0 ? Math.round((c.collected / c.expected) * 100) : 0;
   const monthLeft = Math.max(0, c.expected - c.collected);
   const olderDue = Math.max(0, c.pending - monthLeft);
-  const isCurrent = month === currentMonth();
 
   return (
     <div className={"enter " + styles.page}>
       {!canEdit && <p className={styles.viewOnly}>{t.viewOnly.badge}</p>}
-      <InstallCard dismissible />
-      <div className={styles.monthSwitch}>
-        <button type="button" className={styles.monthArrow} aria-label={t.home.prevMonth} onClick={() => setMonth(addMonths(month, -1))}><FiChevronLeft /></button>
-        <span className={styles.monthLabel}>{monthLabel(month)}</span>
-        <button type="button" className={styles.monthArrow} aria-label={t.home.nextMonth} disabled={isCurrent} onClick={() => setMonth(addMonths(month, 1))}><FiChevronRight /></button>
-      </div>
+      <MonthNavigator value={month} onChange={setMonth} />
 
       <section className={styles.hero}>
         <div className={styles.heroTop}>
@@ -74,12 +68,13 @@ export function HomePage() {
       </section>
 
       {c.owes.length > 0 ? (
-        <Group title={t.home.owes} count={c.owes.length}>
-          {c.owes.map((row) => <OwesCard key={row.view.room.RoomId} row={row} />)}
-        </Group>
+        <section className={styles.collectionSection}>
+          <div className={styles.sectionHead}><h2>{t.home.owes}</h2><span>{c.owes.length}</span></div>
+          <div className={styles.owesGrid}>{c.owes.map((row) => <OwesCard key={row.view.room.RoomId} row={row} />)}</div>
+        </section>
       ) : (
         <section className={styles.allClear}>
-          <FiCheckCircle className={styles.allClearIcon} aria-hidden />
+          <HiOutlineCheckCircle className={styles.allClearIcon} aria-hidden />
           <div>
             <p className={styles.allClearTitle}>{t.home.allCollected}</p>
             <p className={styles.allClearText}>{t.home.allCollectedText}</p>
@@ -96,7 +91,7 @@ export function HomePage() {
                   <span className={styles.rowTitle}>{v.room.Room}</span>
                   <span className={styles.rowSub}>{tenantNames(v.active?.tenants ?? [])}</span>
                 </a>
-                {canEdit && v.active && <QuickBill stayId={v.active.stay.StayId} room={v.room} stayBills={v.active.bills} onFullForm={() => setBillFor({ view: v })} />}
+                {canEdit && v.active && <QuickBill stayId={v.active.stay.StayId} room={v.room} stayBills={v.active.bills} targetMonth={month} onFullForm={() => setBillFor({ view: v })} />}
               </li>
             ))}
           </ul>
@@ -113,7 +108,7 @@ export function HomePage() {
                     <span className={styles.rowTitle}>{v.room.Room}</span>
                     <span className={styles.rowSub}>{tenantNames(v.active?.tenants ?? [])}</span>
                   </span>
-                  <span className={styles.paidAmount + " num"}><FiCheck aria-hidden /> {formatMoney(v.monthBill ? billAmounts(v.monthBill).total : 0)}</span>
+                  <span className={styles.paidAmount + " num"}><HiOutlineCheck aria-hidden /> {formatMoney(v.monthBill ? billAmounts(v.monthBill).total : 0)}</span>
                 </a>
               </li>
             ))}
@@ -128,7 +123,7 @@ export function HomePage() {
               <li key={v.room.RoomId}>
                 <a className={styles.row} href={href({ name: "room", id: v.room.RoomId })}>
                   <span className={styles.rowMain}><span className={styles.rowTitle}>{v.room.Room}</span></span>
-                  {canEdit && <span className={styles.link}><FiUserPlus aria-hidden /> {t.rooms.addTenants}</span>}
+                  {canEdit && <span className={styles.link}><HiOutlineUserPlus aria-hidden /> {t.rooms.addTenants}</span>}
                 </a>
               </li>
             ))}
@@ -137,7 +132,7 @@ export function HomePage() {
       )}
 
       {billFor?.view.active && (
-        <BillSheet stayId={billFor.view.active.stay.StayId} room={billFor.view.room} stayBills={billFor.view.active.bills} bill={billFor.bill}
+        <BillSheet stayId={billFor.view.active.stay.StayId} room={billFor.view.room} stayBills={billFor.view.active.bills} bill={billFor.bill} targetMonth={month}
           onClose={() => setBillFor(null)} />
       )}
     </div>
@@ -175,9 +170,9 @@ function OwesCard({ row }: { row: OwesRow }) {
       </div>
       <div className={styles.actions}>
         {contact ? (
-          <a className={styles.iconAction} href={telHref(contact.Phone)} aria-label={`${t.common.call} ${contact.Name}`}><FiPhone /></a>
+          <a className={styles.iconAction} href={telHref(contact.Phone)} aria-label={`${t.common.call} ${contact.Name}`}><HiOutlinePhone /></a>
         ) : (
-          <span className={cx(styles.iconAction, styles.disabled)} title={t.home.noPhone} aria-label={t.home.noPhone}><FiPhone /></span>
+          <span className={cx(styles.iconAction, styles.disabled)} title={t.home.noPhone} aria-label={t.home.noPhone}><HiOutlinePhone /></span>
         )}
         {whatsapp ? (
           <a className={cx(styles.iconAction, styles.whatsapp)} href={whatsapp} target="_blank" rel="noreferrer" aria-label={t.home.whatsapp}><WhatsAppIcon /></a>
@@ -185,7 +180,7 @@ function OwesCard({ row }: { row: OwesRow }) {
           <span className={cx(styles.iconAction, styles.disabled)} aria-label={t.home.noPhone}><WhatsAppIcon /></span>
         )}
         {canEdit && (
-          <Button className={styles.receive} variant="primary" icon={<FiCheck />} disabled={busyId === key} onClick={() => markReceived(key, dueBills, view.room.Room)}>
+          <Button className={styles.receive} variant="primary" icon={<HiOutlineCheck />} disabled={busyId === key} onClick={() => markReceived(key, dueBills, view.room.Room)}>
             {busyId === key ? t.common.saving : t.home.markPaid}
           </Button>
         )}

@@ -12,6 +12,11 @@ open the Sheet and work in it like Excel.
 - **Language**: English / हिन्दी, switch in Settings (or on the first screen).
 - **Privacy**: a PIN on each device, and every call to the Sheet needs a secret access key.
 
+Use **Add** from any app page to create a room, move tenants into a vacant room, add a
+person to an occupied room, or make a monthly bill. On Collection, the month calendar
+can select earlier or upcoming months. A bill made there uses the selected month and
+copies rent and the last meter reading from bills before that month.
+
 ## Google Sheet layout
 
 | Tab | One row per |

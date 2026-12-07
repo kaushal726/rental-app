@@ -1,6 +1,6 @@
 /* All rooms in one calm list: who lives there and the monthly rent, or that it's empty. */
 import { useState } from "react";
-import { FiChevronRight, FiHome, FiPlus } from "react-icons/fi";
+import { HiOutlineChevronRight, HiOutlineHomeModern, HiOutlineMagnifyingGlass, HiOutlinePlus } from "react-icons/hi2";
 import { href } from "../../app/router";
 import { currentMonth } from "../../data/months";
 import { roomViews, summary, tenantNames } from "../../data/selectors";
@@ -20,22 +20,34 @@ export function RoomsPage() {
   const { t } = useI18n();
   const canEdit = useCanEdit();
   const [adding, setAdding] = useState(false);
-  const addButton = canEdit ? <Button size="sm" variant="ghost" icon={<FiPlus />} onClick={() => setAdding(true)}>{t.newRoom.add}</Button> : undefined;
+  const [query, setQuery] = useState("");
+  const [filter, setFilter] = useState<"all" | "occupied" | "vacant">("all");
+  const addButton = canEdit ? <Button size="sm" variant="ghost" icon={<HiOutlinePlus />} onClick={() => setAdding(true)}>{t.newRoom.add}</Button> : undefined;
   const addSheet = adding && <RoomSettingsSheet onClose={() => setAdding(false)} />;
 
   if (state.status === "loading") return <LoadingCards count={5} height={68} />;
   if (state.status === "error") return <LoadError code={state.code} onRetry={reload} />;
   if (!state.data.rooms.length) {
-    return <><EmptyState icon={<FiHome />} title={t.rooms.emptyTitle} message={t.rooms.emptyText} action={addButton} />{addSheet}</>;
+    return <><EmptyState icon={<HiOutlineHomeModern />} title={t.rooms.emptyTitle} message={t.rooms.emptyText} action={addButton} />{addSheet}</>;
   }
 
   const views = roomViews(state.data, currentMonth());
   const s = summary(views);
+  const shown = views.filter((view) => (filter === "all" || (filter === "occupied") === Boolean(view.active)) &&
+    `${view.room.Room} ${tenantNames(view.active?.tenants ?? [])}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
   return (
-    <>
-    <Group className="enter" title={t.roomsList.subtitle(s.occupied, views.length)} action={addButton}>
+    <div className="enter">
+    <div className={styles.toolbar}>
+      <div className={styles.intro}><strong>{t.roomsList.subtitle(s.occupied, views.length)}</strong><span>{t.rooms.missingBills(s.missingBills)}</span></div>
+      {addButton}
+    </div>
+    <label className={styles.search}><HiOutlineMagnifyingGlass aria-hidden /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t.roomsList.search} aria-label={t.roomsList.search} /></label>
+    <div className={styles.filters} role="group" aria-label={t.nav.rooms}>
+      {(["all", "occupied", "vacant"] as const).map((key) => <button key={key} type="button" aria-pressed={filter === key} onClick={() => setFilter(key)}>{t.roomsList[key]}</button>)}
+    </div>
+    <Group className={styles.group} title={t.nav.rooms} count={shown.length}>
       <ul className={styles.list}>
-        {views.map(({ room, active }) => {
+        {shown.map(({ room, active }) => {
           const rent = active?.bills[active.bills.length - 1]?.Rent;
           return (
             <li key={room.RoomId}>
@@ -50,14 +62,15 @@ export function RoomsPage() {
                 ) : (
                   !active && <span className={styles.vacant}>{t.roomStatus.Vacant}</span>
                 )}
-                <FiChevronRight className={styles.chevron} aria-hidden />
+                <HiOutlineChevronRight className={styles.chevron} aria-hidden />
               </a>
             </li>
           );
         })}
       </ul>
+      {!shown.length && <p className={styles.noMatches}>{t.roomsList.noMatches}</p>}
     </Group>
     {addSheet}
-    </>
+    </div>
   );
 }

@@ -1,7 +1,7 @@
 /* The room-level forms: add tenants to an empty room, move the current tenants to
  * History, and the room's own settings. */
 import { useState, type FormEvent } from "react";
-import { FiArchive, FiChevronDown, FiChevronUp, FiPlus, FiX } from "react-icons/fi";
+import { HiOutlineArchiveBox, HiOutlineChevronDown, HiOutlineChevronUp, HiOutlinePlus, HiOutlineXMark } from "react-icons/hi2";
 import { addMonths, currentMonth, isMonthKey } from "../../data/months";
 import { tenantNames, type StayView } from "../../data/selectors";
 import type { Room, TenantDraft, TenantField } from "../../data/types";
@@ -71,7 +71,7 @@ export function StartStaySheet({ room, onClose }: { room: Room; onClose: () => v
               <span className={styles.badge} aria-hidden>{i + 1}</span>
               <h3 className={styles.personTitle}>{t.startStay.tenantN(i + 1)}</h3>
               {people.length > 1 && (
-                <button type="button" className={styles.remove} onClick={() => removePerson(i)} aria-label={t.startStay.removePerson}><FiX /></button>
+                <button type="button" className={styles.remove} onClick={() => removePerson(i)} aria-label={t.startStay.removePerson}><HiOutlineXMark /></button>
               )}
             </div>
             {[...QUICK_FIELDS, ...(more[i] ? MORE_FIELDS : [])].map((f) => (
@@ -81,13 +81,13 @@ export function StartStaySheet({ room, onClose }: { room: Room; onClose: () => v
             <button type="button" className={styles.moreToggle} aria-expanded={more[i]}
               onClick={() => setMore((list) => list.map((v, j) => (j === i ? !v : v)))}>
               <span>{more[i] ? t.startStay.lessDetails : t.startStay.moreDetails}</span>
-              {more[i] ? <FiChevronUp aria-hidden /> : <FiChevronDown aria-hidden />}
+              {more[i] ? <HiOutlineChevronUp aria-hidden /> : <HiOutlineChevronDown aria-hidden />}
             </button>
           </section>
         ))}
 
         {people.length < MAX_PEOPLE && (
-          <button type="button" className={styles.addPerson} onClick={addPerson}><FiPlus aria-hidden /> {t.startStay.addPerson}</button>
+          <button type="button" className={styles.addPerson} onClick={addPerson}><HiOutlinePlus aria-hidden /> {t.startStay.addPerson}</button>
         )}
       </form>
     </Sheet>
@@ -167,7 +167,7 @@ export function RoomSettingsSheet({ room, onClose, onMoveToHistory }: { room?: R
       {onMoveToHistory && (
         <section className={styles.dangerZone}>
           <h3 className={styles.dangerTitle}>{t.room.danger}</h3>
-          <Button variant="danger" block icon={<FiArchive />} onClick={onMoveToHistory}>{t.room.moveToHistory}</Button>
+          <Button variant="danger" block icon={<HiOutlineArchiveBox />} onClick={onMoveToHistory}>{t.room.moveToHistory}</Button>
         </section>
       )}
     </Sheet>

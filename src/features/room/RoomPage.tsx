@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FiCheck, FiFileText, FiMoreHorizontal, FiPlus, FiUserPlus } from "react-icons/fi";
+import { HiOutlineCheck, HiOutlineDocumentText, HiOutlineEllipsisHorizontal, HiOutlinePlus, HiOutlineUserPlus } from "react-icons/hi2";
 import { currentMonth } from "../../data/months";
 import { roomView, tenantNames } from "../../data/selectors";
 import { useCanEdit, useStore } from "../../data/store";
@@ -38,7 +38,7 @@ export function RoomPage({ roomId }: { roomId: string }) {
   if (state.status === "loading") return <LoadingCards count={3} />;
   if (state.status === "error") return <LoadError code={state.code} onRetry={reload} />;
   const view = roomView(state.data, roomId, currentMonth());
-  if (!view) return <EmptyState icon={<FiFileText />} title={t.room.notFound} />;
+  if (!view) return <EmptyState icon={<HiOutlineDocumentText />} title={t.room.notFound} />;
 
   const { room, active } = view;
   const lastRent = active?.bills[active.bills.length - 1]?.Rent;
@@ -52,7 +52,7 @@ export function RoomPage({ roomId }: { roomId: string }) {
             <h2 className={styles.roomName}>{room.Room}</h2>
             <p className={styles.headSub}>{active ? tenantNames(active.tenants) : t.roomStatus.Vacant}</p>
           </div>
-          {canEdit && <IconButton label={t.room.options} icon={<FiMoreHorizontal />} onClick={() => setOpen({ kind: "settings" })} />}
+          {canEdit && <IconButton label={t.room.options} icon={<HiOutlineEllipsisHorizontal />} onClick={() => setOpen({ kind: "settings" })} />}
         </div>
         <div className={styles.stats}>
           <Stat label={t.room.statRent} value={lastRent != null ? formatMoney(lastRent) : "–"} />
@@ -62,8 +62,8 @@ export function RoomPage({ roomId }: { roomId: string }) {
       </section>
 
       {!active ? (
-        <EmptyState icon={<FiUserPlus />} title={t.room.vacantTitle} message={t.room.vacantText}
-          action={canEdit ? <Button variant="primary" icon={<FiUserPlus />} onClick={() => setOpen({ kind: "start" })}>{t.rooms.addTenants}</Button> : undefined} />
+        <EmptyState icon={<HiOutlineUserPlus />} title={t.room.vacantTitle} message={t.room.vacantText}
+          action={canEdit ? <Button variant="primary" icon={<HiOutlineUserPlus />} onClick={() => setOpen({ kind: "start" })}>{t.rooms.addTenants}</Button> : undefined} />
       ) : (
         <>
           {active.due > 0 && (
@@ -73,7 +73,7 @@ export function RoomPage({ roomId }: { roomId: string }) {
                 <p className={styles.dueAmount + " num"}>{formatMoney(active.due)}</p>
               </div>
               {canEdit && (
-                <Button variant="primary" icon={<FiCheck />} disabled={busyId === active.stay.StayId}
+                <Button variant="primary" icon={<HiOutlineCheck />} disabled={busyId === active.stay.StayId}
                   onClick={() => markReceived(active.stay.StayId, dueBills, room.Room)}>
                   {busyId === active.stay.StayId ? t.common.saving : t.home.markPaid}
                 </Button>
@@ -88,7 +88,7 @@ export function RoomPage({ roomId }: { roomId: string }) {
           )}
 
           <Group title={t.room.tenants} count={active.tenants.length}
-            action={canEdit ? <Button size="sm" variant="ghost" icon={<FiPlus />} onClick={() => setOpen({ kind: "tenant" })}>{t.room.addTenant}</Button> : undefined}>
+            action={canEdit ? <Button size="sm" variant="ghost" icon={<HiOutlinePlus />} onClick={() => setOpen({ kind: "tenant" })}>{t.room.addTenant}</Button> : undefined}>
             <TenantList tenants={active.tenants} onOpen={(tenant) => setOpen({ kind: "tenant", tenant })} />
           </Group>
 
@@ -100,7 +100,7 @@ export function RoomPage({ roomId }: { roomId: string }) {
                 onMarkPaid={canEdit ? (bill) => markReceived(bill.BillId, [bill], `${room.Room}, ${month(bill.Month)}`) : undefined} />
             </Group>
           ) : (
-            <EmptyState icon={<FiFileText />} title={t.room.noBillsTitle} message={t.room.noBillsText} />
+            <EmptyState icon={<HiOutlineDocumentText />} title={t.room.noBillsTitle} message={t.room.noBillsText} />
           )}
         </>
       )}

@@ -1,6 +1,6 @@
 /* A tenant's details: an edit form for current tenants, a read-only list for History. */
 import { useState, type FormEvent } from "react";
-import { FiChevronDown, FiChevronUp } from "react-icons/fi";
+import { HiOutlineChevronDown, HiOutlineChevronUp } from "react-icons/hi2";
 import { TENANT_FIELDS, type Tenant, type TenantField } from "../../data/types";
 import { useI18n } from "../../i18n/language";
 import { telHref } from "../../lib/contact";
@@ -12,6 +12,8 @@ import styles from "./tenants.module.css";
 
 export const PERSONAL_FIELDS = TENANT_FIELDS.filter((f) => !f.startsWith("Father") && !f.startsWith("Mother"));
 export const FAMILY_FIELDS = TENANT_FIELDS.filter((f) => f.startsWith("Father") || f.startsWith("Mother"));
+const BASIC_FIELDS: TenantField[] = ["Name", "Phone"];
+const MORE_PERSONAL_FIELDS = PERSONAL_FIELDS.filter((f) => !BASIC_FIELDS.includes(f));
 const PHONE_FIELDS: TenantField[] = ["Phone", "Phone 2", "Father phone", "Mother phone"];
 
 /** Input hints so phones get the number pad and email the email keyboard. */
@@ -37,6 +39,7 @@ export function TenantSheet({ tenant, stayId, roomName, readOnly, onClose }: Ten
   const [form, setForm] = useState<Record<TenantField, string>>(() =>
     Object.fromEntries(TENANT_FIELDS.map((f) => [f, tenant?.[f] ?? ""])) as Record<TenantField, string>);
   const [tried, setTried] = useState(false);
+  const [showMore, setShowMore] = useState(() => MORE_PERSONAL_FIELDS.some((f) => tenant?.[f]));
   const [showFamily, setShowFamily] = useState(() => FAMILY_FIELDS.some((f) => tenant?.[f]));
   const nameError = tried && !form.Name.trim() ? t.tenant.nameRequired : undefined;
 
@@ -66,9 +69,13 @@ export function TenantSheet({ tenant, stayId, roomName, readOnly, onClose }: Ten
       footer={<Button variant="primary" block type="submit" form="tenant-form" disabled={busy}>{busy ? t.common.saving : t.common.save}</Button>}>
       <form id="tenant-form" onSubmit={submit} noValidate>
         <h3 className={styles.section}>{t.tenant.sectionPersonal}</h3>
-        {PERSONAL_FIELDS.map(field)}
+        {BASIC_FIELDS.map(field)}
+        <button type="button" className={styles.disclosure} onClick={() => setShowMore((v) => !v)} aria-expanded={showMore}>
+          {showMore ? t.tenant.lessDetails : t.tenant.moreDetails} {showMore ? <HiOutlineChevronUp aria-hidden /> : <HiOutlineChevronDown aria-hidden />}
+        </button>
+        {showMore && MORE_PERSONAL_FIELDS.map(field)}
         <button type="button" className={styles.disclosure} onClick={() => setShowFamily((v) => !v)} aria-expanded={showFamily}>
-          {t.tenant.sectionFamily} {showFamily ? <FiChevronUp aria-hidden /> : <FiChevronDown aria-hidden />}
+          {t.tenant.sectionFamily} {showFamily ? <HiOutlineChevronUp aria-hidden /> : <HiOutlineChevronDown aria-hidden />}
         </button>
         {showFamily && FAMILY_FIELDS.map(field)}
       </form>

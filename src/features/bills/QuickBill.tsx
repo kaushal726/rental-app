@@ -3,8 +3,9 @@
  * electricity stays Due until the reading is added on the room page.
  * Used on Home (rooms still without a bill) and at the top of a room. */
 import { useState, type FormEvent } from "react";
-import { FiFilePlus } from "react-icons/fi";
-import { billAmounts, nextBillDefaults } from "../../data/billing";
+import { HiOutlineDocumentPlus } from "react-icons/hi2";
+import { billAmounts, billDefaultsForMonth, nextBillDefaults } from "../../data/billing";
+import type { MonthKey } from "../../data/types";
 import { withBill } from "../../data/changes";
 import type { Bill, Room } from "../../data/types";
 import { useI18n } from "../../i18n/language";
@@ -17,16 +18,17 @@ interface QuickBillProps {
   stayId: string;
   room: Room;
   stayBills: Bill[];
+  targetMonth?: MonthKey;
   /** Opens the full bill form, for changing month, rent or rate. */
   onFullForm: () => void;
 }
 
-export function QuickBill({ stayId, room, stayBills, onFullForm }: QuickBillProps) {
+export function QuickBill({ stayId, room, stayBills, targetMonth, onFullForm }: QuickBillProps) {
   const { t, month } = useI18n();
   const { save, busy } = useSave();
   const [reading, setReading] = useState("");
   const [error, setError] = useState<string>();
-  const next = nextBillDefaults(stayBills, room);
+  const next = targetMonth ? billDefaultsForMonth(stayBills, room, targetMonth) : nextBillDefaults(stayBills, room);
   const value = parseNumberInput(reading);
   const draft = { Rent: next.Rent, "Meter reading": value, "Previous reading": next["Previous reading"], Rate: next.Rate };
   const total = billAmounts(draft).total;
@@ -53,7 +55,7 @@ export function QuickBill({ stayId, room, stayBills, onFullForm }: QuickBillProp
         <input id={id} className={styles.input + " num"} inputMode="decimal" autoComplete="off" value={reading}
           onChange={(e) => setReading(e.target.value)} placeholder={next["Previous reading"] !== null ? String(next["Previous reading"]) : "0"}
           aria-invalid={error ? true : undefined} />
-        <Button type="submit" variant="primary" icon={<FiFilePlus />} disabled={busy}>{busy ? t.common.saving : t.quickBill.generate}</Button>
+        <Button type="submit" variant="primary" icon={<HiOutlineDocumentPlus />} disabled={busy}>{busy ? t.common.saving : t.quickBill.generate}</Button>
       </div>
       <div className={styles.foot}>
         <span className={error ? styles.error : undefined}>

@@ -21,8 +21,9 @@
 }
 
 .year {
-  font-size: 18px;
-  font-weight: 700;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -.04em;
 }
 
 .yearArrow {
@@ -48,7 +49,7 @@
 .month {
   min-height: 52px;
   border: 1.5px solid transparent;
-  border-radius: 14px;
+  border-radius: 11px;
   background: var(--surface-sunken);
   font-size: 15px;
   font-weight: 600;

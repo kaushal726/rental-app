@@ -1,17 +1,19 @@
 import type { ReactNode } from "react";
-import { FiArrowLeft, FiClock, FiGrid, FiHome, FiSettings } from "react-icons/fi";
+import { HiOutlineArrowLeft, HiOutlineChartBarSquare, HiOutlineClock, HiOutlineCog6Tooth, HiOutlineSquares2X2 } from "react-icons/hi2";
 import { useI18n } from "../i18n/language";
 import type { Strings } from "../i18n/strings";
 import { cx } from "../lib/cx";
+import { APP_NAME } from "./brand";
+import { CreateHub } from "./CreateHub";
 import { href } from "./router";
 import type { Route } from "./routes";
 import styles from "./shell.module.css";
 
 const TABS: { route: Route; label: keyof Strings["nav"]; icon: ReactNode; matches: Route["name"][] }[] = [
-  { route: { name: "home" }, label: "home", icon: <FiHome />, matches: ["home"] },
-  { route: { name: "rooms" }, label: "rooms", icon: <FiGrid />, matches: ["rooms", "room"] },
-  { route: { name: "history" }, label: "history", icon: <FiClock />, matches: ["history", "historyStay"] },
-  { route: { name: "settings" }, label: "settings", icon: <FiSettings />, matches: ["settings"] },
+  { route: { name: "home" }, label: "home", icon: <HiOutlineChartBarSquare />, matches: ["home"] },
+  { route: { name: "rooms" }, label: "rooms", icon: <HiOutlineSquares2X2 />, matches: ["rooms", "room"] },
+  { route: { name: "history" }, label: "history", icon: <HiOutlineClock />, matches: ["history", "historyStay"] },
+  { route: { name: "settings" }, label: "settings", icon: <HiOutlineCog6Tooth />, matches: ["settings"] },
 ];
 
 interface ShellProps {
@@ -29,25 +31,24 @@ export function Shell({ route, title, back, action, children }: ShellProps) {
   const tabs = TABS.map((tab) => ({ ...tab, label: t.nav[tab.label], active: tab.matches.includes(route.name) }));
   return (
     <div className={styles.shell}>
-      {back ? (
-        <header className={styles.bar}>
-          <div className={styles.barInner}>
-            <a className={styles.back} href={href(back)} aria-label="Back"><FiArrowLeft /></a>
-            <h1 className={styles.barTitle}>{title}</h1>
-            <TopTabs tabs={tabs} />
-            <div className={styles.action}>{action}</div>
-          </div>
-        </header>
-      ) : (
+      <aside className={styles.sidebar}>
+        <a href={href({ name: "home" })} className={styles.brand}><span className={styles.brandIcon}>R</span><span>{APP_NAME}<small>Property ledger</small></span></a>
+        <TopTabs tabs={tabs} />
+        <div className={styles.sidebarAdd}><CreateHub /></div>
+      </aside>
+      <div className={styles.workspace}>
         <header className={styles.top}>
           <div className={styles.topInner}>
-            <h1 className={styles.pageTitle}>{title}</h1>
-            <TopTabs tabs={tabs} />
-            {action && <div className={styles.action}>{action}</div>}
+            {back && <a className={styles.back} href={href(back)} aria-label={t.common.back}><HiOutlineArrowLeft /></a>}
+            <div className={styles.titleWrap}>
+              <span className={styles.context}>{APP_NAME}</span>
+              <h1 className={styles.pageTitle}>{title}</h1>
+            </div>
+            <div className={styles.action}>{action}<span className={styles.headerAdd}><CreateHub /></span></div>
           </div>
         </header>
-      )}
-      <main className={styles.main}>{children}</main>
+        <main className={styles.main}>{children}</main>
+      </div>
       <nav className={styles.tabbar} aria-label="Main">
         {tabs.map((tab) => (
           <a key={tab.label} href={href(tab.route)} className={cx(styles.tab, tab.active && styles.active)} aria-current={tab.active ? "page" : undefined}>

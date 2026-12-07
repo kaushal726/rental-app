@@ -4,15 +4,17 @@
   align-items: center;
   justify-content: center;
   padding: calc(24px + var(--safe-top)) 16px calc(24px + var(--safe-bottom));
+  background:radial-gradient(circle at 15% 15%,#e6f1e7,transparent 35%),var(--bg);
 }
 
 .card {
   width: 100%;
-  max-width: 400px;
-  padding: 28px 22px 22px;
+  max-width: 460px;
+  padding: 34px 32px 28px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 20px;
+  border-radius: 19px;
+  box-shadow:0 20px 70px rgba(24,52,38,.08);
 }
 
 .top {
@@ -26,16 +28,16 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
+  width: 54px;
+  height: 54px;
+  border-radius: 15px;
   background: var(--primary-tint);
   color: var(--primary);
-  font-size: 22px;
+  font-size: 25px;
 }
 
 .brand {
-  margin: 18px 0 2px;
+  margin: 26px 0 4px;
   font-size: 12.5px;
   font-weight: 650;
   color: var(--primary);
@@ -45,14 +47,14 @@
 
 .title {
   margin: 0 0 6px;
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-size: 29px;
+  font-weight: 600;
+  letter-spacing: -0.045em;
 }
 
 .text {
   margin: 0 0 20px;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--ink-2);
 }
 

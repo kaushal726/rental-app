@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { amountDue, billAmounts, lastReading, nextBillDefaults, paidVersion, readingPending, readingWentDown } from "./billing";
+import { amountDue, billAmounts, billDefaultsForMonth, lastReading, nextBillDefaults, paidVersion, readingPending, readingWentDown } from "./billing";
 import type { Bill, PaymentStatus, Room } from "./types";
 
 function bill(extra: Partial<Bill>): Bill {
@@ -99,6 +99,21 @@ describe("next bill defaults", () => {
 
   it("rolls over the year", () => {
     expect(nextBillDefaults([bill({ Month: "2026-12" })], room).Month).toBe("2027-01");
+  });
+});
+
+describe("selected month bill defaults", () => {
+  it("uses earlier bills for an upcoming month, never a later reading", () => {
+    const bills = [
+      bill({ Month: "2027-02", Rent: 7000, "Meter reading": 140 }),
+      bill({ Month: "2026-12", Rent: 6000, "Meter reading": 100 }),
+    ];
+    expect(billDefaultsForMonth(bills, room, "2027-01")).toEqual({
+      Month: "2027-01", Rent: 6000, "Previous reading": 100, Rate: 9, "Electric status": "Due",
+    });
+    expect(billDefaultsForMonth(bills, room, "2027-03")).toEqual({
+      Month: "2027-03", Rent: 7000, "Previous reading": 140, Rate: 9, "Electric status": "Due",
+    });
   });
 });
 

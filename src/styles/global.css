@@ -1,56 +1,54 @@
-/* Light only: the app always opens in light mode, whatever the phone's setting. */
+/* RentBook's shared visual language. */
 :root {
   color-scheme: light;
-
-  --bg: #f4f6f8;
+  --bg: #f7f8f6;
   --surface: #ffffff;
-  --surface-hover: #f9fafb;
-  --surface-sunken: #eef1f4;
-  --line: #e6e9ee;
-  --line-soft: #f0f2f5;
-  --line-strong: #d4d9e0;
-  --line-dashed: #d8dde4;
-  --ink: #0f172a;
-  --ink-2: #475569;
-  --ink-3: #8a94a6;
+  --surface-hover: #f5f8f6;
+  --surface-sunken: #f0f4f1;
+  --line: #e3e9e4;
+  --line-soft: #edf1ed;
+  --line-strong: #cbd6ce;
+  --line-dashed: #cad7cd;
+  --ink: #172721;
+  --ink-2: #50645a;
+  --ink-3: #71827a;
 
-  --primary: #1985d3;
-  --primary-hover: #1474ba;
-  --primary-soft: #eaf4fc;
-  --primary-tint: #e3f0fa;
+  --primary: #185e50;
+  --primary-hover: #104b3f;
+  --primary-soft: #e9f4ef;
+  --primary-tint: #dff0e8;
   --on-primary: #ffffff;
 
-  /* Money states: paid = green, pending = calm amber, late = red (used sparingly). */
-  --paid: #15803d;
-  --paid-bg: #ecfdf3;
-  --pending: #b45309;
-  --pending-bg: #fff7ed;
-  --due: #c0262d;
-  --due-bg: #fef2f2;
-  --due-strong: #991b1b;
-  --due-border: #fecaca;
-  --neutral: #475569;
-  --neutral-bg: #f1f5f9;
-  --warn: #b45309;
-  --warn-bg: #fff7ed;
-  --whatsapp: #128c4b;
+  --paid: #227c58;
+  --paid-bg: #e8f5ed;
+  --pending: #9b6419;
+  --pending-bg: #faf1df;
+  --due: #a43e38;
+  --due-bg: #fcefed;
+  --due-strong: #802e2a;
+  --due-border: #f1c7c3;
+  --neutral: #5b6d63;
+  --neutral-bg: #eef2ef;
+  --warn: #9b6419;
+  --warn-bg: #faf1df;
+  --whatsapp: #198450;
 
-  --overlay: rgba(15, 23, 42, 0.38);
-  --toast-bg: #0f172a;
+  --overlay: rgba(19, 36, 29, 0.5);
+  --toast-bg: #172721;
   --toast-ink: #ffffff;
-  --toast-warn: #9fd3f7;
-  --skeleton: #e9edf1;
+  --toast-warn: #a9d8bc;
+  --skeleton: #e9eee9;
 
-  --radius-lg: 20px;
-  --radius: 16px;
-  --radius-sm: 12px;
-  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.04);
-  --shadow-float: 0 8px 24px rgba(15, 23, 42, 0.14);
-  --shadow-sheet: 0 -8px 30px rgba(15, 23, 42, 0.1);
-  --font: -apple-system, "SF Pro Text", "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", Helvetica, Arial, sans-serif;
+  --radius-lg: 18px;
+  --radius: 15px;
+  --radius-sm: 11px;
+  --shadow-card: 0 2px 12px rgba(24, 52, 38, .035);
+  --shadow-float: 0 12px 34px rgba(24, 52, 38, .14);
+  --shadow-sheet: 0 -12px 40px rgba(24, 52, 38, .13);
+  --font: "Helvetica Neue", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   --tabbar-height: 64px;
-  --content-max: 720px;
+  --content-max: 1040px;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --touch: 44px;
@@ -74,7 +72,7 @@ body,
 body {
   font-family: var(--font);
   font-size: 15px;
-  line-height: 1.45;
+  line-height: 1.5;
   color: var(--ink);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
@@ -116,18 +114,9 @@ a {
 .stack {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 18px;
 }
 
-/* Gentle entrance for page content; off for people who prefer less motion. */
-.enter {
-  animation: enter 0.28s var(--ease) both;
-}
-
-@keyframes enter {
-  from { opacity: 0; transform: translateY(6px); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .enter { animation: none; }
-}
+.enter { animation: enter .22s ease-out both; }
+@keyframes enter { from { opacity:0; transform:translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .enter { animation:none; } }

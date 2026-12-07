@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { FiCompass } from "react-icons/fi";
+import { HiOutlineMap } from "react-icons/hi2";
 import { useConnection } from "../api/connection";
 import { StoreProvider, useStore } from "../data/store";
 import { HistoryPage, HistoryStayPage } from "../features/history/HistoryPages";
@@ -69,7 +69,7 @@ function Screen({ route }: { route: Route }) {
     default:
       return (
         <Shell route={route} title="" back={{ name: "home" }}>
-          <EmptyState icon={<FiCompass />} title={t.room.pageNotFound} />
+          <EmptyState icon={<HiOutlineMap />} title={t.room.pageNotFound} />
         </Shell>
       );
   }

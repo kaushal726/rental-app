@@ -2,7 +2,7 @@
  * a field showing "दिस 2026", opening a sheet with a year switcher and a 12-month grid.
  * Replaces <input type="month">, whose look and language depend on the browser. */
 import { useId, useState } from "react";
-import { FiCalendar, FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import { HiOutlineCalendarDays, HiOutlineChevronLeft, HiOutlineChevronRight } from "react-icons/hi2";
 import { currentMonth, isMonthKey } from "../data/months";
 import type { MonthKey } from "../data/types";
 import { useI18n } from "../i18n/language";
@@ -41,13 +41,13 @@ export function MonthField({ label, value, onChange, error }: MonthFieldProps) {
       <button id={id} type="button" className={cx(fieldStyles.input, styles.trigger, error && fieldStyles.invalid)} onClick={openPicker}
         aria-haspopup="dialog" aria-invalid={error ? true : undefined}>
         <span>{valid ? month(value) : "—"}</span>
-        <FiCalendar className={styles.icon} aria-hidden />
+        <HiOutlineCalendarDays className={styles.icon} aria-hidden />
       </button>
       <Sheet open={open} onClose={() => setOpen(false)} title={label}>
         <div className={styles.yearRow}>
-          <button type="button" className={styles.yearArrow} onClick={() => setYear((y) => y - 1)} aria-label={String(year - 1)}><FiChevronLeft /></button>
+          <button type="button" className={styles.yearArrow} onClick={() => setYear((y) => y - 1)} aria-label={String(year - 1)}><HiOutlineChevronLeft /></button>
           <span className={styles.year}>{year}</span>
-          <button type="button" className={styles.yearArrow} onClick={() => setYear((y) => y + 1)} aria-label={String(year + 1)}><FiChevronRight /></button>
+          <button type="button" className={styles.yearArrow} onClick={() => setYear((y) => y + 1)} aria-label={String(year + 1)}><HiOutlineChevronRight /></button>
         </div>
         <div className={styles.grid} role="listbox" aria-label={label}>
           {t.monthNames.map((name, i) => {

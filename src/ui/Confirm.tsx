@@ -1,7 +1,7 @@
 /* Confirmation dialog. With `lines` it reads like a receipt: what is being marked, line by
  * line, and the total. Bottom sheet on phones, small centred card on wider screens. */
 import { createContext, useCallback, useContext, useState, type ReactNode } from "react";
-import { FiAlertTriangle, FiCheck } from "react-icons/fi";
+import { HiOutlineExclamationTriangle, HiOutlineCheck } from "react-icons/hi2";
 import { useI18n } from "../i18n/language";
 import { cx } from "../lib/cx";
 import { Button } from "./Button";
@@ -47,7 +47,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
           <div className={styles.body}>
             <div className={styles.head}>
               <div className={cx(styles.icon, request.danger ? styles.iconDanger : styles.iconOk)} aria-hidden>
-                {request.danger ? <FiAlertTriangle /> : <FiCheck />}
+                {request.danger ? <HiOutlineExclamationTriangle /> : <HiOutlineCheck />}
               </div>
               <div className={styles.headText}>
                 <p className={styles.title}>{request.title}</p>
@@ -75,7 +75,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
             <div className={styles.actions}>
               <Button className={styles.action} onClick={() => finish(false)}>{t.common.cancel}</Button>
               <Button className={styles.action} variant={request.danger ? "dangerSolid" : "primary"}
-                icon={request.danger ? undefined : <FiCheck />} onClick={() => finish(true)}>
+                icon={request.danger ? undefined : <HiOutlineCheck />} onClick={() => finish(true)}>
                 {request.confirmLabel}
               </Button>
             </div>

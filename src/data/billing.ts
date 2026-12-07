@@ -94,3 +94,18 @@ export function nextBillDefaults(stayBills: Bill[], room: Room | undefined, now:
     "Electric status": previous === null ? "N/A" : "Due",
   };
 }
+
+/** Defaults for any selected month, including a future month. Earlier bills alone supply
+ * the previous rent and meter reading, so browsing an older month cannot borrow a later reading. */
+export function billDefaultsForMonth(stayBills: Bill[], room: Room | undefined, month: MonthKey): NewBillDefaults {
+  const earlier = sortBills(stayBills.filter((bill) => compareMonths(bill.Month, month) < 0));
+  const last = earlier[earlier.length - 1];
+  const previous = lastReading(earlier);
+  return {
+    Month: month,
+    Rent: last?.Rent ?? null,
+    "Previous reading": previous,
+    Rate: room?.["Electric rate"] ?? last?.Rate ?? null,
+    "Electric status": previous === null ? "N/A" : "Due",
+  };
+}

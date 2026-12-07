@@ -1,0 +1,16 @@
+.trigger { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:0 16px 0 9px; border:0; border-radius:13px; background:var(--primary); color:var(--on-primary); font-size:14px; font-weight: 600; box-shadow:0 5px 14px rgba(21,77,70,.18); }
+.trigger:hover { background:var(--primary-hover); }
+.trigger:active { transform:scale(.97); }
+.plus { display:grid; place-items:center; width:27px; height:27px; border-radius:9px; background:rgba(255,255,255,.17); font-size:23px; font-weight:400; line-height:1; }
+.choices { display:grid; gap:8px; }
+.choice { display:flex; align-items:center; gap:14px; width:100%; min-height:76px; padding:12px 15px; border:1px solid var(--line); border-radius:15px; background:var(--surface); text-align:left; cursor:pointer; }
+.choice:hover { border-color:var(--primary); background:var(--primary-soft); }
+.choice:active { transform:scale(.99); }
+.icon, .roomMark { flex:none; display:grid; place-items:center; width:45px; height:45px; border-radius:13px; background:var(--primary-soft); color:var(--primary); font-size:23px; }
+.roomMark { font-size:17px; font-weight: 600; }
+.choiceText { flex:1; min-width:0; display:grid; gap:2px; }
+.choiceText strong { font-size:15px; }
+.choiceText small { font-size:13px; color:var(--ink-2); }
+.choice > svg { flex:none; color:var(--ink-3); }
+.back { justify-self:start; min-height:44px; padding:0 8px; border:0; background:none; color:var(--primary); font-weight: 600; }
+.empty { margin:8px 0 18px; color:var(--ink-2); }
