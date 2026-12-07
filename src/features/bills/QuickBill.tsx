@@ -1,4 +1,4 @@
-/* Type this month's meter reading (or leave it empty), tap "Make bill": the bill is created
+/* Type this month's meter reading (or leave it empty), tap "Generate bill": the bill is created
  * with last month's rent and the room's rate, marked Due. Without a reading the
  * electricity stays Due until the reading is added on the room page.
  * Used on Home (rooms still without a bill) and at the top of a room. */

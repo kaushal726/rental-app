@@ -86,7 +86,7 @@ export const en: Strings = {
     owes: "To collect", needsBill: "Bill not made yet", paid: "Paid up", vacant: "Empty rooms",
     allCollected: "All collected", allCollectedText: "Nobody owes anything right now.",
     daysLate: (n) => (n === 1 ? "1 day late" : `${n} days late`), dueBy: (d) => `Due ${d}`, months: (n) => `${n} months`,
-    whatsapp: "WhatsApp", markPaid: "Received", makeBill: "Make bill",
+    whatsapp: "WhatsApp", markPaid: "Received", makeBill: "Generate bill",
     reminder: (name, amount, month) => `Hello ${name}, your rent of ${amount} for ${month} is pending. Please pay when you can. Thank you.`,
     confirmTitle: "Mark as received?", confirmYes: "Yes, received",
     received: "Marked as received", paidUp: "Paid", noPhone: "No phone number saved",
@@ -107,7 +107,7 @@ export const en: Strings = {
     readingLabel: "Meter reading", lastReading: (n) => `Last month: ${n}`, noLastReading: "First month, no electricity yet",
     calc: (units, rate, charge) => `${units} units × ${rate} = ${charge}`, receivedQ: "Money received?", notYet: "Not yet", received: "Received",
     editDetails: "Change month, rent or rate", hideDetails: "Hide details", forMonth: (m) => `Bill for ${m}`,
-    inlineLabel: (m) => `${m} meter reading`, readingPending: "Meter reading pending", generate: "Make bill", generated: (m, total) => `${m} bill made: ${total}`,
+    inlineLabel: (m) => `${m} meter reading`, readingPending: "Meter reading pending", generate: "Generate bill", generated: (m, total) => `${m} bill generated: ${total}`,
     fullForm: "Set rent & payment", preview: (total) => `Bill will be ${total}`,
   },
   errors: {
