@@ -1,9 +1,9 @@
 /* Home: this month's collection at a glance, then who still owes (with call, WhatsApp
- * and one-tap "received"), rooms that need a bill, rooms paid up, and empty rooms. */
+ * and "received", or "generate bill" while the meter reading is missing), rooms that need a bill, rooms paid up, and empty rooms. */
 import { useState } from "react";
-import { HiOutlineCheck, HiOutlineCheckCircle, HiOutlinePhone, HiOutlineUserPlus } from "react-icons/hi2";
+import { HiOutlineCheck, HiOutlineCheckCircle, HiOutlineDocumentPlus, HiOutlinePhone, HiOutlineUserPlus } from "react-icons/hi2";
 import { href } from "../../app/router";
-import { billAmounts } from "../../data/billing";
+import { billAmounts, readingPending } from "../../data/billing";
 import { collection, type OwesRow } from "../../data/collection";
 import { currentMonth } from "../../data/months";
 import { tenantNames, type RoomView } from "../../data/selectors";
@@ -70,7 +70,7 @@ export function HomePage() {
       {c.owes.length > 0 ? (
         <section className={styles.collectionSection}>
           <div className={styles.sectionHead}><h2>{t.home.owes}</h2><span>{c.owes.length}</span></div>
-          <div className={styles.owesGrid}>{c.owes.map((row) => <OwesCard key={row.view.room.RoomId} row={row} />)}</div>
+          <div className={styles.owesGrid}>{c.owes.map((row) => <OwesCard key={row.view.room.RoomId} row={row} onGenerate={(bill) => setBillFor({ view: row.view, bill })} />)}</div>
         </section>
       ) : (
         <section className={styles.allClear}>
@@ -139,7 +139,7 @@ export function HomePage() {
   );
 }
 
-function OwesCard({ row }: { row: OwesRow }) {
+function OwesCard({ row, onGenerate }: { row: OwesRow; onGenerate: (bill: Bill) => void }) {
   const { t, month } = useI18n();
   const canEdit = useCanEdit();
   const { markReceived, busyId } = useMarkReceived();
@@ -150,6 +150,9 @@ function OwesCard({ row }: { row: OwesRow }) {
   const firstName = contact?.Name.split(" ")[0] ?? "";
   const whatsapp = contact ? whatsappHref(contact.Phone, t.home.reminder(firstName, formatMoney(amount), month(oldestMonth))) : null;
   const key = view.active?.stay.StayId ?? view.room.RoomId;
+  // Without a meter reading there is no bill to collect yet: ask for the reading first.
+  // A bill the Sheet has not confirmed yet (temporary id) can't be opened, so wait for it.
+  const needsReading = dueBills.find(readingPending);
 
   return (
     <article className={styles.card}>
@@ -179,7 +182,12 @@ function OwesCard({ row }: { row: OwesRow }) {
         ) : (
           <span className={cx(styles.iconAction, styles.disabled)} aria-label={t.home.noPhone}><WhatsAppIcon /></span>
         )}
-        {canEdit && (
+        {canEdit && needsReading && (
+          <Button className={styles.receive} variant="primary" icon={<HiOutlineDocumentPlus />} disabled={needsReading.BillId.startsWith("pending-")} onClick={() => onGenerate(needsReading)}>
+            {t.home.makeBill}
+          </Button>
+        )}
+        {canEdit && !needsReading && (
           <Button className={styles.receive} variant="primary" icon={<HiOutlineCheck />} disabled={busyId === key} onClick={() => markReceived(key, dueBills, view.room.Room)}>
             {busyId === key ? t.common.saving : t.home.markPaid}
           </Button>

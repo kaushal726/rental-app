@@ -109,7 +109,7 @@ export function BillSheet(props: BillSheetProps) {
       }>
       <form id="bill-form" onSubmit={submit} noValidate>
         <label className={styles.bigLabel} htmlFor="bill-reading">{t.quickBill.readingLabel}</label>
-        <input id="bill-reading" className={styles.bigInput + " num"} inputMode="decimal" autoComplete="off" autoFocus={!bill}
+        <input id="bill-reading" className={styles.bigInput + " num"} inputMode="decimal" autoComplete="off" autoFocus={!bill || bill["Meter reading"] === null}
           value={form.reading} onChange={(e) => set("reading")(e.target.value)} placeholder={numbers.previous !== null ? String(numbers.previous) : "0"}
           aria-invalid={show(errors.reading) ? true : undefined} />
         <p className={styles.bigHint}>
