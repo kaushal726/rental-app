@@ -11,7 +11,8 @@ type Fn<A extends unknown[]> = (...args: A) => string;
 export interface Strings {
   monthNames: string[];
   common: { save: Text; cancel: Text; back: Text; close: Text; saving: Text; retry: Text; edit: Text; delete: Text; call: Text; optional: Text; loadErrorTitle: Text };
-  nav: { home: Text; rooms: Text; history: Text; settings: Text };
+  nav: { home: Text; rooms: Text; tenants: Text; history: Text; settings: Text };
+  tenantsOverview: { title: Text; count: Fn<[number, number]>; search: Text; emptyTitle: Text; emptyText: Text; noMatches: Text; viewRoom: Text; personDetails: Text };
   create: { title: Text; action: Text; room: Text; roomHint: Text; stay: Text; stayHint: Text; tenant: Text; tenantHint: Text; bill: Text; billHint: Text; chooseRoom: Text; noVacant: Text; noOccupied: Text; back: Text };
   home: {
     title: Text; monthTotal: Text; left: Text; older: Fn<[string]>; collected: Text; of: Fn<[string]>; toCollect: Text; percent: Fn<[number]>; prevMonth: Text; nextMonth: Text; chooseMonth: Text; currentMonth: Text; upcomingMonth: Text;
@@ -78,7 +79,8 @@ export type ErrorCode =
 export const en: Strings = {
   monthNames: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
   common: { save: "Save", cancel: "Cancel", back: "Back", close: "Close", saving: "Saving…", retry: "Try again", edit: "Edit", delete: "Delete", call: "Call", optional: "optional", loadErrorTitle: "Couldn't load your data" },
-  nav: { home: "Home", rooms: "Rooms", history: "History", settings: "Settings" },
+  nav: { home: "Home", rooms: "Rooms", tenants: "Tenants", history: "History", settings: "Settings" },
+  tenantsOverview: { title: "Tenants", count: (people, rooms) => `${people} people in ${rooms} occupied rooms`, search: "Search name, room or phone", emptyTitle: "No tenants yet", emptyText: "Add a room and move in tenants to see everyone here.", noMatches: "No tenants match your search.", viewRoom: "View room", personDetails: "View details" },
   create: { title: "Add to RentBook", action: "Add", room: "Room", roomHint: "Create a new space", stay: "Move in tenants", stayHint: "Start a stay in an empty room", tenant: "Person", tenantHint: "Add to an occupied room", bill: "Monthly bill", billHint: "Record rent and meter reading", chooseRoom: "Choose a room", noVacant: "No empty rooms. Add a room first.", noOccupied: "No occupied rooms yet. Move in tenants first.", back: "Back to choices" },
   home: {
     title: "Collection", monthTotal: "This month's total", left: "Still due", older: (a) => `Also ${a} due from earlier months`, collected: "Collected", of: (a) => `of ${a}`, toCollect: "Still to collect", percent: (p) => `${p}% collected`,
@@ -197,7 +199,8 @@ export const en: Strings = {
 export const hi: Strings = {
   monthNames: ["जन", "फ़र", "मार्च", "अप्रै", "मई", "जून", "जुला", "अग", "सित", "अक्टू", "नव", "दिस"],
   common: { save: "सेव करें", cancel: "रद्द करें", back: "वापस", close: "बंद करें", saving: "सेव हो रहा है…", retry: "फिर से कोशिश करें", edit: "बदलें", delete: "हटाएँ", call: "कॉल करें", optional: "ज़रूरी नहीं", loadErrorTitle: "डेटा लोड नहीं हो सका" },
-  nav: { home: "होम", rooms: "कमरे", history: "पुराने", settings: "सेटिंग्स" },
+  nav: { home: "होम", rooms: "कमरे", tenants: "लोग", history: "पुराने", settings: "सेटिंग्स" },
+  tenantsOverview: { title: "किरायेदार", count: (people, rooms) => `${rooms} कमरों में ${people} लोग`, search: "नाम, कमरा या फ़ोन खोजें", emptyTitle: "अभी कोई किरायेदार नहीं", emptyText: "कमरा जोड़कर किरायेदार रखें। फिर सभी लोग यहाँ दिखेंगे।", noMatches: "इस खोज से कोई किरायेदार नहीं मिला।", viewRoom: "कमरा देखें", personDetails: "जानकारी देखें" },
   create: { title: "RentBook में जोड़ें", action: "जोड़ें", room: "कमरा", roomHint: "नया कमरा बनाएँ", stay: "किरायेदार रखें", stayHint: "खाली कमरे में रहना शुरू करें", tenant: "व्यक्ति", tenantHint: "भरे हुए कमरे में जोड़ें", bill: "महीने का बिल", billHint: "किराया और मीटर रीडिंग दर्ज करें", chooseRoom: "कमरा चुनें", noVacant: "कोई कमरा खाली नहीं है। पहले कमरा जोड़ें।", noOccupied: "अभी कोई कमरा भरा नहीं है। पहले किरायेदार रखें।", back: "विकल्पों पर लौटें" },
   home: {
     title: "वसूली", monthTotal: "इस महीने का कुल", left: "बाकी", older: (a) => `पिछले महीनों का ${a} भी बाकी`, collected: "आया", of: (a) => `${a} में से`, toCollect: "वसूलना बाकी", percent: (p) => `${p}% आ गया`,

@@ -3,6 +3,7 @@
 export type Route =
   | { name: "home" }
   | { name: "rooms" }
+  | { name: "tenants" }
   | { name: "room"; id: string }
   | { name: "history" }
   | { name: "historyStay"; id: string }
@@ -16,6 +17,7 @@ export function parseRoute(pathname: string, base: string): Route {
   if (rest.length) return { name: "notFound" };
   if (first === "" && !second) return { name: "home" };
   if (first === "rooms") return second ? { name: "room", id: second } : { name: "rooms" };
+  if (first === "tenants" && !second) return { name: "tenants" };
   if (first === "history") return second ? { name: "historyStay", id: second } : { name: "history" };
   if (first === "settings" && !second) return { name: "settings" };
   if (first === "connect" && !second) return { name: "connect" };
@@ -25,6 +27,7 @@ export function parseRoute(pathname: string, base: string): Route {
 export function routePath(route: Route): string {
   switch (route.name) {
     case "rooms": return "rooms";
+    case "tenants": return "tenants";
     case "room": return `rooms/${encodeURIComponent(route.id)}`;
     case "history": return "history";
     case "historyStay": return `history/${encodeURIComponent(route.id)}`;

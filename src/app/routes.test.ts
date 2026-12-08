@@ -5,6 +5,7 @@ describe("routes", () => {
   it.each<[string, Route]>([
     ["/", { name: "home" }],
     ["/rooms", { name: "rooms" }],
+    ["/tenants", { name: "tenants" }],
     ["/rooms/R1", { name: "room", id: "R1" }],
     ["/history", { name: "history" }],
     ["/history/S10/", { name: "historyStay", id: "S10" }],

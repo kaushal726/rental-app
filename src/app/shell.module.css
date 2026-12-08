@@ -12,7 +12,7 @@
 .main { width:100%; max-width:var(--content-max); min-height:calc(100dvh - 160px); margin:auto; padding:24px 20px calc(var(--tabbar-height) + var(--safe-bottom) + 36px); }
 .topTabs { display:none; }
 .headerAdd { display:block; }
-.tabbar { position:fixed; z-index:30; left:0; right:0; bottom:0; display:grid; grid-template-columns:repeat(4,1fr); height:calc(var(--tabbar-height) + var(--safe-bottom)); padding-bottom:var(--safe-bottom); background:rgba(255,255,255,.96); border-top:1px solid var(--line); backdrop-filter:blur(16px); }
+.tabbar { position:fixed; z-index:30; left:0; right:0; bottom:0; display:grid; grid-template-columns:repeat(5,1fr); height:calc(var(--tabbar-height) + var(--safe-bottom)); padding-bottom:var(--safe-bottom); background:rgba(255,255,255,.96); border-top:1px solid var(--line); backdrop-filter:blur(16px); }
 .tab { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-height:56px; color:var(--ink-3); font-size:11px; font-weight: 600; }
 .tabIcon { display:grid; place-items:center; width:38px; height:31px; border-radius:10px; font-size:23px; }
 .tab.active { color:var(--primary); }

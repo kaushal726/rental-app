@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { HiOutlineArrowLeft, HiOutlineChartBarSquare, HiOutlineClock, HiOutlineCog6Tooth, HiOutlineSquares2X2 } from "react-icons/hi2";
+import { HiOutlineArrowLeft, HiOutlineChartBarSquare, HiOutlineClock, HiOutlineCog6Tooth, HiOutlineSquares2X2, HiOutlineUserGroup } from "react-icons/hi2";
 import { useI18n } from "../i18n/language";
 import type { Strings } from "../i18n/strings";
 import { cx } from "../lib/cx";
@@ -12,6 +12,7 @@ import styles from "./shell.module.css";
 const TABS: { route: Route; label: keyof Strings["nav"]; icon: ReactNode; matches: Route["name"][] }[] = [
   { route: { name: "home" }, label: "home", icon: <HiOutlineChartBarSquare />, matches: ["home"] },
   { route: { name: "rooms" }, label: "rooms", icon: <HiOutlineSquares2X2 />, matches: ["rooms", "room"] },
+  { route: { name: "tenants" }, label: "tenants", icon: <HiOutlineUserGroup />, matches: ["tenants"] },
   { route: { name: "history" }, label: "history", icon: <HiOutlineClock />, matches: ["history", "historyStay"] },
   { route: { name: "settings" }, label: "settings", icon: <HiOutlineCog6Tooth />, matches: ["settings"] },
 ];

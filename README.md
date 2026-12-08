@@ -5,6 +5,7 @@ database: the app reads and writes it through an Apps Script web app, and you ca
 open the Sheet and work in it like Excel.
 
 - **Rooms**: who lives where, this month's bill, and how much is still to collect.
+- **Tenants**: everyone currently living in the rooms, with search and direct details.
 - **Monthly bills**: enter the meter reading; units, electricity and total are worked out
   (same rule as the Sheet's formulas). Mark rent and electricity Paid / Due / N/A.
 - **Move to History**: when tenants leave, their details and every bill move to the

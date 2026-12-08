@@ -7,6 +7,7 @@ import { HomePage } from "../features/home/HomePage";
 import { RoomPage } from "../features/room/RoomPage";
 import { RoomsPage } from "../features/rooms/RoomsPage";
 import { SettingsPage } from "../features/settings/SettingsPage";
+import { TenantsPage } from "../features/tenants/TenantsPage";
 import { useI18n } from "../i18n/language";
 import { ConfirmProvider } from "../ui/Confirm";
 import { EmptyState } from "../ui/feedback";
@@ -54,6 +55,8 @@ function Screen({ route }: { route: Route }) {
       return <Shell route={route} title={t.home.title}><HomePage /></Shell>;
     case "rooms":
       return <Shell route={route} title={t.nav.rooms}><RoomsPage /></Shell>;
+    case "tenants":
+      return <Shell route={route} title={t.tenantsOverview.title}><TenantsPage /></Shell>;
     case "room": {
       const name = data?.rooms.find((r) => r.RoomId === route.id)?.Room ?? "";
       return <Shell route={route} title={name} back={{ name: "rooms" }}><RoomPage roomId={route.id} /></Shell>;
