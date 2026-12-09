@@ -7,7 +7,6 @@ import { useStore } from "../../data/store";
 import type { Tenant } from "../../data/types";
 import { useI18n } from "../../i18n/language";
 import { EmptyState } from "../../ui/feedback";
-import { Group } from "../../ui/Group";
 import { LoadError, LoadingCards } from "../../ui/PageStates";
 import { TenantList } from "./TenantList";
 import { TenantSheet } from "./TenantSheet";
@@ -46,10 +45,11 @@ export function TenantsPage() {
           {shown.length ? (
             <div className={styles.grid}>
               {shown.map(({ view, people }) => (
-                <Group key={view.room.RoomId} title={view.room.Room} count={people.length}
-                  action={<a className={styles.viewRoom} href={href({ name: "room", id: view.room.RoomId })}>{t.tenantsOverview.viewRoom}</a>}>
+                <section key={view.room.RoomId} className={styles.roomSection}>
+                  <header className={styles.roomHeader}><div><h2>{view.room.Room}</h2><span>{people.length} {t.nav.tenants}</span></div>
+                    <a className={styles.viewRoom} href={href({ name: "room", id: view.room.RoomId })}>{t.tenantsOverview.viewRoom}</a></header>
                   <TenantList tenants={people} onOpen={(tenant) => setSelected({ tenant, roomName: view.room.Room })} />
-                </Group>
+                </section>
               ))}
             </div>
           ) : <EmptyState icon={<HiOutlineMagnifyingGlass />} title={t.tenantsOverview.noMatches} />}

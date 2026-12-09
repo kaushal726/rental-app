@@ -24,11 +24,13 @@ export function HistoryPage() {
   const views = historyViews(state.data);
   if (!views.length) return <EmptyState icon={<HiOutlineArchiveBox />} title={t.history.emptyTitle} message={t.history.emptyText} />;
   return (
-    <Group className="enter" title={t.nav.history} count={views.length}>
+    <div className="enter">
+    <section className={styles.archiveHead}><HiOutlineArchiveBox aria-hidden /><div><h2>{t.nav.history}</h2><p>{t.history.billsCount(views.reduce((n, v) => n + v.bills.length, 0))}</p></div></section>
     <ul className={styles.list}>
       {views.map(({ stay, tenants, bills, due }) => (
         <li key={stay.StayId}>
           <a className={styles.row} href={href({ name: "historyStay", id: stay.StayId })}>
+            <span className={styles.historyMark} aria-hidden><HiOutlineClock /></span>
             <span className={styles.text}>
               <span className={styles.names}>{tenantNames(tenants) || stay.Room}</span>
               <span className={styles.sub}>{stay.Room} · {t.history.range(month(stay["Start month"]), month(stay["End month"]))} · {t.history.billsCount(bills.length)}</span>
@@ -39,7 +41,7 @@ export function HistoryPage() {
         </li>
       ))}
     </ul>
-    </Group>
+    </div>
   );
 }
 

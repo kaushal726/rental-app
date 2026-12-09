@@ -52,10 +52,10 @@ export function RoomsPage() {
           return (
             <li key={room.RoomId}>
               <a className={styles.row} href={href({ name: "room", id: room.RoomId })}>
-                <span className={cx(styles.dot, active ? styles.dotOn : styles.dotOff)} aria-hidden />
+                <span className={styles.roomMark} aria-hidden><HiOutlineHomeModern /></span>
                 <span className={styles.text}>
                   <span className={styles.name}>{room.Room}</span>
-                  <span className={styles.sub}>{active ? tenantNames(active.tenants) : t.rooms.vacantText}</span>
+                  <span className={styles.sub}><span className={cx(styles.dot, active ? styles.dotOn : styles.dotOff)} aria-hidden />{active ? tenantNames(active.tenants) : t.rooms.vacantText}</span>
                 </span>
                 {active && rent != null ? (
                   <span className={styles.rent + " num"}>{t.roomsList.perMonth(formatMoney(rent))}</span>

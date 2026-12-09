@@ -1,12 +1,16 @@
 .page { display:grid; align-content:start; gap:20px; }
-.intro { display:flex; align-items:center; gap:12px; padding:17px 19px; border:1px solid var(--line); border-radius:14px; background:var(--surface); }
-.intro p { margin:0; color:var(--ink); font-size:16px; font-weight:600; }
-.icon { display:grid; place-items:center; flex:none; width:42px; height:42px; border-radius:11px; background:var(--primary-soft); color:var(--primary); font-size:23px; }
+.intro { display:flex; align-items:center; gap:16px; padding:24px 26px; border-radius:17px; background:#191b19; color:#fff9ed; border-left:5px solid #c69a51; }
+.intro p { margin:0; color:#fff9ed; font-size:clamp(20px,3vw,27px); font-weight:600; letter-spacing:-.035em; }
+.icon { display:grid; place-items:center; flex:none; width:46px; height:46px; border:1px solid #665538; border-radius:12px; background:#332d22; color:#e6bf78; font-size:24px; }
 .search { display:flex; align-items:center; gap:10px; min-height:52px; padding:0 16px; border:1px solid var(--line); border-radius:13px; background:var(--surface); color:var(--ink-3); font-size:20px; }
 .search:focus-within { border-color:var(--primary); box-shadow:0 0 0 3px var(--primary-soft); }
 .search input { flex:1; min-width:0; border:0; outline:0; background:none; font-size:15px; }
 .search input::placeholder { color:var(--ink-3); }
-.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; gap:15px; }
+.grid { display:grid; grid-template-columns:1fr; gap:14px; }
+.roomSection { overflow:hidden; border:1px solid var(--line); border-radius:15px; background:var(--surface); }
+.roomHeader { display:flex; justify-content:space-between; align-items:center; gap:10px; min-height:68px; padding:12px 18px; background:#f5efdf; border-bottom:1px solid var(--line); }
+.roomHeader h2 { margin:0; color:var(--ink); font-size:17px; letter-spacing:-.025em; }
+.roomHeader span { color:var(--ink-2); font-size:12px; }
 .viewRoom { display:inline-flex; align-items:center; min-height:44px; padding:0 8px; color:var(--primary); font-size:13px; font-weight:600; white-space:nowrap; }
 .viewRoom:hover { text-decoration:underline; }
-@media (max-width:760px) { .grid { grid-template-columns:1fr; } }
+@media (max-width:540px) { .intro { padding:19px; } .roomHeader { padding:10px 14px; } }

@@ -4,7 +4,7 @@
   align-items: center;
   justify-content: center;
   padding: calc(24px + var(--safe-top)) 16px calc(24px + var(--safe-bottom));
-  background:radial-gradient(circle at 15% 15%,#e6f1e7,transparent 35%),var(--bg);
+  background:radial-gradient(circle at 15% 15%,#3b3426,transparent 38%),#191b19;
 }
 
 .card {
@@ -14,7 +14,7 @@
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 19px;
-  box-shadow:0 20px 70px rgba(24,52,38,.08);
+  box-shadow:0 20px 70px rgba(0,0,0,.28);
 }
 
 .top {

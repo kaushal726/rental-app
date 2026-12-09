@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { HiOutlinePencilSquare, HiOutlineEye, HiOutlineLockClosed, HiOutlineArrowRightOnRectangle, HiOutlineArrowPath, HiOutlineLockOpen } from "react-icons/hi2";
+import { HiOutlineLockClosed, HiOutlineArrowRightOnRectangle, HiOutlineArrowPath, HiOutlineLockOpen } from "react-icons/hi2";
 import { setConnection, useConnection } from "../../api/connection";
 import { APP_NAME } from "../../app/brand";
 import { ChoosePinForm } from "../../app/GateScreens";
@@ -40,25 +40,13 @@ export function SettingsPage() {
       </section>
 
       <section className={styles.card}>
-        <h2 className={styles.heading}>{t.settings.connection}</h2>
-        <p className={styles.status}><span className={styles.dot} aria-hidden /> {t.settings.connected}</p>
-        {connection && <p className={styles.url}>{connection.url}</p>}
-        <div className={styles.actions}>
-          <Button icon={<HiOutlineArrowPath />} onClick={() => { reload(); toast(t.settings.reloaded); }}>{t.settings.reload}</Button>
-          <Button variant="danger" icon={<HiOutlineArrowRightOnRectangle />} onClick={disconnect}>{t.settings.disconnect}</Button>
+        <div className={styles.toggleRow}>
+          <h2 className={styles.heading}>{t.viewOnly.title}</h2>
+          <button type="button" role="switch" aria-checked={!canEdit} aria-label={t.viewOnly.title} className={styles.switch}
+            onClick={() => { setViewOnly(canEdit); toast(canEdit ? t.viewOnly.turnedOn : t.viewOnly.turnedOff); }}>
+            <span />
+          </button>
         </div>
-      </section>
-
-      <section className={styles.card}>
-        <h2 className={styles.heading}>
-          {t.viewOnly.title}
-          {!canEdit && <span className={styles.viewBadge}>{t.viewOnly.badge}</span>}
-        </h2>
-        <p className={styles.pinText}>{canEdit ? t.viewOnly.textOff : t.viewOnly.textOn}</p>
-        <Button variant={canEdit ? "secondary" : "primary"} icon={canEdit ? <HiOutlineEye /> : <HiOutlinePencilSquare />}
-          onClick={() => { setViewOnly(canEdit); toast(canEdit ? t.viewOnly.turnedOn : t.viewOnly.turnedOff); }}>
-          {canEdit ? t.viewOnly.turnOn : t.viewOnly.turnOff}
-        </Button>
       </section>
 
       <section className={styles.card}>
@@ -76,6 +64,16 @@ export function SettingsPage() {
         </div>
         <p className={styles.version}>{APP_NAME} v{__APP_VERSION__}</p>
       </section>
+
+      {connection && <section className={styles.card}>
+        <h2 className={styles.heading}>{t.settings.connection}</h2>
+        <p className={styles.status}><span className={styles.dot} aria-hidden /> {t.settings.connected}</p>
+        <p className={styles.url}>{connection.url}</p>
+        <div className={styles.actions}>
+          <Button icon={<HiOutlineArrowPath />} onClick={() => { reload(); toast(t.settings.reloaded); }}>{t.settings.reload}</Button>
+          <Button variant="danger" icon={<HiOutlineArrowRightOnRectangle />} onClick={disconnect}>{t.settings.disconnect}</Button>
+        </div>
+      </section>}
 
       <Sheet open={choosing} onClose={() => setChoosing(false)} title={t.gate.chooseTitle}>
         <ChoosePinForm onDone={() => { setChoosing(false); toast(t.settings.pinSet); }} />

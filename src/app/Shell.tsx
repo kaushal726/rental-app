@@ -42,7 +42,7 @@ export function Shell({ route, title, back, action, children }: ShellProps) {
           <div className={styles.topInner}>
             {back && <a className={styles.back} href={href(back)} aria-label={t.common.back}><HiOutlineArrowLeft /></a>}
             <div className={styles.titleWrap}>
-              <span className={styles.context}>{APP_NAME}</span>
+              {route.name === "home" && <span className={styles.context}>{t.home.headerHint}</span>}
               <h1 className={styles.pageTitle}>{title}</h1>
             </div>
             <div className={styles.action}>{action}<span className={styles.headerAdd}><CreateHub /></span></div>

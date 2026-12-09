@@ -15,7 +15,7 @@ export interface Strings {
   tenantsOverview: { title: Text; count: Fn<[number, number]>; search: Text; emptyTitle: Text; emptyText: Text; noMatches: Text; viewRoom: Text; personDetails: Text };
   create: { title: Text; action: Text; room: Text; roomHint: Text; stay: Text; stayHint: Text; tenant: Text; tenantHint: Text; bill: Text; billHint: Text; chooseRoom: Text; noVacant: Text; noOccupied: Text; back: Text };
   home: {
-    title: Text; monthTotal: Text; left: Text; older: Fn<[string]>; collected: Text; of: Fn<[string]>; toCollect: Text; percent: Fn<[number]>; prevMonth: Text; nextMonth: Text; chooseMonth: Text; currentMonth: Text; upcomingMonth: Text;
+    title: Text; headerHint: Text; monthTotal: Text; left: Text; older: Fn<[string]>; collected: Text; of: Fn<[string]>; toCollect: Text; percent: Fn<[number]>; prevMonth: Text; nextMonth: Text; chooseMonth: Text; currentMonth: Text; upcomingMonth: Text;
     owes: Text; needsBill: Text; paid: Text; vacant: Text; allCollected: Text; allCollectedText: Text;
     daysLate: Fn<[number]>; dueBy: Fn<[string]>; months: Fn<[number]>; whatsapp: Text; markPaid: Text; makeBill: Text;
     reminder: Fn<[string, string, string]>; confirmTitle: Text; confirmYes: Text; received: Text;
@@ -83,7 +83,7 @@ export const en: Strings = {
   tenantsOverview: { title: "Tenants", count: (people, rooms) => `${people} people in ${rooms} occupied rooms`, search: "Search name, room or phone", emptyTitle: "No tenants yet", emptyText: "Add a room and move in tenants to see everyone here.", noMatches: "No tenants match your search.", viewRoom: "View room", personDetails: "View details" },
   create: { title: "Add to RentBook", action: "Add", room: "Room", roomHint: "Create a new space", stay: "Move in tenants", stayHint: "Start a stay in an empty room", tenant: "Person", tenantHint: "Add to an occupied room", bill: "Monthly bill", billHint: "Record rent and meter reading", chooseRoom: "Choose a room", noVacant: "No empty rooms. Add a room first.", noOccupied: "No occupied rooms yet. Move in tenants first.", back: "Back to choices" },
   home: {
-    title: "Collection", monthTotal: "This month's total", left: "Still due", older: (a) => `Also ${a} due from earlier months`, collected: "Collected", of: (a) => `of ${a}`, toCollect: "Still to collect", percent: (p) => `${p}% collected`,
+    title: "Your property at a glance", headerHint: "Rooms, rent and people", monthTotal: "This month's total", left: "Still due", older: (a) => `Also ${a} due from earlier months`, collected: "Collected", of: (a) => `of ${a}`, toCollect: "Still to collect", percent: (p) => `${p}% collected`,
     prevMonth: "Previous month", nextMonth: "Next month", chooseMonth: "Choose month", currentMonth: "Current month", upcomingMonth: "Upcoming month",
     owes: "To collect", needsBill: "Bill not made yet", paid: "Paid up", vacant: "Empty rooms",
     allCollected: "All collected", allCollectedText: "Nobody owes anything right now.",
@@ -203,7 +203,7 @@ export const hi: Strings = {
   tenantsOverview: { title: "किरायेदार", count: (people, rooms) => `${rooms} कमरों में ${people} लोग`, search: "नाम, कमरा या फ़ोन खोजें", emptyTitle: "अभी कोई किरायेदार नहीं", emptyText: "कमरा जोड़कर किरायेदार रखें। फिर सभी लोग यहाँ दिखेंगे।", noMatches: "इस खोज से कोई किरायेदार नहीं मिला।", viewRoom: "कमरा देखें", personDetails: "जानकारी देखें" },
   create: { title: "RentBook में जोड़ें", action: "जोड़ें", room: "कमरा", roomHint: "नया कमरा बनाएँ", stay: "किरायेदार रखें", stayHint: "खाली कमरे में रहना शुरू करें", tenant: "व्यक्ति", tenantHint: "भरे हुए कमरे में जोड़ें", bill: "महीने का बिल", billHint: "किराया और मीटर रीडिंग दर्ज करें", chooseRoom: "कमरा चुनें", noVacant: "कोई कमरा खाली नहीं है। पहले कमरा जोड़ें।", noOccupied: "अभी कोई कमरा भरा नहीं है। पहले किरायेदार रखें।", back: "विकल्पों पर लौटें" },
   home: {
-    title: "वसूली", monthTotal: "इस महीने का कुल", left: "बाकी", older: (a) => `पिछले महीनों का ${a} भी बाकी`, collected: "आया", of: (a) => `${a} में से`, toCollect: "वसूलना बाकी", percent: (p) => `${p}% आ गया`,
+    title: "आपकी प्रॉपर्टी का हाल", headerHint: "कमरे, किराया और लोग", monthTotal: "इस महीने का कुल", left: "बाकी", older: (a) => `पिछले महीनों का ${a} भी बाकी`, collected: "आया", of: (a) => `${a} में से`, toCollect: "वसूलना बाकी", percent: (p) => `${p}% आ गया`,
     prevMonth: "पिछला महीना", nextMonth: "अगला महीना", chooseMonth: "महीना चुनें", currentMonth: "इस महीने", upcomingMonth: "आने वाला महीना",
     owes: "वसूलना है", needsBill: "बिल बनाना बाकी", paid: "जमा हो गया", vacant: "खाली कमरे",
     allCollected: "सब आ गया", allCollectedText: "अभी किसी का कुछ बाकी नहीं है।",
