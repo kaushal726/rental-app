@@ -13,14 +13,14 @@ export function InstallCard({ dismissible }: { dismissible?: boolean }) {
   const state = useInstallState();
   const [hidden, setHidden] = useState(() => dismissible && isInstallDismissed());
 
-  if (hidden || state === "unavailable" || (dismissible && state === "installed")) return null;
+  if (hidden || state === "unavailable" || state === "installed") return null;
 
   return (
     <section className={styles.card}>
       <img className={styles.logo} src={`${import.meta.env.BASE_URL}icons/icon-192.png`} alt="" width={48} height={48} />
       <div className={styles.text}>
-        <p className={styles.title}>{state === "installed" ? t.install.installed : t.install.title(APP_NAME)}</p>
-        <p className={styles.sub}>{state === "ios" ? t.install.iosSteps : state === "installed" ? t.install.installedText : t.install.text}</p>
+        <p className={styles.title}>{t.install.title(APP_NAME)}</p>
+        <p className={styles.sub}>{state === "ios" ? t.install.iosSteps : t.install.text}</p>
       </div>
       {state === "available" && (
         <Button size="sm" variant="primary" icon={<HiOutlineArrowDownTray />} onClick={() => void promptInstall()}>{t.install.button}</Button>

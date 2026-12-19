@@ -50,16 +50,17 @@ export function SettingsPage() {
       </section>
 
       <section className={styles.card}>
-        <h2 className={styles.heading}>
-          <span className={styles.headingIcon} aria-hidden><HiOutlineEye /></span>
-          {t.viewOnly.title}
-          {!canEdit && <span className={styles.viewBadge}>{t.viewOnly.badge}</span>}
-        </h2>
+        <div className={styles.toggleRow}>
+          <h2 className={styles.heading}>
+            <span className={styles.headingIcon} aria-hidden><HiOutlineEye /></span>
+            {t.viewOnly.title}
+          </h2>
+          <button type="button" role="switch" aria-checked={!canEdit} aria-label={t.viewOnly.title} className={styles.switch}
+            onClick={() => { setViewOnly(canEdit); toast(canEdit ? t.viewOnly.turnedOn : t.viewOnly.turnedOff); }}>
+            <span />
+          </button>
+        </div>
         <p className={styles.pinText}>{canEdit ? t.viewOnly.textOff : t.viewOnly.textOn}</p>
-        <Button variant={canEdit ? "secondary" : "primary"} icon={canEdit ? <HiOutlineEye /> : <HiOutlinePencilSquare />}
-          onClick={() => { setViewOnly(canEdit); toast(canEdit ? t.viewOnly.turnedOn : t.viewOnly.turnedOff); }}>
-          {canEdit ? t.viewOnly.turnOn : t.viewOnly.turnOff}
-        </Button>
       </section>
 
       <section className={styles.card}>
