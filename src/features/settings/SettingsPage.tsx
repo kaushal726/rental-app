@@ -35,13 +35,13 @@ export function SettingsPage() {
     <div className={styles.stack}>
       <InstallCard />
       <section className={styles.card}>
-        <h2 className={styles.heading}>{t.settings.language}</h2>
+        <h2 className={styles.heading}><span className={styles.headingIcon} aria-hidden><HiOutlinePencilSquare /></span>{t.settings.language}</h2>
         <LanguageSwitch />
       </section>
 
       <section className={styles.card}>
-        <h2 className={styles.heading}>{t.settings.connection}</h2>
-        <p className={styles.status}><span className={styles.dot} aria-hidden /> {t.settings.connected}</p>
+        <h2 className={styles.heading}><span className={styles.headingIcon} aria-hidden><HiOutlineArrowPath /></span>{t.settings.connection}</h2>
+        <p className={styles.status}>{t.settings.connected}</p>
         {connection && <p className={styles.url}>{connection.url}</p>}
         <div className={styles.actions}>
           <Button icon={<HiOutlineArrowPath />} onClick={() => { reload(); toast(t.settings.reloaded); }}>{t.settings.reload}</Button>
@@ -51,6 +51,7 @@ export function SettingsPage() {
 
       <section className={styles.card}>
         <h2 className={styles.heading}>
+          <span className={styles.headingIcon} aria-hidden><HiOutlineEye /></span>
           {t.viewOnly.title}
           {!canEdit && <span className={styles.viewBadge}>{t.viewOnly.badge}</span>}
         </h2>
@@ -62,7 +63,7 @@ export function SettingsPage() {
       </section>
 
       <section className={styles.card}>
-        <h2 className={styles.heading}>{t.settings.security}</h2>
+        <h2 className={styles.heading}><span className={styles.headingIcon} aria-hidden><HiOutlineLockClosed /></span>{t.settings.security}</h2>
         <p className={styles.pinText}>{pin === "off" ? t.settings.pinOffText : t.settings.pinOnText}</p>
         <div className={styles.actions}>
           {pin === "off" ? (

@@ -56,11 +56,11 @@ export function HomePage() {
         </div>
         <div className={styles.tiles}>
           <div className={styles.tile + " " + styles.tileIn}>
-            <span className={styles.tileLabel}><span className={styles.dotIn} aria-hidden />{t.home.collected}</span>
+            <span className={styles.tileLabel}>{t.home.collected}</span>
             <span className={styles.tileAmount + " num"}>{formatMoney(c.collected)}</span>
           </div>
           <div className={styles.tile + " " + styles.tileLeft}>
-            <span className={styles.tileLabel}><span className={styles.dotLeft} aria-hidden />{t.home.left}</span>
+            <span className={styles.tileLabel}>{t.home.left}</span>
             <span className={styles.tileAmount + " num"}>{formatMoney(monthLeft)}</span>
           </div>
         </div>
@@ -161,7 +161,6 @@ function OwesCard({ row, onGenerate }: { row: OwesRow; onGenerate: (bill: Bill) 
           <span className={styles.cardTitle}>{view.room.Room}</span>
           <span className={styles.rowSub}>{tenantNames(tenants)}</span>
         </span>
-        <span className={styles.cardAmount + " num"}>{formatMoney(amount)}</span>
       </a>
       <div className={styles.tags}>
         {daysLate > 0 ? (
@@ -171,6 +170,10 @@ function OwesCard({ row, onGenerate }: { row: OwesRow; onGenerate: (bill: Bill) 
         )}
         {dueBills.length > 1 && <span className={styles.tag}>{t.home.months(dueBills.length)}</span>}
       </div>
+      <a className={styles.amountPanel} href={href({ name: "room", id: view.room.RoomId })}>
+        <span>{t.home.left}</span>
+        <strong className="num">{formatMoney(amount)}</strong>
+      </a>
       <div className={styles.actions}>
         {contact ? (
           <a className={styles.iconAction} href={telHref(contact.Phone)} aria-label={`${t.common.call} ${contact.Name}`}><HiOutlinePhone /></a>

@@ -1,15 +1,18 @@
 .headCard {
-  padding: 22px;
+  padding: 24px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
 }
 
 .head {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  margin-bottom: 14px;
+  margin-bottom: 19px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line-soft);
 }
 
 .headText {
@@ -41,11 +44,13 @@
   flex-direction: column;
   gap: 2px;
   min-width: 0;
-  padding: 13px 15px;
-  background: var(--bg);
-  border: 1px solid var(--line-soft);
-  border-radius: 10px;
+  padding: 15px 16px;
+  background: var(--surface-hover);
+  border: 1px solid var(--line);
+  border-radius: 13px;
 }
+
+.stat:first-child { background: var(--primary-soft); border-color: var(--primary-tint); }
 
 .statLabel {
   font-size: 12px;
@@ -67,9 +72,9 @@
   justify-content: space-between;
   gap: 12px;
   padding: 17px 20px;
-  border-radius: var(--radius);
+  border-radius: 15px;
   background: var(--pending-bg);
-  border: 1px solid #f0e1c5;
+  border: 1px solid #f0e2bf;
 }
 
 .dueLabel {

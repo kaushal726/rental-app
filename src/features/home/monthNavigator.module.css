@@ -1,4 +1,4 @@
-.bar { display:flex; align-items:center; justify-content:space-between; gap:15px; min-height:70px; padding:9px 14px; border:1px solid var(--line); border-radius:14px; background:var(--surface); }
+.bar { display:flex; align-items:center; justify-content:space-between; gap:15px; min-height:70px; padding:9px 14px; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); box-shadow:var(--shadow-card); }
 .label { display:flex; align-items:center; gap:11px; min-width:0; }
 .label > span:last-child { display:grid; gap:0; }
 .label strong { font-size:16px; font-weight:600; white-space:nowrap; }

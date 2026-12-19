@@ -7,7 +7,7 @@
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  border-style:dashed;
+  box-shadow: var(--shadow-card);
 }
 
 .logo {

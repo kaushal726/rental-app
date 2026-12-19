@@ -1,9 +1,9 @@
-.stack { display:grid; align-content:start; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
-.card { min-width:0; padding:22px; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); }
-.heading { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:0 0 15px; font-size:17px; font-weight: 600; letter-spacing:-.025em; }
-.status { display:flex; align-items:center; gap:8px; margin:0; color:var(--paid); font-size:14px; font-weight: 600; }
-.dot { flex:none; width:8px; height:8px; border-radius:50%; background:var(--paid); box-shadow:0 0 0 4px var(--paid-bg); }
-.url { margin:12px 0 18px; padding:10px 12px; border-radius:9px; background:var(--bg); color:var(--ink-2); font-size:12px; overflow-wrap:anywhere; }
+.stack { display:grid; align-content:start; align-items:start; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.card { min-width:0; padding:22px; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); box-shadow:var(--shadow-card); }
+.heading { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:0 0 18px; padding:0 0 15px; border-bottom:1px solid var(--line-soft); font-size:17px; font-weight:600; letter-spacing:-.025em; }
+.headingIcon { display:grid; place-items:center; flex:none; width:34px; height:34px; margin-right:3px; border-radius:10px; background:var(--primary-soft); color:var(--primary); font-size:18px; }
+.status { display:inline-flex; align-items:center; width:max-content; margin:0; padding:5px 10px; border-radius:8px; background:var(--paid-bg); color:var(--paid); font-size:12px; font-weight:600; }
+.url { margin:12px 0 18px; padding:13px 14px; border:1px solid var(--line-soft); border-radius:11px; background:var(--surface-hover); color:var(--ink-2); font-size:12px; overflow-wrap:anywhere; }
 .actions { display:flex; flex-wrap:wrap; gap:9px; }
 .version { margin:23px 0 0; padding-top:14px; border-top:1px solid var(--line-soft); color:var(--ink-3); font-size:12px; }
 .pinText { margin:-3px 0 16px; color:var(--ink-2); font-size:14px; line-height:1.55; }

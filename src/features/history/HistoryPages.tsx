@@ -29,6 +29,7 @@ export function HistoryPage() {
       {views.map(({ stay, tenants, bills, due }) => (
         <li key={stay.StayId}>
           <a className={styles.row} href={href({ name: "historyStay", id: stay.StayId })}>
+            <span className={styles.archiveIcon} aria-hidden><HiOutlineArchiveBox /></span>
             <span className={styles.text}>
               <span className={styles.names}>{tenantNames(tenants) || stay.Room}</span>
               <span className={styles.sub}>{stay.Room} · {t.history.range(month(stay["Start month"]), month(stay["End month"]))} · {t.history.billsCount(bills.length)}</span>

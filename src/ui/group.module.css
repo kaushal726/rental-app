@@ -3,6 +3,7 @@
   border: 1px solid var(--line);
   border-radius: var(--radius);
   overflow: hidden;
+  box-shadow: var(--shadow-card);
 }
 
 .header {
@@ -10,9 +11,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 57px;
-  padding: 7px 12px 7px 19px;
+  min-height: 62px;
+  padding: 9px 14px 9px 20px;
   border-bottom: 1px solid var(--line-soft);
+  background: var(--surface-hover);
 }
 
 .title {

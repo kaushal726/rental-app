@@ -52,17 +52,16 @@ export function RoomsPage() {
           return (
             <li key={room.RoomId}>
               <a className={styles.row} href={href({ name: "room", id: room.RoomId })}>
-                <span className={cx(styles.dot, active ? styles.dotOn : styles.dotOff)} aria-hidden />
+                <span className={styles.roomIcon} aria-hidden><HiOutlineHomeModern /></span>
                 <span className={styles.text}>
                   <span className={styles.name}>{room.Room}</span>
                   <span className={styles.sub}>{active ? tenantNames(active.tenants) : t.rooms.vacantText}</span>
                 </span>
-                {active && rent != null ? (
-                  <span className={styles.rent + " num"}>{t.roomsList.perMonth(formatMoney(rent))}</span>
-                ) : (
-                  !active && <span className={styles.vacant}>{t.roomStatus.Vacant}</span>
-                )}
-                <HiOutlineChevronRight className={styles.chevron} aria-hidden />
+                <span className={cx(styles.status, active ? styles.occupied : styles.vacant)}>{t.roomStatus[active ? "Occupied" : "Vacant"]}</span>
+                <span className={styles.rowFoot}>
+                  <span className={styles.rent + " num"}>{active && rent != null ? t.roomsList.perMonth(formatMoney(rent)) : !active ? t.tenantsOverview.viewRoom : ""}</span>
+                  <HiOutlineChevronRight className={styles.chevron} aria-hidden />
+                </span>
               </a>
             </li>
           );
