@@ -46,9 +46,7 @@ export function HomePage() {
       <section className={styles.hero}>
         <div className={styles.heroTop}>
           <span className={styles.heroLabel}>{t.home.monthTotal}</span>
-          <span className={styles.heroTotal + " num"}>
-            {formatMoney(c.collected)} <span className={styles.heroOf}>/ {formatMoney(c.expected)}</span>
-          </span>
+          <span className={styles.heroTotal + " num"}>{formatMoney(c.expected)}</span>
         </div>
         <div className={styles.progressRow}>
           <div className={styles.track} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent} aria-label={t.home.percent(percent)}>
@@ -56,9 +54,15 @@ export function HomePage() {
           </div>
           <span className={styles.percent + " num"}>{percent}%</span>
         </div>
-        <div className={styles.tile}>
-          <span className={styles.tileLabel}>{t.home.left}</span>
-          <span className={styles.tileAmount + " num"}>{formatMoney(monthLeft)}</span>
+        <div className={styles.tiles}>
+          <div className={styles.tile + " " + styles.tileIn}>
+            <span className={styles.tileLabel}>{t.home.collected}</span>
+            <span className={styles.tileAmount + " num"}>{formatMoney(c.collected)}</span>
+          </div>
+          <div className={styles.tile + " " + styles.tileLeft}>
+            <span className={styles.tileLabel}>{t.home.left}</span>
+            <span className={styles.tileAmount + " num"}>{formatMoney(monthLeft)}</span>
+          </div>
         </div>
         {olderDue > 0 && <p className={styles.older}>{t.home.older(formatMoney(olderDue))}</p>}
       </section>

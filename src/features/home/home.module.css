@@ -3,12 +3,14 @@
 .heroTop { display:grid; gap:4px; }
 .heroLabel { color:var(--chrome-ink-2); font-size:13px; font-weight:600; }
 .heroTotal { font-size:clamp(38px,9vw,54px); font-weight:700; letter-spacing:-.045em; line-height:1.08; }
-.heroOf { color:var(--chrome-ink-2); font-size:.55em; letter-spacing:-.02em; white-space:nowrap; }
 .progressRow { display:flex; align-items:center; gap:14px; max-width:620px; }
 .track { flex:1; height:12px; overflow:hidden; border-radius:99px; background:var(--chrome-2); }
 .fill { height:100%; border-radius:99px; background:#5fb0ea; transform-origin:left; transition:transform .5s ease; }
 .percent { min-width:42px; color:var(--chrome-ink); font-size:15px; font-weight:700; text-align:right; }
-.tile { display:grid; gap:4px; min-width:0; padding:14px 16px; border-radius:16px; background:var(--chrome-2); }
+.tiles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.tile { display:grid; gap:4px; min-width:0; padding:14px 16px; border-radius:16px; }
+.tileIn { background:var(--chrome-2); }
+.tileLeft { background:var(--chrome-2); }
 .tileLabel { color:var(--chrome-ink-2); font-size:13px; font-weight:600; }
 .tileAmount { font-size:clamp(20px,5vw,27px); font-weight:700; letter-spacing:-.035em; }
 .older { margin:-4px 0 0; color:var(--chrome-ink-2); font-size:13px; font-weight:600; }
@@ -62,12 +64,14 @@
 .columns,.column { display:flex; flex-direction:column; gap:22px; min-width:0; }
 /* With the sidebar showing: the same light summary strip at every width. */
 @media (min-width:900px) {
-  .hero { grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:16px 0; background:var(--surface); color:var(--ink); box-shadow:var(--shadow-card); }
-  .heroTop { align-content:center; }
-  .tile { grid-column:2; grid-row:1; align-content:center; padding:4px 24px; border-left:1px solid var(--line); border-radius:0; background:none; }
+  .hero { grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px 0; background:var(--surface); color:var(--ink); box-shadow:var(--shadow-card); }
+  .heroTop,.tiles { align-content:center; }
+  .tiles { grid-column:2 / -1; gap:0; }
+  .tile { align-content:center; padding:4px 24px; border-left:1px solid var(--line); border-radius:0; background:none; }
   .heroLabel,.tileLabel,.older { color:var(--ink-3); }
   .heroTotal,.tileAmount { font-size:32px; line-height:1.15; }
-  .tileAmount { color:var(--due); }
+  .tileIn .tileAmount { color:var(--paid); }
+  .tileLeft .tileAmount { color:var(--due); }
   .progressRow,.older { grid-column:1 / -1; max-width:none; }
   .progressRow { order:1; }
   .older { order:2; }
