@@ -15,6 +15,8 @@ import { InstallCard } from "../common/InstallCard";
 import { Sheet } from "../../ui/Sheet";
 import { useToast } from "../../ui/Toast";
 import { SettingRow } from "./SettingRow";
+import { ShareSetting } from "./ShareSetting";
+import { ThemeSetting } from "./ThemeSetting";
 import { UpiSetting } from "./UpiSetting";
 import styles from "./settings.module.css";
 
@@ -39,6 +41,8 @@ export function SettingsPage() {
       <InstallCard />
       <ul className={styles.cards}>
         <UpiSetting />
+        <ShareSetting />
+        <ThemeSetting />
         <SettingRow icon={<HiOutlineLanguage />} title={t.settings.language}>
           <LanguageSwitch />
         </SettingRow>

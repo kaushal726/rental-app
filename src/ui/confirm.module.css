@@ -23,13 +23,13 @@
 }
 
 .iconOk {
-  background: var(--paid-solid);
-  color: #fff;
+  background: var(--paid);
+  color: var(--surface);
 }
 
 .iconDanger {
   background: var(--due);
-  color: #fff;
+  color: var(--surface);
 }
 
 .headText {

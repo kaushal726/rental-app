@@ -35,7 +35,7 @@ export function Shell({ route, title, back, backInApp, action, children }: Shell
   return (
     <div className={styles.shell}>
       <aside className={styles.sidebar}>
-        <a href={href({ name: "home" })} className={styles.brand}><span className={styles.brandIcon}>R</span><span>{APP_NAME}<small>Property ledger</small></span></a>
+        <a href={href({ name: "home" })} className={styles.brand}><img className={styles.brandIcon} src={`${import.meta.env.BASE_URL}icons/icon.svg`} alt="" width={39} height={39} /><span>{APP_NAME}<small>Property ledger</small></span></a>
         <TopTabs tabs={tabs} />
         <div className={styles.sidebarAdd}><CreateHub /></div>
       </aside>

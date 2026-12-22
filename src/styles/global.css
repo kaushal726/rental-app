@@ -61,6 +61,57 @@
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f141b;
+  --surface: #1a222d;
+  --surface-hover: #202a36;
+  --surface-sunken: #232d3a;
+  --line: #2f3a49;
+  --line-soft: #27313e;
+  --line-strong: #455263;
+  --line-dashed: #455263;
+  --ink: #e8edf3;
+  --ink-2: #bac4d0;
+  --ink-3: #8d99a8;
+
+  /* A lighter blue, so it reads as text on dark surfaces and takes dark text as a button. */
+  --primary: #5aaeea;
+  --primary-hover: #7fc2f0;
+  --primary-soft: #16324a;
+  --primary-tint: #1d4160;
+  --on-primary: #08131d;
+
+  --chrome: #222c3a;
+  --chrome-2: #344154;
+  --chrome-ink: #ffffff;
+  --chrome-ink-2: #b4bfcd;
+
+  --paid: #63d29d;
+  --paid-bg: #143327;
+  --pending: #bac4d0;
+  --pending-bg: #232d3a;
+  --due: #ff8d84;
+  --due-bg: #3d2021;
+  --due-strong: #ffaca5;
+  --due-border: #6d3432;
+  --neutral: #adb8c6;
+  --neutral-bg: #2a3442;
+  --warn: #f2b860;
+  --warn-bg: #3a2c12;
+  --whatsapp: #4fca89;
+
+  --overlay: rgba(0, 0, 0, 0.65);
+  --toast-bg: #e8edf3;
+  --toast-ink: #17202b;
+  --toast-warn: #0f5a95;
+  --skeleton: #2a3543;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 26px rgba(0, 0, 0, .28);
+  --shadow-float: 0 16px 38px rgba(0, 0, 0, .5);
+  --shadow-sheet: 0 -14px 42px rgba(0, 0, 0, .5);
+}
+
 *,
 *::before,
 *::after {
