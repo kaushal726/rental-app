@@ -9,7 +9,7 @@ import { initial } from "../../lib/format";
 import { WhatsAppIcon } from "../common/WhatsAppIcon";
 import styles from "./tenants.module.css";
 
-export function TenantCard({ tenant, showRoom }: { tenant: Tenant; showRoom?: boolean }) {
+export function TenantCard({ tenant }: { tenant: Tenant }) {
   const { t } = useI18n();
   const page = href({ name: "tenant", id: tenant.TenantId });
   const whatsapp = tenant.Phone ? whatsappHref(tenant.Phone) : null;
@@ -22,7 +22,6 @@ export function TenantCard({ tenant, showRoom }: { tenant: Tenant; showRoom?: bo
         <span className={styles.avatar} aria-hidden>{initial(tenant.Name)}</span>
         <span className={styles.who}>
           <span className={styles.name}>{tenant.Name}</span>
-          {showRoom && <span className={styles.room}>{tenant.Room}</span>}
         </span>
         <HiOutlineChevronRight className={styles.chevron} aria-hidden />
       </a>
