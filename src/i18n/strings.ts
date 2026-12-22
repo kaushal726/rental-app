@@ -68,6 +68,7 @@ export interface Strings {
   settings: {
     language: Text; security: Text; lockNow: Text; pinOffText: Text; pinOnText: Text; setPin: Text; removePin: Text; pinSet: Text; pinRemoved: Text; connection: Text; connected: Text; disconnect: Text;
     disconnectTitle: Text; disconnectMessage: Text; openSheet: Text; reload: Text; reloaded: Text;
+    connecting: Text; notConnected: Text; reconnect: Text;
   };
   validation: { required: Text; number: Text; dueDay: Text; month: Text };
 }
@@ -200,6 +201,7 @@ export const en: Strings = {
     pinOnText: "On. The PIN is asked when the app opens.", setPin: "Set a PIN", removePin: "Turn off PIN", pinSet: "PIN turned on", pinRemoved: "PIN turned off", connection: "Google Sheet", connected: "Connected", disconnect: "Disconnect this device",
     disconnectTitle: "Disconnect this device?", disconnectMessage: "Your data stays in the Sheet. You'll need the web app URL and access key to connect again.",
     openSheet: "Open the Sheet", reload: "Reload data", reloaded: "Data reloaded",
+    connecting: "Connecting…", notConnected: "Not connected", reconnect: "Reconnect",
   },
   validation: { required: "Required", number: "Enter a number", dueDay: "1 to 31", month: "Choose a month" },
 };
@@ -327,6 +329,7 @@ export const hi: Strings = {
     pinOnText: "चालू है। ऐप खोलते समय PIN पूछा जाएगा।", setPin: "PIN लगाएँ", removePin: "PIN हटाएँ", pinSet: "PIN चालू हो गया", pinRemoved: "PIN हटा दिया", connection: "Google शीट", connected: "जुड़ा हुआ है", disconnect: "इस फ़ोन से हटाएँ",
     disconnectTitle: "इस फ़ोन से हटाएँ?", disconnectMessage: "आपका डेटा शीट में ही रहेगा। फिर से जोड़ने के लिए वेब ऐप URL और एक्सेस की चाहिए होगी।",
     openSheet: "शीट खोलें", reload: "डेटा रीलोड करें", reloaded: "डेटा रीलोड हो गया",
+    connecting: "जोड़ रहे हैं…", notConnected: "जुड़ा नहीं है", reconnect: "फिर से जोड़ें",
   },
   validation: { required: "ज़रूरी है", number: "संख्या डालें", dueDay: "1 से 31", month: "महीना चुनें" },
 };

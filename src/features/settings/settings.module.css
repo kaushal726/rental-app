@@ -15,3 +15,5 @@
 .switch[aria-checked="true"]::before { background:var(--primary); }
 .switch[aria-checked="true"] span { transform:translateX(20px); }
 @media (prefers-reduced-motion:reduce) { .switch::before,.switch span { transition:none; } }
+.waiting { background:var(--neutral-bg); color:var(--neutral); }
+.failed { background:var(--due-bg); color:var(--due); }

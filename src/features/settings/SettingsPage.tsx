@@ -6,6 +6,7 @@ import { ChoosePinForm } from "../../app/GateScreens";
 import { forgetPin, lock, usePinState } from "../../app/pinLock";
 import { setViewOnly } from "../../app/viewOnly";
 import { useCanEdit, useStore } from "../../data/store";
+import { cx } from "../../lib/cx";
 import { useI18n } from "../../i18n/language";
 import { Button } from "../../ui/Button";
 import { useConfirm } from "../../ui/Confirm";
@@ -18,9 +19,9 @@ import { UpiSetting } from "./UpiSetting";
 import styles from "./settings.module.css";
 
 export function SettingsPage() {
-  const { t } = useI18n();
+  const { t, error } = useI18n();
   const connection = useConnection();
-  const { reload } = useStore();
+  const { state, reload } = useStore();
   const ask = useConfirm();
   const toast = useToast();
   const pin = usePinState();
@@ -58,9 +59,14 @@ export function SettingsPage() {
             </>
           )}
         </SettingRow>
-        <SettingRow icon={<HiOutlineTableCells />} title={t.settings.connection} text={<span className={styles.status}>{t.settings.connected}</span>}>
+        <SettingRow icon={<HiOutlineTableCells />} title={t.settings.connection} text={state.status === "ready" ? <span className={styles.status}>{t.settings.connected}</span>
+            : state.status === "loading" ? <span className={cx(styles.status, styles.waiting)}>{t.settings.connecting}</span>
+            : <><span className={cx(styles.status, styles.failed)}>{t.settings.notConnected}</span> {error(state.code)}</>}>
           {connection && <p className={styles.url}>{connection.url}</p>}
-          <Button icon={<HiOutlineArrowPath />} onClick={() => { reload(); toast(t.settings.reloaded); }}>{t.settings.reload}</Button>
+          {state.status === "error" && state.code === "wrong_key" && (
+            <Button variant="primary" icon={<HiOutlineLockOpen />} onClick={() => setConnection(null)}>{t.settings.reconnect}</Button>
+          )}
+          <Button icon={<HiOutlineArrowPath />} onClick={() => { reload(); if (state.status === "ready") toast(t.settings.reloaded); }}>{t.settings.reload}</Button>
           <Button variant="danger" icon={<HiOutlineArrowRightOnRectangle />} onClick={disconnect}>{t.settings.disconnect}</Button>
         </SettingRow>
       </ul>
