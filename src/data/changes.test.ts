@@ -7,7 +7,7 @@ const bill = (BillId: string, extra: Partial<Bill> = {}): Bill => ({
   "Previous reading": 100, Rate: 9, "Rent status": "Due", "Electric status": "Due", Note: "", ...extra,
 });
 const data: RentalData = {
-  rooms: [], tenants: [], historyStays: [], historyTenants: [], historyBills: [],
+  rooms: [], tenants: [], historyStays: [], historyTenants: [], historyBills: [], settings: [],
   stays: [{ StayId: "S1", RoomId: "R1", Room: "A", "Due day": 1, "Start month": "2026-10", "End month": "", Status: "Active", Note: "" }],
   bills: [bill("B1"), bill("B2", { Month: "2026-12", "Meter reading": null })],
 };

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { HiOutlinePencilSquare, HiOutlineEye, HiOutlineLockClosed, HiOutlineArrowRightOnRectangle, HiOutlineArrowPath, HiOutlineLockOpen } from "react-icons/hi2";
+import { HiOutlineArrowPath, HiOutlineArrowRightOnRectangle, HiOutlineEye, HiOutlineLanguage, HiOutlineLockClosed, HiOutlineLockOpen, HiOutlineTableCells } from "react-icons/hi2";
 import { setConnection, useConnection } from "../../api/connection";
 import { APP_NAME } from "../../app/brand";
 import { ChoosePinForm } from "../../app/GateScreens";
@@ -13,6 +13,8 @@ import { LanguageSwitch } from "../../ui/LanguageSwitch";
 import { InstallCard } from "../common/InstallCard";
 import { Sheet } from "../../ui/Sheet";
 import { useToast } from "../../ui/Toast";
+import { SettingRow } from "./SettingRow";
+import { UpiSetting } from "./UpiSetting";
 import styles from "./settings.module.css";
 
 export function SettingsPage() {
@@ -32,41 +34,21 @@ export function SettingsPage() {
   };
 
   return (
-    <div className={styles.stack}>
+    <div className={"enter " + styles.page}>
       <InstallCard />
-      <section className={styles.card}>
-        <h2 className={styles.heading}><span className={styles.headingIcon} aria-hidden><HiOutlinePencilSquare /></span>{t.settings.language}</h2>
-        <LanguageSwitch />
-      </section>
-
-      <section className={styles.card}>
-        <h2 className={styles.heading}><span className={styles.headingIcon} aria-hidden><HiOutlineArrowPath /></span>{t.settings.connection}</h2>
-        <p className={styles.status}>{t.settings.connected}</p>
-        {connection && <p className={styles.url}>{connection.url}</p>}
-        <div className={styles.actions}>
-          <Button icon={<HiOutlineArrowPath />} onClick={() => { reload(); toast(t.settings.reloaded); }}>{t.settings.reload}</Button>
-          <Button variant="danger" icon={<HiOutlineArrowRightOnRectangle />} onClick={disconnect}>{t.settings.disconnect}</Button>
-        </div>
-      </section>
-
-      <section className={styles.card}>
-        <div className={styles.toggleRow}>
-          <h2 className={styles.heading}>
-            <span className={styles.headingIcon} aria-hidden><HiOutlineEye /></span>
-            {t.viewOnly.title}
-          </h2>
-          <button type="button" role="switch" aria-checked={!canEdit} aria-label={t.viewOnly.title} className={styles.switch}
-            onClick={() => { setViewOnly(canEdit); toast(canEdit ? t.viewOnly.turnedOn : t.viewOnly.turnedOff); }}>
-            <span />
-          </button>
-        </div>
-        <p className={styles.pinText}>{canEdit ? t.viewOnly.textOff : t.viewOnly.textOn}</p>
-      </section>
-
-      <section className={styles.card}>
-        <h2 className={styles.heading}><span className={styles.headingIcon} aria-hidden><HiOutlineLockClosed /></span>{t.settings.security}</h2>
-        <p className={styles.pinText}>{pin === "off" ? t.settings.pinOffText : t.settings.pinOnText}</p>
-        <div className={styles.actions}>
+      <ul className={styles.cards}>
+        <UpiSetting />
+        <SettingRow icon={<HiOutlineLanguage />} title={t.settings.language}>
+          <LanguageSwitch />
+        </SettingRow>
+        <SettingRow icon={<HiOutlineEye />} title={t.viewOnly.title} text={canEdit ? t.viewOnly.textOff : t.viewOnly.textOn}
+          control={
+            <button type="button" role="switch" aria-checked={!canEdit} aria-label={t.viewOnly.title} className={styles.switch}
+              onClick={() => { setViewOnly(canEdit); toast(canEdit ? t.viewOnly.turnedOn : t.viewOnly.turnedOff); }}>
+              <span />
+            </button>
+          } />
+        <SettingRow icon={<HiOutlineLockClosed />} title={t.settings.security} text={pin === "off" ? t.settings.pinOffText : t.settings.pinOnText}>
           {pin === "off" ? (
             <Button icon={<HiOutlineLockClosed />} onClick={() => setChoosing(true)}>{t.settings.setPin}</Button>
           ) : (
@@ -75,9 +57,14 @@ export function SettingsPage() {
               <Button icon={<HiOutlineLockOpen />} onClick={() => { forgetPin(); toast(t.settings.pinRemoved); }}>{t.settings.removePin}</Button>
             </>
           )}
-        </div>
-        <p className={styles.version}>{APP_NAME} v{__APP_VERSION__}</p>
-      </section>
+        </SettingRow>
+        <SettingRow icon={<HiOutlineTableCells />} title={t.settings.connection} text={<span className={styles.status}>{t.settings.connected}</span>}>
+          {connection && <p className={styles.url}>{connection.url}</p>}
+          <Button icon={<HiOutlineArrowPath />} onClick={() => { reload(); toast(t.settings.reloaded); }}>{t.settings.reload}</Button>
+          <Button variant="danger" icon={<HiOutlineArrowRightOnRectangle />} onClick={disconnect}>{t.settings.disconnect}</Button>
+        </SettingRow>
+      </ul>
+      <p className={styles.version}>{APP_NAME} v{__APP_VERSION__}</p>
 
       <Sheet open={choosing} onClose={() => setChoosing(false)} title={t.gate.chooseTitle}>
         <ChoosePinForm onDone={() => { setChoosing(false); toast(t.settings.pinSet); }} />

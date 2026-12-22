@@ -29,7 +29,7 @@ const data: RentalData = {
     // R6: Dec rent paid, electricity Due but the meter reading isn't entered yet
     bill("B6", "S6", "2026-12", { "Previous reading": 50, Rate: 9, "Electric status": "Due" }),
   ],
-  historyStays: [], historyTenants: [], historyBills: [],
+  historyStays: [], historyTenants: [], historyBills: [], settings: [],
 };
 
 describe("collection for Dec 2026, seen on 7 Dec", () => {

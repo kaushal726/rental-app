@@ -5,14 +5,14 @@ import type { Strings } from "../i18n/strings";
 import { cx } from "../lib/cx";
 import { APP_NAME } from "./brand";
 import { CreateHub } from "./CreateHub";
-import { href } from "./router";
+import { canGoBackInApp, href } from "./router";
 import type { Route } from "./routes";
 import styles from "./shell.module.css";
 
 const TABS: { route: Route; label: keyof Strings["nav"]; icon: ReactNode; matches: Route["name"][] }[] = [
   { route: { name: "home" }, label: "home", icon: <HiOutlineChartBarSquare />, matches: ["home"] },
   { route: { name: "rooms" }, label: "rooms", icon: <HiOutlineSquares2X2 />, matches: ["rooms", "room"] },
-  { route: { name: "tenants" }, label: "tenants", icon: <HiOutlineUserGroup />, matches: ["tenants"] },
+  { route: { name: "tenants" }, label: "tenants", icon: <HiOutlineUserGroup />, matches: ["tenants", "tenant"] },
   { route: { name: "history" }, label: "history", icon: <HiOutlineClock />, matches: ["history", "historyStay"] },
   { route: { name: "settings" }, label: "settings", icon: <HiOutlineCog6Tooth />, matches: ["settings"] },
 ];
@@ -22,12 +22,14 @@ interface ShellProps {
   title: string;
   /** Where the back arrow goes; top-level screens have none and show a large title instead. */
   back?: Route;
+  /** Take the back arrow to the screen the user came from, when that was inside the app. */
+  backInApp?: boolean;
   /** Shown at the right of the title row. */
   action?: ReactNode;
   children: ReactNode;
 }
 
-export function Shell({ route, title, back, action, children }: ShellProps) {
+export function Shell({ route, title, back, backInApp, action, children }: ShellProps) {
   const { t } = useI18n();
   const tabs = TABS.map((tab) => ({ ...tab, label: t.nav[tab.label], active: tab.matches.includes(route.name) }));
   return (
@@ -40,7 +42,10 @@ export function Shell({ route, title, back, action, children }: ShellProps) {
       <div className={styles.workspace}>
         <header className={styles.top}>
           <div className={styles.topInner}>
-            {back && <a className={styles.back} href={href(back)} aria-label={t.common.back}><HiOutlineArrowLeft /></a>}
+            {back && (
+              <a className={styles.back} href={href(back)} aria-label={t.common.back}
+                onClick={backInApp ? (e) => { if (canGoBackInApp()) { e.preventDefault(); history.back(); } } : undefined}><HiOutlineArrowLeft /></a>
+            )}
             <div className={styles.titleWrap}>
               {route.name === "home" && <span className={styles.context}>{t.home.headerHint}</span>}
               <h1 className={styles.pageTitle}>{title}</h1>

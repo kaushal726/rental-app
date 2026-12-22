@@ -12,7 +12,7 @@ import { TextAreaField, TextField } from "../../ui/Field";
 import { MonthField } from "../../ui/MonthField";
 import { Sheet } from "../../ui/Sheet";
 import { useSave } from "../common/useSave";
-import { fieldInputProps } from "../tenants/TenantSheet";
+import { fieldInputProps } from "../tenants/fieldInputProps";
 import styles from "./room.module.css";
 
 const MAX_PEOPLE = 4;

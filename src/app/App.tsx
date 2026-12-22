@@ -7,6 +7,7 @@ import { HomePage } from "../features/home/HomePage";
 import { RoomPage } from "../features/room/RoomPage";
 import { RoomsPage } from "../features/rooms/RoomsPage";
 import { SettingsPage } from "../features/settings/SettingsPage";
+import { TenantPage } from "../features/tenants/TenantPage";
 import { TenantsPage } from "../features/tenants/TenantsPage";
 import { useI18n } from "../i18n/language";
 import { ConfirmProvider } from "../ui/Confirm";
@@ -57,6 +58,14 @@ function Screen({ route }: { route: Route }) {
       return <Shell route={route} title={t.nav.rooms}><RoomsPage /></Shell>;
     case "tenants":
       return <Shell route={route} title={t.tenantsOverview.title}><TenantsPage /></Shell>;
+    case "tenant": {
+      const person = data?.tenants.find((p) => p.TenantId === route.id) ?? data?.historyTenants.find((p) => p.TenantId === route.id);
+      // Where the arrow goes when the user did not come from inside the app: the person's room or past stay.
+      const parent: Route = person
+        ? data?.tenants.includes(person) ? { name: "room", id: person.RoomId } : { name: "historyStay", id: person.StayId }
+        : { name: "tenants" };
+      return <Shell route={route} title={person?.Name ?? ""} back={parent} backInApp><TenantPage key={route.id} tenantId={route.id} /></Shell>;
+    }
     case "room": {
       const name = data?.rooms.find((r) => r.RoomId === route.id)?.Room ?? "";
       return <Shell route={route} title={name} back={{ name: "rooms" }}><RoomPage roomId={route.id} /></Shell>;

@@ -1,7 +1,8 @@
 /* Read-only views over RentalData that the screens need. Pure, so they're easy to test. */
+import { parseUpi, type UpiAccount } from "../lib/upi";
 import { amountDue, billAmounts, sortBills } from "./billing";
 import { compareMonths } from "./months";
-import type { Bill, MonthKey, RentalData, Room, Stay, Tenant } from "./types";
+import type { Bill, MonthKey, RentalData, Room, Stay, Tenant, Setting } from "./types";
 
 export interface StayView {
   stay: Stay;
@@ -75,4 +76,11 @@ export function historyView(data: RentalData, stayId: string): StayView | null {
 /** "Asha Kumari, Riya Toppo" */
 export function tenantNames(tenants: Tenant[]): string {
   return tenants.map((t) => t.Name).filter(Boolean).join(", ");
+}
+
+/** The UPI account bills ask to be paid into, or null until one is saved. */
+export function upiAccount(data: RentalData): UpiAccount | null {
+  const value = (key: Setting["Key"]) => data.settings.find((s) => s.Key === key)?.Value ?? "";
+  const account = parseUpi(value("upiId"));
+  return account && { ...account, name: value("upiName") };
 }

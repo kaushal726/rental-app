@@ -41,7 +41,7 @@ Don't rename or reorder the header row: the script refuses to write if the heade
    Copy the web app URL (ends in `/exec`).
 5. Open the app, paste the URL and the access key, choose a PIN.
 
-After changing `Code.gs` later: **Deploy → Manage deployments → Edit → New version** (the URL stays the same).
+Later changes to `Code.gs` are published automatically (see [Automatic deployment](#automatic-deployment)).
 To change the access key, run `createAccessKey` again and reconnect each device.
 
 "Anyone" only means the URL is reachable; without the access key the script returns nothing.
@@ -61,8 +61,51 @@ with made-up tenants. To connect, open
 
 **Never commit real tenant data** (the Excel export, CSVs): `.xlsx` and `.csv` are git-ignored.
 
-## Deploy (GitHub Pages)
+## Automatic deployment
 
-`.github/workflows/deploy.yml` tests, builds and publishes on every push to `master`.
-In the repo settings, set **Pages → Source** to **GitHub Actions**. Free Pages needs a public
-repo; the code holds no secrets (the URL and key live only on each device).
+On every push to `master`, `.github/workflows/deploy.yml`:
+
+1. runs the tests and a production build;
+2. publishes the Apps Script backend (only when `apps-script/`, the deploy script or the IDs changed),
+   as a new version on the **same deployment ID**, so the web app URL does not change. It keeps the
+   project's manifest (scopes, web app access) and never touches script properties (the access key);
+3. publishes the website, only if step 2 succeeded or had nothing to do.
+
+It can also be run by hand (**Actions → Deploy → Run workflow**), with an option to publish the
+backend even if unchanged. In the repo settings, set **Pages → Source** to **GitHub Actions**.
+
+### One-time setup
+
+Do this **before** the first push that changes the backend, otherwise the run stops at step 2.
+
+1. Turn on the **Apps Script API**: <https://script.google.com/home/usersettings> (signed in as the
+   Google account that owns the script).
+2. Sign clasp in on your own computer with that account, then store the login file as a secret
+   straight from disk (never paste it into a chat or commit it):
+
+   ```bash
+   npx @google/clasp@3.4.1 login
+   ```
+
+   ```bash
+   gh secret set CLASPRC_JSON < ~/.clasprc.json
+   ```
+
+3. Set the two repository variables. The script ID is in the Apps Script editor under
+   **Project Settings**; the deployment ID is the part of the web app URL between `/s/` and `/exec`:
+
+   ```bash
+   gh variable set APPS_SCRIPT_ID --body "<script id>"
+   ```
+
+   ```bash
+   gh variable set APPS_SCRIPT_DEPLOYMENT_ID --body "<deployment id>"
+   ```
+
+If the login is revoked later (password change, removed access), repeat step 2.
+
+### Sheet upgrades
+
+A new app version that needs new columns adds them itself: the first time it loads, the backend
+appends the missing headers at the end of each tab. Existing columns and rows are not changed. A
+renamed or reordered header stops the script instead of guessing.

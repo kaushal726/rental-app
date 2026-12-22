@@ -55,7 +55,7 @@ export interface Strings {
     readingDownHint: Text; saved: Text; deleted: Text; deleteTitle: Text; deleteMessage: Text; firstMonthHint: Text;
   };
   tenant: {
-    newTitle: Text; sectionPersonal: Text; sectionFamily: Text; moreDetails: Text; lessDetails: Text; saved: Text; nameRequired: Text; fields: Record<TenantField, Text>;
+    newTitle: Text; sectionPersonal: Text; sectionFamily: Text; sectionContact: Text; details: Text; noDetails: Text; addNumber: Text; whatsappUnavailable: Text; notFound: Text; moreDetails: Text; lessDetails: Text; saved: Text; nameRequired: Text; fields: Record<TenantField, Text>;
   };
   startStay: {
     moreDetails: Text; lessDetails: Text;
@@ -64,6 +64,7 @@ export interface Strings {
   move: { title: Text; endMonth: Text; message: Fn<[string]>; confirm: Text; moved: Text };
   roomSettings: { title: Text; roomName: Text; electricRate: Text; dueDay: Text; notes: Text; saved: Text };
   history: { emptyTitle: Text; emptyText: Text; range: Fn<[string, string]>; billsCount: Fn<[number]>; notFound: Text; readOnly: Text };
+  send: Record<"button" | "title" | "share" | "save" | "chat" | "noUpi" | "openSettings" | "failed" | "scan" | "total" | "upiLabel" | "upiIdLabel" | "upiNameLabel" | "upiHint" | "upiInvalid" | "upiSaved" | "upiAdd" | "preview", Text> & { message: (room: string, amount: string, upiId: string) => string };
   settings: {
     language: Text; security: Text; lockNow: Text; pinOffText: Text; pinOnText: Text; setPin: Text; removePin: Text; pinSet: Text; pinRemoved: Text; connection: Text; connected: Text; disconnect: Text;
     disconnectTitle: Text; disconnectMessage: Text; openSheet: Text; reload: Text; reloaded: Text;
@@ -165,9 +166,9 @@ export const en: Strings = {
     firstMonthHint: "First month: electricity starts from next month's reading.",
   },
   tenant: {
-    newTitle: "New person", sectionPersonal: "Personal details", sectionFamily: "Family", moreDetails: "More personal details", lessDetails: "Fewer details", saved: "Details saved", nameRequired: "Name is required",
+    newTitle: "New person", sectionPersonal: "Personal details", sectionFamily: "Family", sectionContact: "Contact numbers", details: "Person details", noDetails: "No details added yet", addNumber: "Add another number", whatsappUnavailable: "WhatsApp needs a 10-digit mobile number", notFound: "Person not found", moreDetails: "More personal details", lessDetails: "Fewer details", saved: "Details saved", nameRequired: "Name is required",
     fields: {
-      Name: "Name", Phone: "Phone", "Phone 2": "Second phone", Email: "Email", Aadhaar: "Aadhaar", PAN: "PAN", Address: "Address", City: "City",
+      Name: "Name", Phone: "Primary phone", "Phone 2": "Additional phone 1", "Phone 3": "Additional phone 2", "Phone 4": "Additional phone 3", "Phone 5": "Additional phone 4", Email: "Email", Aadhaar: "Aadhaar", PAN: "PAN", Address: "Address", City: "City",
       Purpose: "Purpose of stay", College: "School / college", "Father name": "Father's name", "Father phone": "Father's phone",
       "Father Aadhaar": "Father's Aadhaar", "Father address": "Father's address", "Mother name": "Mother's name", "Mother phone": "Mother's phone",
       "Mother Aadhaar": "Mother's Aadhaar", "Mother address": "Mother's address",
@@ -186,6 +187,13 @@ export const en: Strings = {
   history: {
     emptyTitle: "No past tenants", emptyText: "When tenants leave, use Move to History on their room. They will show up here.",
     range: (a, b) => `${a} – ${b}`, billsCount: (n) => (n === 1 ? "1 bill" : `${n} bills`), notFound: "This stay isn't in History.", readOnly: "Past stay: read only",
+  },
+  send: {
+    button: "Send bill", title: "Send bill", share: "Send on WhatsApp", save: "Save image", chat: "Open WhatsApp chat", preview: "Bill preview",
+    noUpi: "Save your UPI ID in Settings first, so the bill can carry a payment QR code.", openSettings: "Open Settings", failed: "The bill image could not be made.",
+    scan: "Scan with any UPI app to pay", total: "Total to pay",
+    upiLabel: "UPI for bills", upiIdLabel: "UPI ID or UPI link", upiNameLabel: "Name shown to the payer", upiHint: "For example name@bank. Every bill gets a QR code for this account with the amount filled in.", upiInvalid: "Enter a valid UPI ID.", upiSaved: "UPI saved", upiAdd: "Add UPI",
+    message: (room, amount, upiId) => `Rent bill for ${room}: ${amount}. Pay to UPI ID ${upiId}. Thank you.`,
   },
   settings: {
     language: "Language", security: "PIN lock", lockNow: "Lock now", pinOffText: "Off. The app opens without a PIN on this device.",
@@ -285,9 +293,9 @@ export const hi: Strings = {
     firstMonthHint: "पहला महीना: बिजली अगले महीने की रीडिंग से जुड़ेगी।",
   },
   tenant: {
-    newTitle: "नया व्यक्ति", sectionPersonal: "व्यक्तिगत जानकारी", sectionFamily: "परिवार", moreDetails: "और व्यक्तिगत जानकारी", lessDetails: "कम जानकारी", saved: "जानकारी सेव हो गई", nameRequired: "नाम ज़रूरी है",
+    newTitle: "नया व्यक्ति", sectionPersonal: "व्यक्तिगत जानकारी", sectionFamily: "परिवार", sectionContact: "संपर्क नंबर", details: "व्यक्ति की जानकारी", noDetails: "अभी जानकारी नहीं जोड़ी गई", addNumber: "एक और नंबर जोड़ें", whatsappUnavailable: "WhatsApp के लिए 10 अंकों का मोबाइल नंबर चाहिए", notFound: "व्यक्ति नहीं मिला", moreDetails: "और व्यक्तिगत जानकारी", lessDetails: "कम जानकारी", saved: "जानकारी सेव हो गई", nameRequired: "नाम ज़रूरी है",
     fields: {
-      Name: "नाम", Phone: "फ़ोन", "Phone 2": "दूसरा फ़ोन", Email: "ईमेल", Aadhaar: "आधार", PAN: "पैन", Address: "पता", City: "शहर",
+      Name: "नाम", Phone: "मुख्य फ़ोन", "Phone 2": "अतिरिक्त फ़ोन 1", "Phone 3": "अतिरिक्त फ़ोन 2", "Phone 4": "अतिरिक्त फ़ोन 3", "Phone 5": "अतिरिक्त फ़ोन 4", Email: "ईमेल", Aadhaar: "आधार", PAN: "पैन", Address: "पता", City: "शहर",
       Purpose: "रहने का कारण", College: "स्कूल / कॉलेज", "Father name": "पिता का नाम", "Father phone": "पिता का फ़ोन",
       "Father Aadhaar": "पिता का आधार", "Father address": "पिता का पता", "Mother name": "माता का नाम", "Mother phone": "माता का फ़ोन",
       "Mother Aadhaar": "माता का आधार", "Mother address": "माता का पता",
@@ -306,6 +314,13 @@ export const hi: Strings = {
   history: {
     emptyTitle: "कोई पुराना किरायेदार नहीं", emptyText: "किरायेदार जाने पर उनके कमरे में 'पुराने किरायेदारों में भेजें' दबाएँ। वे यहाँ दिखेंगे।",
     range: (a, b) => `${a} – ${b}`, billsCount: (n) => `${n} बिल`, notFound: "यह रिकॉर्ड पुराने किरायेदारों में नहीं है।", readOnly: "पुराना रिकॉर्ड: सिर्फ़ देखने के लिए",
+  },
+  send: {
+    button: "बिल भेजें", title: "बिल भेजें", share: "WhatsApp पर भेजें", save: "फ़ोटो सेव करें", chat: "WhatsApp चैट खोलें", preview: "बिल की झलक",
+    noUpi: "पहले सेटिंग में अपना UPI ID सेव करें, ताकि बिल पर पेमेंट QR कोड आ सके।", openSettings: "सेटिंग खोलें", failed: "बिल की फ़ोटो नहीं बन सकी।",
+    scan: "पैसे देने के लिए किसी भी UPI ऐप से स्कैन करें", total: "कुल देना है",
+    upiLabel: "बिल के लिए UPI", upiIdLabel: "UPI ID या UPI लिंक", upiNameLabel: "पैसे देने वाले को दिखने वाला नाम", upiHint: "जैसे name@bank। हर बिल पर इस खाते का QR कोड रकम के साथ आएगा।", upiInvalid: "सही UPI ID डालें।", upiSaved: "UPI सेव हो गया", upiAdd: "UPI जोड़ें",
+    message: (room, amount, upiId) => `${room} का किराया बिल: ${amount}। UPI ID ${upiId} पर भेजें। धन्यवाद।`,
   },
   settings: {
     language: "भाषा", security: "PIN लॉक", lockNow: "अभी लॉक करें", pinOffText: "बंद है। इस फ़ोन पर ऐप बिना PIN के खुलता है।",

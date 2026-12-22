@@ -6,6 +6,8 @@ describe("routes", () => {
     ["/", { name: "home" }],
     ["/rooms", { name: "rooms" }],
     ["/tenants", { name: "tenants" }],
+    ["/tenants/T7", { name: "tenant", id: "T7" }],
+    ["/tenants/T7/x", { name: "notFound" }],
     ["/rooms/R1", { name: "room", id: "R1" }],
     ["/history", { name: "history" }],
     ["/history/S10/", { name: "historyStay", id: "S10" }],

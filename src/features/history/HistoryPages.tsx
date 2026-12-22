@@ -1,10 +1,8 @@
 /* Past stays moved to History: a list grouped by most recent, and a read-only detail. */
-import { useState } from "react";
 import { HiOutlineArchiveBox, HiOutlineChevronRight, HiOutlineClock } from "react-icons/hi2";
 import { href } from "../../app/router";
 import { historyView, historyViews, tenantNames } from "../../data/selectors";
 import { useStore } from "../../data/store";
-import type { Tenant } from "../../data/types";
 import { useI18n } from "../../i18n/language";
 import { formatMoney } from "../../lib/format";
 import { Chip, EmptyState } from "../../ui/feedback";
@@ -12,7 +10,6 @@ import { Group } from "../../ui/Group";
 import { LoadError, LoadingCards } from "../../ui/PageStates";
 import { BillList } from "../bills/BillList";
 import { TenantList } from "../tenants/TenantList";
-import { TenantSheet } from "../tenants/TenantSheet";
 import styles from "./history.module.css";
 
 export function HistoryPage() {
@@ -24,8 +21,7 @@ export function HistoryPage() {
   const views = historyViews(state.data);
   if (!views.length) return <EmptyState icon={<HiOutlineArchiveBox />} title={t.history.emptyTitle} message={t.history.emptyText} />;
   return (
-    <Group className="enter" title={t.nav.history} count={views.length}>
-    <ul className={styles.list}>
+    <ul className={"enter " + styles.list}>
       {views.map(({ stay, tenants, bills, due }) => (
         <li key={stay.StayId}>
           <a className={styles.row} href={href({ name: "historyStay", id: stay.StayId })}>
@@ -40,14 +36,12 @@ export function HistoryPage() {
         </li>
       ))}
     </ul>
-    </Group>
   );
 }
 
 export function HistoryStayPage({ stayId }: { stayId: string }) {
   const { state, reload } = useStore();
   const { t, month } = useI18n();
-  const [tenant, setTenant] = useState<Tenant | null>(null);
   if (state.status === "loading") return <LoadingCards count={3} />;
   if (state.status === "error") return <LoadError code={state.code} onRetry={reload} />;
 
@@ -64,14 +58,13 @@ export function HistoryStayPage({ stayId }: { stayId: string }) {
         {due > 0 && <Chip tone="due">{t.rooms.dueAmount(formatMoney(due))}</Chip>}
       </section>
       <Group title={t.room.tenants} count={tenants.length}>
-        <TenantList tenants={tenants} onOpen={setTenant} />
+        <TenantList tenants={tenants} inset />
       </Group>
       {bills.length ? (
         <Group title={t.room.bills} count={bills.length}><BillList bills={bills} /></Group>
       ) : (
         <EmptyState icon={<HiOutlineArchiveBox />} title={t.room.noBillsTitle} />
       )}
-      {tenant && <TenantSheet tenant={tenant} roomName={stay.Room} readOnly onClose={() => setTenant(null)} />}
     </div>
   );
 }

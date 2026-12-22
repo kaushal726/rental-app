@@ -1,50 +1,56 @@
 /* RentBook's shared visual language. */
 :root {
   color-scheme: light;
-  --bg: #f3f6fa;
+  --bg: #eef0f3;
   --surface: #ffffff;
-  --surface-hover: #f5f8fc;
-  --surface-sunken: #eaf0f7;
-  --line: #dce5ef;
-  --line-soft: #eaf0f6;
-  --line-strong: #b9c9d9;
-  --line-dashed: #b9c9d9;
-  --ink: #203247;
-  --ink-2: #52677d;
-  --ink-3: #687d91;
+  --surface-hover: #f7f8fa;
+  --surface-sunken: #eff1f4;
+  --line: #dce0e6;
+  --line-soft: #eceef2;
+  --line-strong: #bcc3cd;
+  --line-dashed: #bcc3cd;
+  --ink: #17202b;
+  --ink-2: #48535f;
+  --ink-3: #667180;
 
-  --primary: #315f8d;
-  --primary-hover: #244c75;
-  --primary-soft: #eaf2fa;
-  --primary-tint: #dceaf7;
+  --primary: #1470b8;
+  --primary-hover: #0f5a95;
+  --primary-soft: #e8f2fa;
+  --primary-tint: #d3e7f6;
   --on-primary: #ffffff;
 
-  --paid: #19745b;
-  --paid-bg: #e9f6f0;
-  --pending: #8a5b16;
-  --pending-bg: #fff4df;
-  --due: #a64242;
-  --due-bg: #fdf0ef;
-  --due-strong: #843434;
-  --due-border: #efc8c5;
-  --neutral: #576c80;
-  --neutral-bg: #edf2f7;
-  --warn: #8a5b16;
-  --warn-bg: #fff4df;
-  --whatsapp: #198450;
+  /* Dark chrome: header, sidebar and the month's hero card. */
+  --chrome: #1f2a37;
+  --chrome-2: #32404f;
+  --chrome-ink: #ffffff;
+  --chrome-ink-2: #bcc6d2;
 
-  --overlay: rgba(20, 38, 58, 0.48);
-  --toast-bg: #203247;
+  --paid: #11704b;
+  --paid-bg: #e7f5ee;
+  --pending: #48535f;
+  --pending-bg: #eff1f4;
+  --due: #b3261e;
+  --due-bg: #fcebea;
+  --due-strong: #8f1e18;
+  --due-border: #f1c4c1;
+  --neutral: #56616f;
+  --neutral-bg: #eceef2;
+  --warn: #8a4d00;
+  --warn-bg: #fdf1dc;
+  --whatsapp: #12824a;
+
+  --overlay: rgba(17, 24, 33, 0.55);
+  --toast-bg: #1f2a37;
   --toast-ink: #ffffff;
-  --toast-warn: #b8d4f0;
-  --skeleton: #e7edf4;
+  --toast-warn: #bcd9f0;
+  --skeleton: #e1e5ea;
 
   --radius-lg: 22px;
   --radius: 18px;
   --radius-sm: 12px;
-  --shadow-card: 0 8px 24px rgba(31, 61, 94, .045);
-  --shadow-float: 0 16px 38px rgba(31, 61, 94, .15);
-  --shadow-sheet: 0 -14px 42px rgba(31, 61, 94, .15);
+  --shadow-card: 0 1px 2px rgba(23, 32, 43, .06), 0 10px 26px rgba(23, 32, 43, .08);
+  --shadow-float: 0 16px 38px rgba(23, 32, 43, .22);
+  --shadow-sheet: 0 -14px 42px rgba(23, 32, 43, .2);
   --font: "Helvetica Neue", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   --tabbar-height: 64px;

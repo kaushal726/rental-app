@@ -4,7 +4,7 @@
   align-items: center;
   justify-content: center;
   padding: calc(24px + var(--safe-top)) 16px calc(24px + var(--safe-bottom));
-  background:var(--bg);
+  background:var(--chrome);
 }
 
 .card {
@@ -12,8 +12,7 @@
   max-width: 460px;
   padding: 34px 32px 28px;
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 19px;
+  border-radius: 28px;
   box-shadow:var(--shadow-float);
 }
 
@@ -28,12 +27,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 54px;
-  height: 54px;
-  border-radius: 15px;
-  background: var(--primary-tint);
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  background: var(--primary-soft);
   color: var(--primary);
-  font-size: 25px;
+  font-size: 28px;
 }
 
 .brand {
@@ -48,6 +47,7 @@
 .title {
   margin: 0 0 6px;
   font-size: 29px;
+  line-height: 1.15;
   font-weight: 600;
   letter-spacing: -0.045em;
 }

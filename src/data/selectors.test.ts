@@ -27,6 +27,7 @@ const data: RentalData = {
   historyStays: [stay("S8", "R3", { "End month": "2025-06", Status: "History" }), stay("S9", "R3", { "End month": "2026-02", Status: "History" })],
   historyTenants: [],
   historyBills: [bill("B9", "S9", "2026-02")],
+  settings: [],
 };
 
 describe("room views", () => {

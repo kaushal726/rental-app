@@ -20,6 +20,7 @@ const TABS = {
   historyStays: "History_Stays",
   historyTenants: "History_Tenants",
   historyBills: "History_Bills",
+  settings: "App_Settings",
 };
 
 const COLUMNS = {
@@ -27,21 +28,25 @@ const COLUMNS = {
   stays: ["StayId", "RoomId", "Room", "Due day", "Start month", "End month", "Status", "Note"],
   tenants: ["TenantId", "StayId", "RoomId", "Room", "Person", "Name", "Phone", "Phone 2", "Email", "Aadhaar",
     "PAN", "Address", "City", "Purpose", "College", "Father name", "Father phone", "Father Aadhaar",
-    "Father address", "Mother name", "Mother phone", "Mother Aadhaar", "Mother address"],
+    "Father address", "Mother name", "Mother phone", "Mother Aadhaar", "Mother address", "Phone 3", "Phone 4", "Phone 5"],
   bills: ["BillId", "StayId", "RoomId", "Room", "Month", "Entry date", "Rent", "Meter reading",
     "Previous reading", "Units", "Rate", "Electric charge", "Total", "Rent status", "Electric status", "Note"],
+  settings: ["Key", "Value"],
 };
 COLUMNS.historyStays = COLUMNS.stays;
 COLUMNS.historyTenants = COLUMNS.tenants;
 COLUMNS.historyBills = COLUMNS.bills;
 
-const ID_COLUMN = {rooms: "RoomId", stays: "StayId", tenants: "TenantId", bills: "BillId"};
+const ID_COLUMN = {rooms: "RoomId", stays: "StayId", tenants: "TenantId", bills: "BillId", settings: "Key"};
+
+// App-wide choices shared by every phone, one row each.
+const SETTING_KEYS = ["upiId", "upiName"];
 const ID_PREFIX = {rooms: "R", stays: "S", tenants: "T", bills: "B"};
 const HISTORY_OF = {stays: "historyStays", tenants: "historyTenants", bills: "historyBills"};
 
 // Kept as text so phone/Aadhaar numbers and "2026-12" months are never turned into numbers or dates.
-const TEXT_COLUMNS = ["Phone", "Phone 2", "Father phone", "Mother phone", "Aadhaar", "Father Aadhaar",
-  "Mother Aadhaar", "PAN", "Month", "Start month", "End month"];
+const TEXT_COLUMNS = ["Phone", "Phone 2", "Phone 3", "Phone 4", "Phone 5", "Father phone", "Mother phone", "Aadhaar", "Father Aadhaar",
+  "Mother Aadhaar", "PAN", "Month", "Start month", "End month", "Value"];
 const NUMBER_COLUMNS = ["Electric rate", "Due day", "Person", "Rent", "Meter reading", "Previous reading", "Rate"];
 const DATE_COLUMNS = ["Entry date"];
 const DERIVED_BILL_COLUMNS = ["Units", "Electric charge", "Total"];
@@ -79,6 +84,7 @@ const ACTIONS = {
   deleteBill: body => void deleteBill_(String(body.billId || "")),
   startStay: body => void startStay_(body.stay || {}, body.tenants || []),
   moveToHistory: body => void moveToHistory_(String(body.stayId || ""), String(body.endMonth || "")),
+  saveSettings: body => void saveSettings_(body.settings || {}),
 };
 
 function respond_(handler) {
@@ -117,9 +123,11 @@ function checkAccessKey_(given) {
 /* ---------- per-request cache: each tab is read from the Sheet at most once per call ---------- */
 
 let CACHE_ = {};
+let CHECKED_ = {};
 
 function resetCache_() {
   CACHE_ = {};
+  CHECKED_ = {};
 }
 
 function forgetTab_(tab) {
@@ -276,6 +284,16 @@ function moveToHistory_(stayId, endMonth) {
   upsert_("rooms", Object.assign({}, room, {Status: "Vacant"}));
 }
 
+/** Writes only the known keys that were sent: updates their row, or adds one. */
+function saveSettings_(input) {
+  SETTING_KEYS.filter(key => key in input).forEach(key => {
+    const record = {Key: key, Value: String(input[key] || "").trim()};
+    const hit = readTab_("settings").filter(r => r.record.Key === key)[0];
+    if (hit) writeRecords_("settings", hit.rowNumber, [record]);
+    else appendRecords_("settings", [record]);
+  });
+}
+
 /* ---------- row helpers ---------- */
 
 function findRow_(tab, id) {
@@ -419,11 +437,22 @@ function sheetFor_(tab) {
   return created;
 }
 
-/** The tab's header row; refuses to write if someone renamed or reordered columns. */
+/** The tab's header row, checked once per request.
+ * A newer app can need columns the Sheet does not have yet: columns missing at the END are added
+ * here (header cells only; no existing row or value is touched), so the Sheet upgrades itself the
+ * first time a new version loads. Any other difference means someone renamed or reordered
+ * columns, and the script refuses to write. New columns must therefore always be added last. */
 function headersOf_(sheet, tab) {
   const expected = COLUMNS[tab];
-  const headers = sheet.getRange(1, 1, 1, expected.length).getValues()[0].map(h => String(h).trim());
-  const wrong = expected.filter((name, i) => headers[i] !== name);
+  if (CHECKED_[tab]) return expected;
+  const current = sheet.getRange(1, 1, 1, Math.max(sheet.getLastColumn(), 1)).getValues()[0].map(h => String(h).trim());
+  while (current.length && !current[current.length - 1]) current.pop();
+  const wrong = expected.filter((name, i) => i < current.length && current[i] !== name);
   if (wrong.length) fail_("headers_changed", "Column headers in " + TABS[tab] + " were changed: " + wrong.join(", "));
+  if (current.length < expected.length) {
+    if (sheet.getMaxColumns() < expected.length) sheet.insertColumnsAfter(sheet.getMaxColumns(), expected.length - sheet.getMaxColumns());
+    sheet.getRange(1, current.length + 1, 1, expected.length - current.length).setValues([expected.slice(current.length)]);
+  }
+  CHECKED_[tab] = true;
   return expected;
 }

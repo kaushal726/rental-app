@@ -5,8 +5,8 @@
   gap: 8px;
   min-height: var(--touch);
   padding: 0 16px;
-  border-radius: 11px;
-  border: 1px solid var(--line);
+  border-radius: 14px;
+  border: 1px solid var(--line-strong);
   background: var(--surface);
   font-size: 14px;
   font-weight: 600;

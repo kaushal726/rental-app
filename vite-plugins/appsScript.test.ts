@@ -47,7 +47,7 @@ describe("access key", () => {
 
 describe("rooms, stays and bills", () => {
   it("creates tabs on first use and loads empty data", () => {
-    expect(ok("load")).toEqual({ rooms: [], stays: [], tenants: [], bills: [], historyStays: [], historyTenants: [], historyBills: [] });
+    expect(ok("load")).toEqual({ rooms: [], stays: [], tenants: [], bills: [], historyStays: [], historyTenants: [], historyBills: [], settings: [] });
   });
 
   it("starts a stay, skips blank tenant rows and keeps phone/Aadhaar as text", () => {
@@ -176,5 +176,68 @@ describe("changing a room's rate", () => {
     ok("saveBill", { bill: bill({ Month: "2026-12", Rate: 7, "Previous reading": 90, "Electric status": "Due" }) });
     const data = ok("saveRoom", { room: { ...room, RoomId: "R1", Status: "Occupied", Room: "Renamed" } });
     expect(data.bills[0].Rate).toBe(7);
+  });
+});
+
+describe("sheet upgrades itself", () => {
+  const OLD_TENANT_COLUMNS = 23;
+
+  /** The Tenants tab as it was before Phone 3-5 existed: same data, three columns fewer. */
+  function downgradeTenantsTab() {
+    const tab = sheet.getSheetByName("Tenants")!;
+    tab.cells.forEach((row) => { row.length = Math.min(row.length, OLD_TENANT_COLUMNS); });
+    return tab;
+  }
+
+  it("adds the new tenant columns on first load without touching existing rows", () => {
+    startRoomA();
+    const tab = downgradeTenantsTab();
+    const before = tab.cells.map((row) => [...row]);
+    expect(tab.getLastColumn()).toBe(OLD_TENANT_COLUMNS);
+
+    const data = ok("load");
+
+    expect(tab.cells[0].slice(OLD_TENANT_COLUMNS)).toEqual(["Phone 3", "Phone 4", "Phone 5"]);
+    expect(tab.cells.map((row) => row.slice(0, OLD_TENANT_COLUMNS))).toEqual(before);
+    expect(data.tenants[0]).toMatchObject({ Name: "Tenant A", Phone: "0987654321", "Phone 3": "", "Phone 4": "", "Phone 5": "" });
+  });
+
+  it("adds missing columns to any tab, only at the end", () => {
+    startRoomA();
+    const stays = sheet.getSheetByName("Stays")!;
+    const before = stays.cells.map((row) => [...row]);
+    stays.cells.forEach((row) => { row.length -= 1; }); // drops the last column (Note)
+    ok("load");
+    expect(stays.cells.map((row) => row.slice(0, before[0].length - 1))).toEqual(before.map((row) => row.slice(0, before[0].length - 1)));
+    expect(stays.cells[0][before[0].length - 1]).toBe("Note");
+  });
+
+  it("still refuses when an existing header was renamed", () => {
+    startRoomA();
+    sheet.getSheetByName("Tenants")!.cells[0][5] = "Full name";
+    expect(call("load")).toMatchObject({ ok: false, code: "headers_changed" });
+  });
+
+  it("keeps all five numbers as text, and carries them to History", () => {
+    const data = startRoomA();
+    const tenant = data.tenants[0];
+    const numbers = { Phone: "0987654321", "Phone 2": "0911111111", "Phone 3": "09222222", "Phone 4": "+91 99999 00000", "Phone 5": "08333333" };
+    const saved = ok("saveTenant", { tenant: { TenantId: tenant.TenantId, StayId: tenant.StayId, Name: "Tenant A", ...numbers } });
+    expect(saved.tenants[0]).toMatchObject(numbers);
+
+    const moved = ok("moveToHistory", { stayId: tenant.StayId, endMonth: "2026-12" });
+    expect(moved.historyTenants[0]).toMatchObject(numbers);
+  });
+});
+
+describe("shared settings", () => {
+  const value = (data: { settings: { Key: string; Value: string }[] }, key: string) => data.settings.filter((s) => s.Key === key).map((s) => s.Value);
+
+  it("adds a setting once and updates it in place, ignoring unknown keys", () => {
+    ok("saveSettings", { settings: { upiId: "old@bank", upiName: "Owner", other: "x" } });
+    const data = ok("saveSettings", { settings: { upiId: "new@bank" } });
+    expect(value(data, "upiId")).toEqual(["new@bank"]);
+    expect(value(data, "upiName")).toEqual(["Owner"]);
+    expect(data.settings).toHaveLength(2);
   });
 });

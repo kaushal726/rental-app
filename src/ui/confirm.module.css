@@ -23,13 +23,13 @@
 }
 
 .iconOk {
-  background: var(--paid-bg);
-  color: var(--paid);
+  background: var(--paid-solid);
+  color: #fff;
 }
 
 .iconDanger {
-  background: var(--due-bg);
-  color: var(--due);
+  background: var(--due);
+  color: #fff;
 }
 
 .headText {
@@ -53,9 +53,8 @@
 /* Receipt */
 .receipt {
   padding: 4px 16px;
-  border-radius: 16px;
-  background: var(--bg);
-  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface-sunken);
 }
 
 .line,

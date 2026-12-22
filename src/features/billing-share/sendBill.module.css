@@ -1,0 +1,6 @@
+.preview { display:block; width:100%; max-width:420px; margin:0 auto; border:1px solid var(--line); border-radius:14px; }
+.placeholder { width:100%; max-width:420px; aspect-ratio:2/3; margin:0 auto; border-radius:14px; background:var(--skeleton); }
+.actions { display:grid; gap:10px; width:100%; }
+.link, .primaryLink { display:flex; align-items:center; justify-content:center; gap:8px; min-height:48px; border:1px solid var(--line-strong); border-radius:14px; font-size:15px; font-weight:700; }
+.primaryLink { border-color:var(--primary); background:var(--primary); color:var(--on-primary); }
+.notice { display:grid; gap:14px; justify-items:center; padding:24px 8px; text-align:center; color:var(--ink-2); }

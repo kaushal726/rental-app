@@ -11,14 +11,22 @@ const BASE = import.meta.env.BASE_URL; // "/" locally, "/<repo>/" on GitHub Page
 const listeners = new Set<() => void>();
 const notify = () => listeners.forEach((l) => l());
 
+/** Marks history entries made by moving around inside the app. */
+const IN_APP_STATE = { inApp: true };
+
+/** True when the previous history entry is an app screen, so "back" can really go back. */
+export function canGoBackInApp(): boolean {
+  return (history.state as typeof IN_APP_STATE | null)?.inApp === true;
+}
+
 export function href(route: Route): string {
   return BASE + routePath(route);
 }
 
 export function navigate(route: Route, options: { replace?: boolean } = {}): void {
   afterClosingSheets(() => {
-    if (options.replace) history.replaceState(null, "", href(route));
-    else history.pushState(null, "", href(route));
+    if (options.replace) history.replaceState(history.state, "", href(route));
+    else history.pushState(IN_APP_STATE, "", href(route));
     notify();
   });
 }
@@ -41,7 +49,7 @@ document.addEventListener("click", (e) => {
   if (url.origin !== location.origin || !url.pathname.startsWith(BASE)) return;
   e.preventDefault();
   afterClosingSheets(() => {
-    history.pushState(null, "", url.pathname);
+    history.pushState(IN_APP_STATE, "", url.pathname);
     notify();
   });
 });

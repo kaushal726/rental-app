@@ -3,7 +3,7 @@
  * "simple" request, which Apps Script accepts without a CORS preflight.
  * Errors carry a code (not text), so the screen can show them in the chosen language.
  */
-import type { Bill, RentalData, Room, Stay, Tenant, TenantDraft } from "../data/types";
+import type { Bill, RentalData, Room, Setting, Stay, Tenant, TenantDraft } from "../data/types";
 import type { Connection } from "./connection";
 
 const TIMEOUT_MS = 30000;
@@ -16,7 +16,8 @@ export type Action =
   | { action: "saveBills"; bills: Partial<Bill>[] }
   | { action: "deleteBill"; billId: string }
   | { action: "startStay"; stay: Pick<Stay, "RoomId" | "Due day" | "Start month">; tenants: TenantDraft[] }
-  | { action: "moveToHistory"; stayId: string; endMonth: string };
+  | { action: "moveToHistory"; stayId: string; endMonth: string }
+  | { action: "saveSettings"; settings: Partial<Record<Setting["Key"], string>> };
 
 export interface ApiReply {
   data: RentalData;

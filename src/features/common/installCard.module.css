@@ -4,8 +4,8 @@
   align-items: center;
   gap: 12px;
   padding: 14px 14px 14px 14px;
-  background: var(--surface);
-  border: 1px solid var(--line);
+  background: var(--primary-soft);
+  border: 2px solid var(--primary-tint);
   border-radius: var(--radius);
   box-shadow: var(--shadow-card);
 }

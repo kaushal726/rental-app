@@ -1,22 +1,27 @@
-name: Deploy to GitHub Pages
+name: Deploy
 
+# On every push to master: test and build, publish the Apps Script backend, then the website.
+# The website is published only after the backend step succeeded (or found nothing to change).
 on:
   push:
     branches: [master]
   workflow_dispatch:
+    inputs:
+      force_backend:
+        description: Publish the backend even if its source has not changed
+        type: boolean
+        default: false
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: true
 
 jobs:
-  build:
+  verify:
+    name: Test and build
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -34,9 +39,53 @@ jobs:
         with:
           path: dist
 
-  deploy:
-    needs: build
+  backend:
+    name: Publish Apps Script
+    needs: verify
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
+    # One backend publish at a time, never cancelled half way.
+    concurrency:
+      group: apps-script-backend
+      cancel-in-progress: false
+    outputs:
+      current: ${{ steps.newest.outputs.current }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      # A run that waited behind another, or a re-run of an old one, must not publish over newer code.
+      - id: newest
+        name: Check this is still the newest commit
+        run: |
+          tip="$(git ls-remote origin refs/heads/master | cut -f1)"
+          if [ "$tip" = "$GITHUB_SHA" ]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "current=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::master has moved on; its own run publishes the newer code."
+          fi
+      - name: Publish backend (same web app URL)
+        if: steps.newest.outputs.current == 'true'
+        run: node scripts/deploy-apps-script.mjs
+        env:
+          CLASPRC_JSON: ${{ secrets.CLASPRC_JSON }}
+          APPS_SCRIPT_ID: ${{ vars.APPS_SCRIPT_ID }}
+          APPS_SCRIPT_DEPLOYMENT_ID: ${{ vars.APPS_SCRIPT_DEPLOYMENT_ID }}
+          FORCE_BACKEND: ${{ inputs.force_backend }}
+
+  deploy:
+    name: Publish website
+    needs: backend
+    if: needs.backend.outputs.current == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: true
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

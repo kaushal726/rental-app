@@ -1,15 +1,16 @@
 import { useState } from "react";
-import { HiOutlineCheck, HiOutlineDocumentText, HiOutlineEllipsisHorizontal, HiOutlinePlus, HiOutlineUserPlus } from "react-icons/hi2";
+import { HiOutlineCheck, HiOutlineDocumentText, HiOutlineEllipsisHorizontal, HiOutlinePlus, HiOutlineReceiptPercent, HiOutlineUserPlus } from "react-icons/hi2";
 import { currentMonth } from "../../data/months";
 import { roomView, tenantNames } from "../../data/selectors";
 import { useCanEdit, useStore } from "../../data/store";
-import type { Bill, Tenant } from "../../data/types";
+import type { Bill } from "../../data/types";
 import { useI18n } from "../../i18n/language";
 import { formatMoney } from "../../lib/format";
 import { Button, IconButton } from "../../ui/Button";
 import { EmptyState } from "../../ui/feedback";
 import { Group } from "../../ui/Group";
 import { LoadError, LoadingCards } from "../../ui/PageStates";
+import { SendBillSheet } from "../billing-share/SendBillSheet";
 import { BillList } from "../bills/BillList";
 import { BillSheet } from "../bills/BillSheet";
 import { QuickBill } from "../bills/QuickBill";
@@ -21,10 +22,11 @@ import { MoveToHistorySheet, RoomSettingsSheet, StartStaySheet } from "./RoomShe
 
 type Open =
   | { kind: "bill"; bill?: Bill }
-  | { kind: "tenant"; tenant?: Tenant }
+  | { kind: "tenant" }
   | { kind: "start" }
   | { kind: "move" }
   | { kind: "settings" }
+  | { kind: "send" }
   | null;
 
 export function RoomPage({ roomId }: { roomId: string }) {
@@ -78,6 +80,7 @@ export function RoomPage({ roomId }: { roomId: string }) {
                   {busyId === active.stay.StayId ? t.common.saving : t.home.markPaid}
                 </Button>
               )}
+              <Button className={styles.sendBill} icon={<HiOutlineReceiptPercent />} onClick={() => setOpen({ kind: "send" })}>{t.send.button}</Button>
             </div>
           )}
 
@@ -89,7 +92,7 @@ export function RoomPage({ roomId }: { roomId: string }) {
 
           <Group title={t.room.tenants} count={active.tenants.length}
             action={canEdit ? <Button size="sm" variant="ghost" icon={<HiOutlinePlus />} onClick={() => setOpen({ kind: "tenant" })}>{t.room.addTenant}</Button> : undefined}>
-            <TenantList tenants={active.tenants} onOpen={(tenant) => setOpen({ kind: "tenant", tenant })} />
+            <TenantList tenants={active.tenants} inset />
           </Group>
 
           {active.bills.length ? (
@@ -105,8 +108,9 @@ export function RoomPage({ roomId }: { roomId: string }) {
         </>
       )}
 
+      {open?.kind === "send" && active && <SendBillSheet room={room.Room} tenants={active.tenants} bills={dueBills} onClose={close} />}
       {open?.kind === "bill" && active && <BillSheet stayId={active.stay.StayId} room={room} stayBills={active.bills} bill={open.bill} onClose={close} />}
-      {open?.kind === "tenant" && active && <TenantSheet tenant={open.tenant} stayId={active.stay.StayId} roomName={room.Room} readOnly={!canEdit} onClose={close} />}
+      {open?.kind === "tenant" && active && <TenantSheet stayId={active.stay.StayId} roomName={room.Room} onClose={close} />}
       {open?.kind === "start" && <StartStaySheet room={room} onClose={close} />}
       {open?.kind === "move" && active && <MoveToHistorySheet room={room} active={active} onClose={close} />}
       {open?.kind === "settings" && (

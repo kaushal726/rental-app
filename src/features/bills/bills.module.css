@@ -1,13 +1,39 @@
 /* Bill list */
 .list {
+  display: grid;
+  gap: 10px;
   margin: 0;
-  padding: 0;
+  padding: 12px;
   list-style: none;
 }
 
-.item + .item {
-  border-top: 1px solid var(--line-soft);
+.item {
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--surface-hover);
+  border: 1px solid var(--line-soft);
 }
+
+.stamp {
+  flex: none;
+  display: grid;
+  place-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.stamp strong {
+  display: block;
+  font-size: 15px;
+}
+
+.stampDue { background: var(--due-bg); color: var(--due); }
+.stampPaid { background: var(--neutral-bg); color: var(--neutral); }
 
 .row {
   display: flex;
@@ -15,7 +41,7 @@
   gap: 12px;
   width: 100%;
   min-height: 72px;
-  padding: 14px 18px;
+  padding: 14px;
   border: none;
   background: none;
   text-align: left;
@@ -82,8 +108,8 @@ button.row:active {
 }
 
 .pillDue {
-  background: var(--pending-bg);
-  color: var(--pending);
+  background: var(--due-bg);
+  color: var(--due);
 }
 
 .rowAction {
@@ -104,11 +130,11 @@ button.row:active {
 
 .bigInput {
   width: 100%;
-  min-height: 64px;
-  padding: 8px 16px;
-  border: 1.5px solid var(--line-strong);
-  border-radius: 12px;
-  background: var(--surface);
+  min-height: 68px;
+  padding: 8px 18px;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  background: var(--surface-sunken);
   font-size: 30px;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -144,10 +170,10 @@ button.row:active {
 
 .result {
   margin-bottom: 20px;
-  padding: 6px 16px;
-  border-radius: 12px;
-  background: var(--bg);
-  border: 1px solid var(--line);
+  padding: 8px 18px;
+  border-radius: 18px;
+  background: var(--chrome);
+  color: var(--chrome-ink);
 }
 
 .resultRow,
@@ -157,18 +183,18 @@ button.row:active {
   gap: 12px;
   padding: 10px 0;
   font-size: 14px;
-  color: var(--ink-2);
+  color: var(--chrome-ink-2);
 }
 
 .resultRow + .resultRow {
-  border-top: 1px solid var(--line-soft);
+  border-top: 1px solid var(--chrome-2);
 }
 
 .resultTotal {
-  border-top: 1px dashed var(--line-strong);
-  font-size: 17px;
-  font-weight: 600;
-  color: var(--ink);
+  border-top: 1px dashed var(--chrome-ink-2);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--chrome-ink);
 }
 
 .statusGroup {

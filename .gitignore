@@ -5,3 +5,7 @@ dist
 # Real tenant data (Aadhaar, phones) must never be committed
 *.xlsx
 *.csv
+
+# Apps Script deploy credentials and project links: never commit these
+.clasp.json
+.clasprc.json

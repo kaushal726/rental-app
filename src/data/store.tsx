@@ -1,7 +1,8 @@
 /* Holds the data from the Sheet.
  *
- * Fast start: the last data the Sheet sent is kept on this device, so the app shows it at
- * once and refreshes in the background.
+ * Fast start: the last data the Sheet sent is kept on this phone (IndexedDB). The app reads
+ * it first and shows it at once, then loads from the Sheet and replaces it. Loading from the
+ * Sheet is also what upgrades the Sheet itself when a new app version needs new columns.
  * Instant changes: an action can carry `apply`, a guess of its result. The screen shows
  * the guess straight away while the Sheet saves; when the Sheet answers, its data replaces
  * the guess (with any still-pending guesses re-applied on top). If the Sheet refuses, the
@@ -11,7 +12,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { callApi, errorCode, type Action, type ApiReply } from "../api/client";
 import type { Connection } from "../api/connection";
 import { useViewOnly } from "../app/viewOnly";
-import { clearCachedData, readCachedData, writeCachedData } from "./cache";
+import { clearCachedData, readCachedData, withDefaults, writeCachedData } from "./cache";
 import type { RentalData } from "./types";
 
 type LoadState =
@@ -34,8 +35,7 @@ interface Store {
 const StoreContext = createContext<Store | null>(null);
 
 export function StoreProvider({ connection, children }: { connection: Connection; children: ReactNode }) {
-  const cached = useMemo(() => readCachedData(connection.url), [connection.url]);
-  const [server, setServer] = useState<RentalData | null>(cached?.data ?? null);
+  const [server, setServer] = useState<RentalData | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [pending, setPending] = useState<{ id: number; apply: Change }[]>([]);
   const [inFlight, setInFlight] = useState(0);
@@ -44,22 +44,29 @@ export function StoreProvider({ connection, children }: { connection: Connection
   const queue = useRef<Promise<unknown>>(Promise.resolve());
 
   const accept = useCallback((reply: ApiReply) => {
-    setServer(reply.data);
+    // A Sheet script that is a version behind may not send fields a newer screen reads.
+    const data = withDefaults(reply.data);
+    setServer(data);
     setLoadError(null);
-    writeCachedData(connection.url, reply.data);
+    void writeCachedData(connection.url, data);
   }, [connection.url]);
 
   useEffect(() => {
     let cancelled = false;
     setInFlight((n) => n + 1);
-    callApi(connection, { action: "load" })
+    // 1. What this phone already has, so the app is usable straight away. 2. The Sheet's answer.
+    readCachedData(connection.url)
+      .then((saved) => {
+        if (saved && !cancelled) setServer((current) => current ?? saved);
+        return callApi(connection, { action: "load" });
+      })
       .then((reply) => !cancelled && accept(reply))
       .catch((err: unknown) => {
         if (cancelled) return;
         const code = errorCode(err);
         // A wrong key means this device lost access: never keep showing its old copy.
         if (code === "wrong_key") {
-          clearCachedData();
+          void clearCachedData();
           setServer(null);
         }
         setLoadError(code);

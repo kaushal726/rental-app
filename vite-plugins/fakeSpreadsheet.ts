@@ -41,7 +41,15 @@ export class FakeSheet {
     for (let r = this.cells.length - 1; r >= 0; r--) if ((this.cells[r] ?? []).some((v) => v !== "" && v !== undefined)) return r + 1;
     return 0;
   }
+  getLastColumn(): number {
+    return this.cells.reduce((last, row) => {
+      for (let c = (row ?? []).length - 1; c >= 0; c--) if (row[c] !== "" && row[c] !== undefined) return Math.max(last, c + 1);
+      return last;
+    }, 0);
+  }
   getMaxRows(): number { return this.maxRows; }
+  getMaxColumns(): number { return this.maxColumns; }
+  insertColumnsAfter(_after: number, count: number): void { this.maxColumns += count; }
   insertRowsAfter(_after: number, count: number): void { this.maxRows += count; }
   deleteRow(row: number): void { this.cells.splice(row - 1, 1); }
   getRange(row: number, column: number, numRows = 1, numColumns = 1): FakeRange { return new FakeRange(this, row, column, numRows, numColumns); }

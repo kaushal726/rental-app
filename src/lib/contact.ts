@@ -8,9 +8,11 @@ export function whatsappNumber(phone: string): string | null {
   return null;
 }
 
-export function whatsappHref(phone: string, message: string): string | null {
+/** A WhatsApp chat link; with a message the chat opens with it typed in. */
+export function whatsappHref(phone: string, message = ""): string | null {
   const number = whatsappNumber(phone);
-  return number ? `https://wa.me/${number}?text=${encodeURIComponent(message)}` : null;
+  if (!number) return null;
+  return message ? `https://wa.me/${number}?text=${encodeURIComponent(message)}` : `https://wa.me/${number}`;
 }
 
 export function telHref(phone: string): string {

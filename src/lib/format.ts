@@ -14,3 +14,6 @@ export function parseNumberInput(text: string): number | null {
 export function numberToInput(value: number | null | undefined): string {
   return value === null || value === undefined ? "" : String(value);
 }
+
+/** The letter shown in a person's or room's coloured badge. */
+export const initial = (name: string): string => name.trim().charAt(0).toUpperCase() || "?";

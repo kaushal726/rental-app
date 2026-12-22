@@ -1,62 +1,33 @@
-/* A tenant's details: an edit form for current tenants, a read-only list for History. */
+/* Adds a new person to an occupied room. Existing people open as a full page (TenantPage). */
 import { useState, type FormEvent } from "react";
 import { HiOutlineChevronDown, HiOutlineChevronUp } from "react-icons/hi2";
-import { TENANT_FIELDS, type Tenant, type TenantField } from "../../data/types";
+import { TENANT_FIELDS, type TenantField } from "../../data/types";
 import { useI18n } from "../../i18n/language";
-import { telHref } from "../../lib/contact";
 import { Button } from "../../ui/Button";
 import { TextField } from "../../ui/Field";
 import { Sheet } from "../../ui/Sheet";
 import { useSave } from "../common/useSave";
+import { fieldInputProps } from "./fieldInputProps";
 import styles from "./tenants.module.css";
 
-export const PERSONAL_FIELDS = TENANT_FIELDS.filter((f) => !f.startsWith("Father") && !f.startsWith("Mother"));
-export const FAMILY_FIELDS = TENANT_FIELDS.filter((f) => f.startsWith("Father") || f.startsWith("Mother"));
+const FAMILY_FIELDS = TENANT_FIELDS.filter((f) => f.startsWith("Father") || f.startsWith("Mother"));
 const BASIC_FIELDS: TenantField[] = ["Name", "Phone"];
-const MORE_PERSONAL_FIELDS = PERSONAL_FIELDS.filter((f) => !BASIC_FIELDS.includes(f));
-const PHONE_FIELDS: TenantField[] = ["Phone", "Phone 2", "Father phone", "Mother phone"];
+const MORE_PERSONAL_FIELDS = TENANT_FIELDS.filter((f) => !FAMILY_FIELDS.includes(f) && !BASIC_FIELDS.includes(f));
 
-/** Input hints so phones get the number pad and email the email keyboard. */
-export function fieldInputProps(field: TenantField) {
-  if (PHONE_FIELDS.includes(field)) return { inputMode: "tel" as const, type: "tel" };
-  if (field === "Email") return { inputMode: "email" as const, type: "email" };
-  if (field.endsWith("Aadhaar")) return { inputMode: "numeric" as const };
-  return {};
-}
-
-interface TenantSheetProps {
-  /** The tenant to edit or view; a new person for `stayId` when absent. */
-  tenant?: Tenant;
-  stayId?: string;
-  roomName: string;
-  readOnly?: boolean;
-  onClose: () => void;
-}
-
-export function TenantSheet({ tenant, stayId, roomName, readOnly, onClose }: TenantSheetProps) {
+export function TenantSheet({ stayId, roomName, onClose }: { stayId: string; roomName: string; onClose: () => void }) {
   const { t } = useI18n();
   const { save, busy } = useSave();
-  const [form, setForm] = useState<Record<TenantField, string>>(() =>
-    Object.fromEntries(TENANT_FIELDS.map((f) => [f, tenant?.[f] ?? ""])) as Record<TenantField, string>);
+  const [form, setForm] = useState<Record<TenantField, string>>(() => Object.fromEntries(TENANT_FIELDS.map((f) => [f, ""])) as Record<TenantField, string>);
   const [tried, setTried] = useState(false);
-  const [showMore, setShowMore] = useState(() => MORE_PERSONAL_FIELDS.some((f) => tenant?.[f]));
-  const [showFamily, setShowFamily] = useState(() => FAMILY_FIELDS.some((f) => tenant?.[f]));
+  const [showMore, setShowMore] = useState(false);
+  const [showFamily, setShowFamily] = useState(false);
   const nameError = tried && !form.Name.trim() ? t.tenant.nameRequired : undefined;
-
-  if (readOnly && tenant) {
-    return (
-      <Sheet open onClose={onClose} title={tenant.Name} subtitle={roomName}>
-        <DetailList tenant={tenant} />
-      </Sheet>
-    );
-  }
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     setTried(true);
     if (!form.Name.trim()) return;
-    const ids = tenant ? { TenantId: tenant.TenantId, StayId: tenant.StayId } : { StayId: stayId };
-    if (await save({ action: "saveTenant", tenant: { ...ids, ...form } }, t.tenant.saved)) onClose();
+    if (await save({ action: "saveTenant", tenant: { StayId: stayId, ...form } }, t.tenant.saved)) onClose();
   };
 
   const field = (f: TenantField) => (
@@ -65,7 +36,7 @@ export function TenantSheet({ tenant, stayId, roomName, readOnly, onClose }: Ten
   );
 
   return (
-    <Sheet open onClose={onClose} size="full" title={tenant ? tenant.Name : t.tenant.newTitle} subtitle={roomName}
+    <Sheet open onClose={onClose} size="full" title={t.tenant.newTitle} subtitle={roomName}
       footer={<Button variant="primary" block type="submit" form="tenant-form" disabled={busy}>{busy ? t.common.saving : t.common.save}</Button>}>
       <form id="tenant-form" onSubmit={submit} noValidate>
         <h3 className={styles.section}>{t.tenant.sectionPersonal}</h3>
@@ -80,20 +51,5 @@ export function TenantSheet({ tenant, stayId, roomName, readOnly, onClose }: Ten
         {showFamily && FAMILY_FIELDS.map(field)}
       </form>
     </Sheet>
-  );
-}
-
-function DetailList({ tenant }: { tenant: Tenant }) {
-  const { t } = useI18n();
-  const filled = TENANT_FIELDS.filter((f) => f !== "Name" && tenant[f]);
-  return (
-    <dl className={styles.details}>
-      {filled.map((f) => (
-        <div key={f} className={styles.detail}>
-          <dt>{t.tenant.fields[f]}</dt>
-          <dd>{PHONE_FIELDS.includes(f) ? <a className={styles.link} href={telHref(tenant[f])}>{tenant[f]}</a> : tenant[f]}</dd>
-        </div>
-      ))}
-    </dl>
   );
 }

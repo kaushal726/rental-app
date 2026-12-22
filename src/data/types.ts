@@ -30,11 +30,17 @@ export interface Stay {
 }
 
 export const TENANT_FIELDS = [
-  "Name", "Phone", "Phone 2", "Email", "Aadhaar", "PAN", "Address", "City", "Purpose", "College",
+  "Name", "Phone", "Phone 2", "Phone 3", "Phone 4", "Phone 5", "Email", "Aadhaar", "PAN", "Address", "City", "Purpose", "College",
   "Father name", "Father phone", "Father Aadhaar", "Father address",
   "Mother name", "Mother phone", "Mother Aadhaar", "Mother address",
 ] as const;
 export type TenantField = (typeof TENANT_FIELDS)[number];
+
+/** The person's own numbers: one primary, then up to four more. */
+export const OWN_PHONE_FIELDS = ["Phone", "Phone 2", "Phone 3", "Phone 4", "Phone 5"] as const satisfies readonly TenantField[];
+export const EXTRA_PHONE_FIELDS = OWN_PHONE_FIELDS.slice(1) as readonly TenantField[];
+/** Every field that holds a phone number, parents' included. */
+export const PHONE_FIELDS = [...OWN_PHONE_FIELDS, "Father phone", "Mother phone"] as const satisfies readonly TenantField[];
 
 export type Tenant = { TenantId: string; StayId: string; RoomId: string; Room: string; Person: number | null } & Record<TenantField, string>;
 
@@ -54,7 +60,14 @@ export interface Bill {
   Note: string;
 }
 
+/** One app-wide choice shared by every phone, e.g. the UPI ID. */
+export interface Setting {
+  Key: "upiId" | "upiName";
+  Value: string;
+}
+
 export interface RentalData {
+  settings: Setting[];
   rooms: Room[];
   stays: Stay[];
   tenants: Tenant[];

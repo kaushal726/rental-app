@@ -28,8 +28,12 @@ function BillRow({ bill, onOpen, onMarkPaid, busyId }: { bill: Bill } & Omit<Bil
   const { t, month } = useI18n();
   const { units, charge, total } = billAmounts(bill);
   const due = amountDue(bill);
+  const [monthName, year] = month(bill.Month).split(" ");
   const content = (
     <>
+      <span className={cx(styles.stamp, due > 0 || readingPending(bill) ? styles.stampDue : styles.stampPaid)} aria-hidden>
+        <strong>{monthName}</strong>{year}
+      </span>
       <span className={styles.rowMain}>
         <span className={styles.month}>{month(bill.Month)}</span>
         <span className={styles.breakdown + " num"}>

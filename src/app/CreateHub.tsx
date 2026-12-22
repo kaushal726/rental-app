@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { HiOutlineBanknotes, HiOutlineBuildingOffice2, HiOutlineChevronRight, HiOutlineHomeModern, HiOutlineUserPlus } from "react-icons/hi2";
+import { HiOutlineBanknotes, HiOutlineBuildingOffice2, HiOutlineChevronRight, HiOutlineHomeModern, HiOutlinePlus, HiOutlineUserPlus } from "react-icons/hi2";
 import { currentMonth } from "../data/months";
 import { roomViews, tenantNames, type RoomView } from "../data/selectors";
 import { useCanEdit, useStore } from "../data/store";
@@ -39,7 +39,7 @@ export function CreateHub() {
   return (
     <>
       <button className={styles.trigger} type="button" onClick={() => setOpen(true)} aria-label={t.create.title}>
-        <span className={styles.plus} aria-hidden>+</span><span>{t.create.action}</span>
+        <HiOutlinePlus aria-hidden /><span>{t.create.action}</span>
       </button>
       {open && step !== "form" && (
         <Sheet open onClose={close} title={title}>

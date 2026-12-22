@@ -1,6 +1,6 @@
 .group {
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 0;
   border-radius: var(--radius);
   overflow: hidden;
   box-shadow: var(--shadow-card);
@@ -14,7 +14,7 @@
   min-height: 62px;
   padding: 9px 14px 9px 20px;
   border-bottom: 1px solid var(--line-soft);
-  background: var(--surface-hover);
+  background: var(--surface);
 }
 
 .title {

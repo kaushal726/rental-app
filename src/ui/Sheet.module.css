@@ -20,7 +20,8 @@
   flex-direction: column;
   max-height: calc(100dvh - 32px - var(--safe-top));
   background: var(--surface);
-  border-radius: 20px 20px 0 0;
+  border-radius: 26px 26px 0 0;
+  overflow: hidden;
   box-shadow: var(--shadow-sheet);
   outline: none;
   animation: slideUp 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -38,8 +39,9 @@
   grid-template-columns: var(--touch) 1fr var(--touch);
   align-items: center;
   gap: 4px;
-  border-bottom: 1px solid var(--line-soft);
-  padding: 12px 12px 10px;
+  padding: 14px 12px;
+  background: var(--chrome);
+  color: var(--chrome-ink);
   flex: none;
 }
 
@@ -61,7 +63,17 @@
 .subtitle {
   margin: 1px 0 0;
   font-size: 12.5px;
-  color: var(--ink-3);
+  color: var(--chrome-ink-2);
+}
+
+.header button {
+  border-color: transparent;
+  background: var(--chrome-2);
+  color: var(--chrome-ink);
+}
+
+.header :focus-visible {
+  outline-color: var(--chrome-ink);
 }
 
 .headerAction {
@@ -98,7 +110,7 @@
     left: 50%;
     right: auto;
     width: min(380px, calc(100vw - 48px));
-    border-radius: 22px;
+    border-radius: 24px;
     transform: translate(-50%, -50%);
     animation: pop 0.18s ease-out;
   }
@@ -123,7 +135,7 @@
     width: min(560px, calc(100vw - 48px));
     max-height: 86dvh;
     padding-top: 0;
-    border-radius: 20px;
+    border-radius: 24px;
     transform: translate(-50%, -50%);
     animation: pop 0.18s ease-out;
   }
@@ -137,7 +149,7 @@
   }
 
   .footer {
-    border-radius: 0 0 20px 20px;
+    border-radius: 0 0 24px 24px;
     padding-bottom: 12px;
   }
 }
