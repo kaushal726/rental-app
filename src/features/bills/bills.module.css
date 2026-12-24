@@ -1,39 +1,13 @@
 /* Bill list */
 .list {
-  display: grid;
-  gap: 10px;
   margin: 0;
-  padding: 12px;
+  padding: 0 0 6px;
   list-style: none;
 }
 
-.item {
-  overflow: hidden;
-  border-radius: 16px;
-  background: var(--surface-hover);
-  border: 1px solid var(--line-soft);
+.item + .item {
+  border-top: 1px solid var(--line-soft);
 }
-
-.stamp {
-  flex: none;
-  display: grid;
-  place-content: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
-  text-align: center;
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1.25;
-}
-
-.stamp strong {
-  display: block;
-  font-size: 15px;
-}
-
-.stampDue { background: var(--due-bg); color: var(--due); }
-.stampPaid { background: var(--neutral-bg); color: var(--neutral); }
 
 .row {
   display: flex;
@@ -41,7 +15,7 @@
   gap: 12px;
   width: 100%;
   min-height: 72px;
-  padding: 14px;
+  padding: 14px 18px;
   border: none;
   background: none;
   text-align: left;
@@ -115,7 +89,7 @@ button.row:active {
 .rowAction {
   display: flex;
   justify-content: flex-end;
-  padding: 0 16px 12px;
+  padding: 0 18px 14px;
   margin-top: -4px;
 }
 

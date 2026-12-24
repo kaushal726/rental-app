@@ -1,7 +1,7 @@
 /* Home: this month's collection at a glance, then who still owes (with call, WhatsApp
  * and "received", or "generate bill" while the meter reading is missing), rooms that need a bill, rooms paid up, and empty rooms. */
 import { useState } from "react";
-import { HiOutlineCheck, HiOutlineCheckCircle, HiOutlineDocumentPlus, HiOutlineHomeModern, HiOutlinePhone, HiOutlineReceiptPercent, HiOutlineUserPlus } from "react-icons/hi2";
+import { HiOutlineCheck, HiOutlineCheckCircle, HiOutlineDocumentPlus, HiOutlineHomeModern, HiOutlinePhone, HiOutlineUserPlus } from "react-icons/hi2";
 import { href } from "../../app/router";
 import { billAmounts, readingPending } from "../../data/billing";
 import { collection, type OwesRow } from "../../data/collection";
@@ -151,26 +151,21 @@ function OwesCard({ row, onGenerate }: { row: OwesRow; onGenerate: (bill: Bill) 
   const needsReading = dueBills.find(readingPending);
 
   return (
-    <article className={cx(styles.card, daysLate > 0 && styles.late)}>
+    <article className={styles.card}>
       <a className={styles.cardTop} href={href({ name: "room", id: view.room.RoomId })}>
         <span className={styles.badge} aria-hidden>{initial(view.room.Room)}</span>
         <span className={styles.cardText}>
           <span className={styles.cardTitle}>{view.room.Room}</span>
           <span className={styles.cardSub}>{tenantNames(tenants)}</span>
         </span>
-      </a>
-      <div className={styles.cardBody}>
-        <a className={styles.amountRow} href={href({ name: "room", id: view.room.RoomId })}>
-          <span className={styles.amount}>{t.home.left}<strong className="num">{formatMoney(amount)}</strong></span>
-          <span className={styles.tags}>
-            {daysLate > 0 ? (
-              <span className={cx(styles.tag, styles.tagLate)}>{t.home.daysLate(daysLate)}</span>
-            ) : (
-              dueDay && <span className={styles.tag}>{t.home.dueBy(`${dueDay} ${month(oldestMonth).split(" ")[0]}`)}</span>
-            )}
-            {dueBills.length > 1 && <span className={styles.tag}>{t.home.months(dueBills.length)}</span>}
+        <span className={styles.amount}>
+          <strong className="num">{formatMoney(amount)}</strong>
+          <span className={cx(styles.when, daysLate > 0 && styles.whenLate)}>
+            {[daysLate > 0 ? t.home.daysLate(daysLate) : dueDay && t.home.dueBy(`${dueDay} ${month(oldestMonth).split(" ")[0]}`),
+              dueBills.length > 1 && t.home.months(dueBills.length)].filter(Boolean).join(" · ")}
           </span>
-        </a>
+        </span>
+      </a>
       <div className={styles.actions}>
         {contact ? (
           <a className={styles.iconAction} href={telHref(contact.Phone)} aria-label={`${t.common.call} ${contact.Name}`}><HiOutlinePhone /></a>
@@ -182,6 +177,7 @@ function OwesCard({ row, onGenerate }: { row: OwesRow; onGenerate: (bill: Bill) 
         ) : (
           <span className={cx(styles.iconAction, styles.disabled)} aria-label={t.home.noPhone}><WhatsAppIcon /></span>
         )}
+        {!needsReading && <Button className={styles.send} onClick={() => setSending(true)}>{t.send.button}</Button>}
         {canEdit && needsReading && (
           <Button className={styles.receive} variant="primary" icon={<HiOutlineDocumentPlus />} disabled={needsReading.BillId.startsWith("pending-")} onClick={() => onGenerate(needsReading)}>
             {t.home.makeBill}
@@ -192,8 +188,6 @@ function OwesCard({ row, onGenerate }: { row: OwesRow; onGenerate: (bill: Bill) 
             {busyId === key ? t.common.saving : t.home.markPaid}
           </Button>
         )}
-      </div>
-        {!needsReading && <Button className={styles.send} icon={<HiOutlineReceiptPercent />} onClick={() => setSending(true)}>{t.send.button}</Button>}
       </div>
       {sending && <SendBillSheet room={view.room.Room} tenants={tenants} bills={dueBills} onClose={() => setSending(false)} />}
     </article>

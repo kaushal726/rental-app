@@ -77,12 +77,12 @@ function SheetPanel({ onClose, title, subtitle, children, footer, headerAction, 
       <div className={styles.backdrop} onClick={close} aria-hidden />
       <div ref={panelRef} className={cx(styles.panel, size === "full" && styles.full, size === "dialog" && styles.dialog)} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1}>
         <header className={cx(styles.header, size === "dialog" && styles.hiddenHeader)}>
-          <IconButton label={t.common.close} icon={<HiOutlineXMark />} bare onClick={close} />
           <div className={styles.titleWrap}>
             <h2 id={titleId} className={styles.title}>{title}</h2>
             {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
           </div>
           <div className={styles.headerAction}>{headerAction}</div>
+          <IconButton label={t.common.close} icon={<HiOutlineXMark />} bare onClick={close} />
         </header>
         <div className={styles.body}>{children}</div>
         {footer && <footer className={styles.footer}>{footer}</footer>}

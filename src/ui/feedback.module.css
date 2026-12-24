@@ -25,8 +25,8 @@
   gap: 6px;
   padding: 36px 20px;
   background: var(--surface);
-  border: 2px dashed var(--line-dashed);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
 }
 
 .emptyIcon {
@@ -37,8 +37,8 @@
   height: 44px;
   margin-bottom: 4px;
   border-radius: 12px;
-  background: var(--primary);
-  color: var(--on-primary);
+  background: var(--primary-soft);
+  color: var(--primary);
   font-size: 20px;
 }
 

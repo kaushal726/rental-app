@@ -34,16 +34,15 @@ export function TenantsPage() {
 
   return (
     <div className={styles.page}>
-      <div className={styles.intro}>
-        <span className={styles.icon} aria-hidden><HiOutlineUserGroup /></span>
-        <p>{t.tenantsOverview.count(total, rooms.length)}</p>
-      </div>
       {total > 0 ? (
         <>
+          <section className={styles.tools}>
+          <p className={styles.count}>{t.tenantsOverview.count(total, rooms.length)}</p>
           <label className={styles.search}>
             <HiOutlineMagnifyingGlass aria-hidden />
             <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t.tenantsOverview.search} aria-label={t.tenantsOverview.search} />
           </label>
+          </section>
           {sections.length ? sections.map(({ room, people }) => (
             <Group key={room.RoomId} title={room.Room} count={people.length}
               action={<a className={styles.viewRoom} href={href({ name: "room", id: room.RoomId })}>{t.tenantsOverview.viewRoom}</a>}>

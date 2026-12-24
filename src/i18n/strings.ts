@@ -15,13 +15,13 @@ export interface Strings {
   tenantsOverview: { title: Text; count: Fn<[number, number]>; search: Text; emptyTitle: Text; emptyText: Text; noMatches: Text; viewRoom: Text; personDetails: Text };
   create: { title: Text; action: Text; room: Text; roomHint: Text; stay: Text; stayHint: Text; tenant: Text; tenantHint: Text; bill: Text; billHint: Text; chooseRoom: Text; noVacant: Text; noOccupied: Text; back: Text };
   home: {
-    title: Text; headerHint: Text; monthTotal: Text; left: Text; older: Fn<[string]>; collected: Text; of: Fn<[string]>; toCollect: Text; percent: Fn<[number]>; prevMonth: Text; nextMonth: Text; chooseMonth: Text; currentMonth: Text; upcomingMonth: Text;
+    title: Text; monthTotal: Text; left: Text; older: Fn<[string]>; collected: Text; of: Fn<[string]>; toCollect: Text; percent: Fn<[number]>; prevMonth: Text; nextMonth: Text; chooseMonth: Text; currentMonth: Text; upcomingMonth: Text;
     owes: Text; needsBill: Text; paid: Text; vacant: Text; allCollected: Text; allCollectedText: Text;
     daysLate: Fn<[number]>; dueBy: Fn<[string]>; months: Fn<[number]>; whatsapp: Text; markPaid: Text; makeBill: Text;
     reminder: Fn<[string, string, string]>; confirmTitle: Text; confirmYes: Text; received: Text;
     paidUp: Text; noPhone: Text;
   };
-  roomsList: { subtitle: Fn<[number, number]>; perMonth: Fn<[string]>; search: Text; all: Text; occupied: Text; vacant: Text; noMatches: Text };
+  roomsList: { subtitle: Fn<[number, number]>; search: Text; all: Text; occupied: Text; vacant: Text; noMatches: Text };
   viewOnly: { badge: Text; title: Text; textOff: Text; textOn: Text; turnOn: Text; turnOff: Text; turnedOn: Text; turnedOff: Text };
   newRoom: { add: Text; title: Text; added: Text };
   install: { title: Fn<[string]>; text: Text; button: Text; iosSteps: Text; installed: Text; installedText: Text; notNow: Text };
@@ -87,7 +87,7 @@ export const en: Strings = {
   tenantsOverview: { title: "Tenants", count: (people, rooms) => `${people} people in ${rooms} occupied rooms`, search: "Search name, room or phone", emptyTitle: "No tenants yet", emptyText: "Add a room and move in tenants to see everyone here.", noMatches: "No tenants match your search.", viewRoom: "View room", personDetails: "View details" },
   create: { title: "Add to RentBook", action: "Add", room: "Room", roomHint: "Create a new space", stay: "Move in tenants", stayHint: "Start a stay in an empty room", tenant: "Person", tenantHint: "Add to an occupied room", bill: "Monthly bill", billHint: "Record rent and meter reading", chooseRoom: "Choose a room", noVacant: "No empty rooms. Add a room first.", noOccupied: "No occupied rooms yet. Move in tenants first.", back: "Back to choices" },
   home: {
-    title: "Your property at a glance", headerHint: "Rooms, rent and people", monthTotal: "This month's total", left: "Still due", older: (a) => `Also ${a} due from earlier months`, collected: "Collected", of: (a) => `of ${a}`, toCollect: "Still to collect", percent: (p) => `${p}% collected`,
+    title: "Your property at a glance", monthTotal: "This month's total", left: "Still due", older: (a) => `Also ${a} due from earlier months`, collected: "Collected", of: (a) => `of ${a}`, toCollect: "Still to collect", percent: (p) => `${p}% collected`,
     prevMonth: "Previous month", nextMonth: "Next month", chooseMonth: "Choose month", currentMonth: "Current month", upcomingMonth: "Upcoming month",
     owes: "To collect", needsBill: "Bill not made yet", paid: "Paid up", vacant: "Empty rooms",
     allCollected: "All collected", allCollectedText: "Nobody owes anything right now.",
@@ -97,7 +97,7 @@ export const en: Strings = {
     confirmTitle: "Mark as received?", confirmYes: "Yes, received",
     received: "Marked as received", paidUp: "Paid", noPhone: "No phone number saved",
   },
-  roomsList: { subtitle: (o, t) => `${o} of ${t} occupied`, perMonth: (a) => `${a} / month`, search: "Search rooms or tenants", all: "All", occupied: "Occupied", vacant: "Vacant", noMatches: "No rooms match your search." },
+  roomsList: { subtitle: (o, t) => `${o} of ${t} occupied`, search: "Search rooms or tenants", all: "All", occupied: "Occupied", vacant: "Vacant", noMatches: "No rooms match your search." },
   viewOnly: {
     badge: "View only", title: "View only",
     textOff: "Turn on to make this phone view-only: it shows everything, but nothing can be changed.",
@@ -217,7 +217,7 @@ export const hi: Strings = {
   tenantsOverview: { title: "किरायेदार", count: (people, rooms) => `${rooms} कमरों में ${people} लोग`, search: "नाम, कमरा या फ़ोन खोजें", emptyTitle: "अभी कोई किरायेदार नहीं", emptyText: "कमरा जोड़कर किरायेदार रखें। फिर सभी लोग यहाँ दिखेंगे।", noMatches: "इस खोज से कोई किरायेदार नहीं मिला।", viewRoom: "कमरा देखें", personDetails: "जानकारी देखें" },
   create: { title: "RentBook में जोड़ें", action: "जोड़ें", room: "कमरा", roomHint: "नया कमरा बनाएँ", stay: "किरायेदार रखें", stayHint: "खाली कमरे में रहना शुरू करें", tenant: "व्यक्ति", tenantHint: "भरे हुए कमरे में जोड़ें", bill: "महीने का बिल", billHint: "किराया और मीटर रीडिंग दर्ज करें", chooseRoom: "कमरा चुनें", noVacant: "कोई कमरा खाली नहीं है। पहले कमरा जोड़ें।", noOccupied: "अभी कोई कमरा भरा नहीं है। पहले किरायेदार रखें।", back: "विकल्पों पर लौटें" },
   home: {
-    title: "आपकी प्रॉपर्टी का हाल", headerHint: "कमरे, किराया और लोग", monthTotal: "इस महीने का कुल", left: "बाकी", older: (a) => `पिछले महीनों का ${a} भी बाकी`, collected: "आया", of: (a) => `${a} में से`, toCollect: "वसूलना बाकी", percent: (p) => `${p}% आ गया`,
+    title: "आपकी प्रॉपर्टी का हाल", monthTotal: "इस महीने का कुल", left: "बाकी", older: (a) => `पिछले महीनों का ${a} भी बाकी`, collected: "आया", of: (a) => `${a} में से`, toCollect: "वसूलना बाकी", percent: (p) => `${p}% आ गया`,
     prevMonth: "पिछला महीना", nextMonth: "अगला महीना", chooseMonth: "महीना चुनें", currentMonth: "इस महीने", upcomingMonth: "आने वाला महीना",
     owes: "वसूलना है", needsBill: "बिल बनाना बाकी", paid: "जमा हो गया", vacant: "खाली कमरे",
     allCollected: "सब आ गया", allCollectedText: "अभी किसी का कुछ बाकी नहीं है।",
@@ -227,7 +227,7 @@ export const hi: Strings = {
     confirmTitle: "पैसा मिल गया?", confirmYes: "हाँ, मिल गया",
     received: "जमा हो गया", paidUp: "जमा", noPhone: "फ़ोन नंबर सेव नहीं है",
   },
-  roomsList: { subtitle: (o, t) => `${t} में से ${o} भरे हैं`, perMonth: (a) => `${a} / महीना`, search: "कमरा या किरायेदार खोजें", all: "सभी", occupied: "भरे", vacant: "खाली", noMatches: "इस खोज से कोई कमरा नहीं मिला।" },
+  roomsList: { subtitle: (o, t) => `${t} में से ${o} भरे हैं`, search: "कमरा या किरायेदार खोजें", all: "सभी", occupied: "भरे", vacant: "खाली", noMatches: "इस खोज से कोई कमरा नहीं मिला।" },
   viewOnly: {
     badge: "सिर्फ़ देखने के लिए", title: "सिर्फ़ देखने वाला मोड",
     textOff: "चालू करने पर यह फ़ोन सब कुछ दिखाएगा, पर कुछ बदला नहीं जा सकेगा।",

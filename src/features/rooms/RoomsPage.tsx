@@ -36,37 +36,36 @@ export function RoomsPage() {
     `${view.room.Room} ${tenantNames(view.active?.tenants ?? [])}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
   return (
     <div className="enter">
+    <section className={styles.tools}>
     <div className={styles.toolbar}>
-      <div className={styles.intro}><strong>{t.roomsList.subtitle(s.occupied, views.length)}</strong><span>{t.rooms.missingBills(s.missingBills)}</span></div>
+      <div className={styles.intro}><strong>{t.roomsList.subtitle(s.occupied, views.length)}</strong>{s.missingBills > 0 && <span>{t.rooms.missingBills(s.missingBills)}</span>}</div>
       {addButton}
     </div>
     <label className={styles.search}><HiOutlineMagnifyingGlass aria-hidden /><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t.roomsList.search} aria-label={t.roomsList.search} /></label>
     <div className={styles.filters} role="group" aria-label={t.nav.rooms}>
       {(["all", "occupied", "vacant"] as const).map((key) => <button key={key} type="button" aria-pressed={filter === key} onClick={() => setFilter(key)}>{t.roomsList[key]}</button>)}
     </div>
-    <ul className={styles.list}>
+    </section>
+    {shown.length > 0 && <ul className={styles.list}>
       {shown.map(({ room, active }) => {
         const rent = active?.bills[active.bills.length - 1]?.Rent;
         return (
           <li key={room.RoomId}>
             <a className={cx(styles.card, !active && styles.vacant)} href={href({ name: "room", id: room.RoomId })}>
-              <span className={styles.top}>
-                <span className={styles.roomIcon} aria-hidden><HiOutlineHomeModern /></span>
-                <span className={styles.status}>{t.roomStatus[active ? "Occupied" : "Vacant"]}</span>
-              </span>
+              <span className={styles.roomIcon} aria-hidden><HiOutlineHomeModern /></span>
               <span className={styles.body}>
                 <span className={styles.name}>{room.Room}</span>
                 <span className={styles.sub}>{active ? tenantNames(active.tenants) : t.rooms.vacantText}</span>
               </span>
-              <span className={styles.foot}>
-                <span className={styles.rent + " num"}>{active && rent != null ? t.roomsList.perMonth(formatMoney(rent)) : !active ? t.tenantsOverview.viewRoom : ""}</span>
-                <span className={styles.chevron} aria-hidden><HiOutlineChevronRight /></span>
-              </span>
+              {active
+                ? rent != null && <span className={styles.rent}><strong className="num">{formatMoney(rent)}</strong><small>{t.room.rent}</small></span>
+                : <span className={styles.status}>{t.roomStatus.Vacant}</span>}
+              <HiOutlineChevronRight className={styles.chevron} aria-hidden />
             </a>
           </li>
         );
       })}
-    </ul>
+    </ul>}
     {!shown.length && <p className={styles.noMatches}>{t.roomsList.noMatches}</p>}
     {addSheet}
     </div>

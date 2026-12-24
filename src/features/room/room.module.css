@@ -1,5 +1,5 @@
 .headCard {
-  padding: 24px;
+  padding: 18px;
   background: var(--surface);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
@@ -9,9 +9,7 @@
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  margin-bottom: 19px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--line-soft);
+  margin-bottom: 18px;
 }
 
 .headText {
@@ -23,7 +21,7 @@
   margin: 0;
   font-size: clamp(25px, 5vw, 32px);
   font-weight: 600;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.03em;
 }
 
 .headSub {
@@ -35,7 +33,6 @@
 .stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
 }
 
 .stat {
@@ -43,9 +40,11 @@
   flex-direction: column;
   gap: 2px;
   min-width: 0;
-  padding: 15px 16px;
-  background: var(--surface-sunken);
-  border-radius: 14px;
+}
+
+.stat + .stat {
+  padding-left: 16px;
+  border-left: 1px solid var(--line);
 }
 
 
@@ -68,8 +67,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 17px 20px;
-  border-radius: var(--radius);
+  padding: 18px;
+  border-radius: var(--radius-lg);
   background: var(--surface);
   box-shadow: var(--shadow-card);
   flex-wrap: wrap;
@@ -212,9 +211,9 @@
   gap: 8px;
   width: 100%;
   min-height: 52px;
-  border: 1.5px dashed var(--line-strong);
-  border-radius: 16px;
-  background: none;
+  border: 0;
+  border-radius: 14px;
+  background: var(--primary-soft);
   font-size: 15px;
   font-weight: 600;
   color: var(--primary);

@@ -1,19 +1,14 @@
-.list { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:14px; margin:0; padding:0; list-style:none; }
-.inset { padding:14px; }
-.card { display:flex; flex-direction:column; min-width:0; overflow:hidden; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); box-shadow:var(--shadow-card); }
-.head { display:flex; align-items:center; gap:14px; padding:18px 16px 14px; }
-.avatar { flex:none; display:grid; place-items:center; width:58px; height:58px; border-radius:18px; background:var(--chrome); color:var(--chrome-ink); font-size:23px; font-weight:700; }
-.who { flex:1; min-width:0; display:grid; justify-items:start; gap:6px; }
-.name { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:18px; font-weight:700; letter-spacing:-.02em; }
-.chevron { flex:none; color:var(--ink-3); font-size:19px; }
-.facts { display:grid; gap:9px; margin:0 16px; padding:13px 14px; border-radius:14px; background:var(--surface-sunken); }
-.fact { display:flex; align-items:center; gap:11px; min-width:0; }
-.fact dt { display:flex; color:var(--ink-3); font-size:17px; }
-.fact dd { margin:0; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:pre; font-size:14px; font-weight:600; }
-.actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:auto; padding:14px 16px 16px; }
-.actions > * { display:flex; align-items:center; justify-content:center; gap:8px; min-height:46px; border:1px solid var(--line); border-radius:14px; color:var(--primary); font-size:14px; font-weight:700; }
-.actions .whatsapp { color:var(--whatsapp); }
-.actions > [aria-disabled="true"] { color:var(--ink-3); opacity:.55; }
+.list { display:grid; grid-template-columns:minmax(0,1fr); margin:0; padding:0; list-style:none; }
+.inset { padding:0 0 6px; }
+.card { display:flex; align-items:center; gap:12px; min-width:0; padding:13px 18px; }
+.card + .card { border-top:1px solid var(--line-soft); }
+.head { flex:1; display:flex; align-items:center; gap:12px; min-width:0; }
+.avatar { flex:none; display:grid; place-items:center; width:46px; height:46px; border-radius:50%; background:var(--neutral-bg); color:var(--ink-2); font-size:18px; font-weight:700; }
+.who { flex:1; min-width:0; display:grid; gap:1px; }
+.name,.fact { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.name { font-size:16px; font-weight:700; letter-spacing:-.015em; }
+.fact { color:var(--ink-2); font-size:13px; white-space:pre; }
+.about { color:var(--ink-3); font-size:13px; line-height:1.35; overflow-wrap:anywhere; }
 
 .section {
   margin: 8px 0 12px;

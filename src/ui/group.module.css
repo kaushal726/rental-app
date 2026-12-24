@@ -1,7 +1,7 @@
 .group {
   background: var(--surface);
   border: 0;
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow: var(--shadow-card);
 }
@@ -11,9 +11,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 62px;
-  padding: 9px 14px 9px 20px;
-  border-bottom: 1px solid var(--line-soft);
+  min-height: 58px;
+  padding: 8px 12px 4px 18px;
   background: var(--surface);
 }
 
@@ -23,8 +22,8 @@
   gap: 8px;
   margin: 0;
   font-size: 16px;
-  font-weight: 600;
-  letter-spacing: -.025em;
+  font-weight: 700;
+  letter-spacing: -.015em;
 }
 
 .count {
@@ -44,5 +43,5 @@
 }
 
 .padded {
-  padding: 16px;
+  padding: 6px 18px 18px;
 }

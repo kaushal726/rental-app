@@ -1,4 +1,4 @@
-.head { display:flex; flex-wrap:wrap; align-items:center; gap:16px; padding:20px; border-radius:var(--radius-lg); background:var(--chrome); color:var(--chrome-ink); box-shadow:var(--shadow-float); }
+.head { display:flex; flex-wrap:wrap; align-items:center; gap:16px; padding:20px; border-radius:var(--radius-lg); background:var(--chrome); color:var(--chrome-ink); box-shadow:var(--shadow-card); }
 .avatar { flex:none; display:grid; place-items:center; width:60px; height:60px; border-radius:50%; background:var(--chrome-2); color:var(--chrome-ink); font-size:25px; font-weight:700; }
 .headText { flex:1; min-width:0; }
 .name { margin:0; font-size:22px; font-weight:700; letter-spacing:-.02em; overflow-wrap:anywhere; }
@@ -11,8 +11,8 @@
 .phoneRow { display:flex; align-items:flex-end; gap:10px; }
 .phoneInput { flex:1; min-width:0; }
 .phoneRow > span { margin-bottom:14px; }
-.addNumber { display:inline-flex; align-items:center; gap:8px; min-height:var(--touch); padding:0 14px; border:1px dashed var(--line-dashed); border-radius:12px; background:none; color:var(--primary); font-size:14px; font-weight:600; }
-.addNumber:hover { background:var(--primary-soft); }
+.addNumber { display:inline-flex; align-items:center; gap:8px; min-height:var(--touch); padding:0 14px; border:0; border-radius:14px; background:var(--primary-soft); color:var(--primary); font-size:14px; font-weight:600; }
+.addNumber:hover { background:var(--primary-tint); }
 .details { margin:0; }
 .detail { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid var(--line-soft); }
 .detail:last-child { border-bottom:0; }

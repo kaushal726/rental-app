@@ -51,7 +51,7 @@
   --shadow-card: 0 1px 2px rgba(23, 32, 43, .06), 0 10px 26px rgba(23, 32, 43, .08);
   --shadow-float: 0 16px 38px rgba(23, 32, 43, .22);
   --shadow-sheet: 0 -14px 42px rgba(23, 32, 43, .2);
-  --font: "Helvetica Neue", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
 
   --tabbar-height: 64px;
   --content-max: 1040px;

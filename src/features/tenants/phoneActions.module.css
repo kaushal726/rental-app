@@ -1,6 +1,6 @@
 .actions { display:inline-flex; flex:none; gap:8px; }
-.action { display:grid; place-items:center; width:var(--touch); height:var(--touch); border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--primary); font-size:19px; }
-.action:hover { background:var(--primary-soft); }
-.whatsapp { color:#1f8a52; }
-.disabled { color:var(--ink-3); background:var(--surface-hover); opacity:.6; }
-.disabled:hover { background:var(--surface-hover); }
+.action { display:grid; place-items:center; width:var(--touch); height:var(--touch); border-radius:14px; background:var(--primary-soft); color:var(--primary); font-size:19px; }
+.action:hover { background:var(--primary-tint); }
+.whatsapp { background:var(--paid-bg); color:var(--whatsapp); }
+.disabled { color:var(--ink-3); background:var(--neutral-bg); opacity:.6; }
+.disabled:hover { background:var(--neutral-bg); }

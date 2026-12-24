@@ -6,8 +6,8 @@
   min-height: var(--touch);
   padding: 0 16px;
   border-radius: 14px;
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
+  border: 1px solid transparent;
+  background: var(--surface-sunken);
   font-size: 14px;
   font-weight: 600;
   color: var(--ink);
@@ -17,8 +17,7 @@
 .button:active:not(:disabled) { transform: scale(.98); }
 
 .button:hover:not(:disabled) {
-  border-color: var(--line-strong);
-  background: var(--surface-hover);
+  background: var(--line-soft);
 }
 
 .button:disabled {
@@ -49,6 +48,7 @@
 }
 
 .danger {
+  background: var(--due-bg);
   color: var(--due);
 }
 

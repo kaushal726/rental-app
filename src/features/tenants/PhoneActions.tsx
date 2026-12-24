@@ -7,14 +7,15 @@ import { cx } from "../../lib/cx";
 import { WhatsAppIcon } from "../common/WhatsAppIcon";
 import styles from "./phoneActions.module.css";
 
-export function PhoneActions({ phone }: { phone: string }) {
+/** `who` names the person for screen readers where the number alone would not be clear. */
+export function PhoneActions({ phone, who = phone }: { phone: string; who?: string }) {
   const { t } = useI18n();
   const whatsapp = whatsappHref(phone);
   return (
     <span className={styles.actions}>
-      <a className={styles.action} href={telHref(phone)} aria-label={`${t.common.call} ${phone}`}><HiOutlinePhone /></a>
+      <a className={styles.action} href={telHref(phone)} aria-label={`${t.common.call} ${who}`}><HiOutlinePhone /></a>
       {whatsapp ? (
-        <a className={cx(styles.action, styles.whatsapp)} href={whatsapp} target="_blank" rel="noreferrer" aria-label={`${t.home.whatsapp} ${phone}`}><WhatsAppIcon /></a>
+        <a className={cx(styles.action, styles.whatsapp)} href={whatsapp} target="_blank" rel="noreferrer" aria-label={`${t.home.whatsapp} ${who}`}><WhatsAppIcon /></a>
       ) : (
         <span className={cx(styles.action, styles.disabled)} role="img" title={t.tenant.whatsappUnavailable} aria-label={t.tenant.whatsappUnavailable}><WhatsAppIcon /></span>
       )}

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { HiOutlineCalendarDays, HiOutlineChevronLeft, HiOutlineChevronRight } from "react-icons/hi2";
+import { HiOutlineChevronDown, HiOutlineChevronLeft, HiOutlineChevronRight } from "react-icons/hi2";
 import { addMonths, compareMonths, currentMonth } from "../../data/months";
 import type { MonthKey } from "../../data/types";
 import { useI18n } from "../../i18n/language";
@@ -17,12 +17,11 @@ export function MonthNavigator({ value, onChange }: { value: MonthKey; onChange:
   return (
     <>
       <div className={styles.bar}>
-        <div className={styles.label}><span className={styles.calendar}><HiOutlineCalendarDays aria-hidden /></span><span><strong>{month(value)}</strong>{status && <small>{status}</small>}</span></div>
-        <div className={styles.controls}>
-          <button type="button" onClick={() => onChange(addMonths(value, -1))} aria-label={t.home.prevMonth}><HiOutlineChevronLeft /></button>
-          <button type="button" className={styles.pick} onClick={() => { setYear(Number(value.slice(0, 4))); setOpen(true); }} aria-label={t.home.chooseMonth}>{t.home.chooseMonth}</button>
-          <button type="button" onClick={() => onChange(addMonths(value, 1))} aria-label={t.home.nextMonth}><HiOutlineChevronRight /></button>
-        </div>
+        <button type="button" className={styles.arrow} onClick={() => onChange(addMonths(value, -1))} aria-label={t.home.prevMonth}><HiOutlineChevronLeft /></button>
+        <button type="button" className={styles.pick} onClick={() => { setYear(Number(value.slice(0, 4))); setOpen(true); }} aria-label={`${month(value)}, ${t.home.chooseMonth}`}>
+          <strong>{month(value)} <HiOutlineChevronDown aria-hidden /></strong>{status && <small>{status}</small>}
+        </button>
+        <button type="button" className={styles.arrow} onClick={() => onChange(addMonths(value, 1))} aria-label={t.home.nextMonth}><HiOutlineChevronRight /></button>
       </div>
       <Sheet open={open} onClose={() => setOpen(false)} title={t.home.chooseMonth}>
         <div className={styles.yearBar}>

@@ -1,10 +1,10 @@
 .page { display:flex; flex-direction:column; gap:22px; }
-.hero { display:grid; gap:18px; padding:24px; border-radius:var(--radius-lg); background:var(--chrome); color:var(--chrome-ink); box-shadow:var(--shadow-float); }
+.hero { display:grid; gap:18px; padding:24px; border-radius:var(--radius-lg); background:var(--chrome); color:var(--chrome-ink); box-shadow:var(--shadow-card); }
 .heroTop { display:grid; gap:4px; }
 .heroLabel { color:var(--chrome-ink-2); font-size:13px; font-weight:600; }
 .heroTotal { font-size:clamp(38px,9vw,54px); font-weight:700; letter-spacing:-.045em; line-height:1.08; }
 .progressRow { display:flex; align-items:center; gap:14px; max-width:620px; }
-.track { flex:1; height:12px; overflow:hidden; border-radius:99px; background:var(--chrome-2); }
+.track { flex:1; height:8px; overflow:hidden; border-radius:99px; background:var(--chrome-2); }
 .fill { height:100%; border-radius:99px; background:#5fb0ea; transform-origin:left; transition:transform .5s ease; }
 .percent { min-width:42px; color:var(--chrome-ink); font-size:15px; font-weight:700; text-align:right; }
 .tiles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
@@ -15,37 +15,35 @@
 .tileAmount { font-size:clamp(20px,5vw,27px); font-weight:700; letter-spacing:-.035em; }
 .older { margin:-4px 0 0; color:var(--chrome-ink-2); font-size:13px; font-weight:600; }
 .section { min-width:0; overflow:hidden; border-radius:var(--radius-lg); background:var(--surface); box-shadow:var(--shadow-card); }
-.sectionHead { display:flex; align-items:center; gap:9px; margin:0; min-height:56px; padding:12px 18px; border-bottom:1px solid var(--line); font-size:16px; font-weight:700; letter-spacing:-.015em; }
+.sectionHead { display:flex; align-items:center; gap:9px; margin:0; min-height:56px; padding:14px 18px 6px; font-size:16px; font-weight:700; letter-spacing:-.015em; }
 
 .owesGrid { display:grid; grid-template-columns:minmax(0,1fr); }
-.card { display:flex; flex-direction:column; min-width:0; }
-.cardTop { display:flex; align-items:center; gap:12px; min-width:0; padding:16px 18px 0; }
+.card { display:grid; gap:14px; min-width:0; padding:16px 18px; }
+.cardTop { display:flex; align-items:center; gap:12px; min-width:0; }
 
 .badge { display:grid; place-items:center; flex:none; width:46px; height:46px; border-radius:14px; background:var(--primary-soft); color:var(--primary); font-size:19px; font-weight:700; }
 .cardText { flex:1; min-width:0; display:grid; gap:1px; }
-.cardTitle { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:18px; font-weight:700; letter-spacing:-.02em; }
+.cardTitle { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:17px; font-weight:700; letter-spacing:-.02em; }
 .cardSub { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--ink-2); font-size:13px; }
-.cardBody { flex:1; display:flex; flex-direction:column; gap:14px; padding:16px 18px 18px; }
-.amountRow { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:10px; }
-.amount { display:grid; gap:2px; color:var(--ink-3); font-size:12px; font-weight:700; }
-.amount strong { color:var(--ink); font-size:32px; font-weight:700; letter-spacing:-.04em; line-height:1.05; }
-.tags { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:6px; }
-.tag { padding:5px 11px; border-radius:99px; background:var(--neutral-bg); color:var(--neutral); font-size:12px; font-weight:700; }
-.tagLate { background:var(--due-bg); color:var(--due); }
-.actions { display:flex; align-items:center; gap:8px; margin-top:auto; }
-.iconAction { display:grid; place-items:center; flex:none; width:46px; height:46px; border:1px solid var(--line); border-radius:14px; color:var(--primary); font-size:20px; }
-.whatsapp { color:var(--whatsapp); }
+.amount { flex:none; display:grid; justify-items:end; gap:3px; }
+.amount strong { font-size:21px; font-weight:700; letter-spacing:-.03em; line-height:1.15; }
+.actions { display:flex; align-items:center; gap:8px; }
+.iconAction { display:grid; place-items:center; flex:none; width:46px; height:46px; border-radius:14px; background:var(--primary-soft); color:var(--primary); font-size:20px; }
+.whatsapp { background:var(--paid-bg); color:var(--whatsapp); }
 .disabled { background:var(--neutral-bg); color:var(--ink-3); opacity:.6; }
-.receive { flex:1; min-height:46px; }
+.when { color:var(--ink-3); font-size:12px; font-weight:600; }
+.whenLate { color:var(--due); }
+.send { flex:1; min-height:46px; padding:0 10px; }
+.receive { flex:1.2; min-height:46px; padding:0 10px; }
 .roomCards { margin:0; padding:0; list-style:none; }
-.roomCard { display:flex; flex-direction:column; gap:10px; padding:16px 18px; transition:background .16s ease; }
+.roomCard { display:flex; flex-direction:column; gap:8px; padding:16px 18px; transition:background .16s ease; }
 .roomCard:active { background:var(--surface-hover); }
 .roomHead { display:flex; align-items:center; gap:12px; min-width:0; }
 .roomIcon { display:grid; place-items:center; flex:none; width:46px; height:46px; border-radius:14px; background:var(--neutral-bg); color:var(--neutral); font-size:22px; }
 .paidIcon { background:var(--paid-bg); color:var(--paid); }
-.paidTotal { flex:none; color:var(--paid); font-size:20px; font-weight:700; letter-spacing:-.02em; }
+.paidTotal { flex:none; font-size:18px; font-weight:700; letter-spacing:-.02em; }
 
-.roomCta { display:flex; align-items:center; justify-content:center; gap:8px; min-height:44px; border:1px solid var(--line); border-radius:14px; color:var(--primary); font-size:14px; font-weight:700; }
+.roomCta { display:flex; align-items:center; justify-content:center; gap:8px; min-height:46px; border-radius:14px; background:var(--primary-soft); color:var(--primary); font-size:14px; font-weight:700; }
 .billList { margin:0; padding:0; list-style:none; }
 .billItem { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; min-width:0; padding:16px 18px; }
 .billHead { display:flex; align-items:center; gap:12px; min-width:0; }
@@ -60,7 +58,7 @@
 .totalPaid { color:var(--paid); }
 .owesGrid > * + *,.roomCards > * + *,.billList > * + * { border-top:1px solid var(--line-soft); }
 .roomCard .cardSub { white-space:normal; }
-.meta { color:var(--ink-3); font-size:13px; font-weight:600; }
+.meta { padding-left:58px; color:var(--ink-3); font-size:13px; }
 .columns,.column { display:flex; flex-direction:column; gap:22px; min-width:0; }
 /* With the sidebar showing: the same light summary strip at every width. */
 @media (min-width:900px) {
@@ -82,15 +80,7 @@
 /* Computers: dues on the left and settled and empty rooms beside them. */
 @media (min-width:1040px) {
   .columns { display:grid; grid-template-columns:minmax(0,1fr) 300px; align-items:start; gap:16px; }
-  .card { display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"head amount" "actions send"; align-items:center; gap:12px 16px; padding:16px 18px; }
-  .cardTop { grid-area:head; min-height:0; padding:0; border:0; }
-  .cardBody { display:contents; }
-  .amountRow { grid-area:amount; flex-direction:column; align-items:flex-end; gap:6px; }
-  .amount { justify-items:end; }
-  .amount strong { font-size:24px; }
-  .actions { grid-area:actions; margin:0; }
-  .receive { flex:1; max-width:220px; }
-  .send { grid-area:send; min-height:46px; }
+  .send,.receive { flex:none; min-width:150px; }
 }
 @media (max-width:540px) { .hero { padding:20px; } }
 @media (prefers-reduced-motion:reduce) { .fill,.roomCard { transition:none; } }

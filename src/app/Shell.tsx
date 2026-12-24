@@ -47,7 +47,6 @@ export function Shell({ route, title, back, backInApp, action, children }: Shell
                 onClick={backInApp ? (e) => { if (canGoBackInApp()) { e.preventDefault(); history.back(); } } : undefined}><HiOutlineArrowLeft /></a>
             )}
             <div className={styles.titleWrap}>
-              {route.name === "home" && <span className={styles.context}>{t.home.headerHint}</span>}
               <h1 className={styles.pageTitle}>{title}</h1>
             </div>
             <div className={styles.action}>{action}<span className={styles.headerAdd}><CreateHub /></span></div>
