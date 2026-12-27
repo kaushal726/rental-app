@@ -77,10 +77,26 @@
   .fill { background:var(--primary); }
   .percent { color:var(--ink); }
 }
-/* Computers: dues on the left and settled and empty rooms beside them. */
-@media (min-width:1040px) {
-  .columns { display:grid; grid-template-columns:minmax(0,1fr) 300px; align-items:start; gap:16px; }
-  .send,.receive { flex:none; min-width:150px; }
+.columns { container-type:inline-size; }
+@container (min-width:760px) {
+  .card {
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:center;
+    gap:24px;
+  }
+  .send,.receive { flex:none; min-width:112px; }
+  .cardTitle,.cardSub { white-space:normal; overflow-wrap:anywhere; }
+  .roomCards,.billList {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .roomCards > li,.billList > li { min-width:0; }
+  .roomCards > li:nth-child(2),.billList > li:nth-child(2) { border-top:0; }
+  .roomCards > li:nth-child(even),.billList > li:nth-child(even) { border-inline-start:1px solid var(--line-soft); }
+  .roomCards > li:only-child,.billList > li:only-child { grid-column:1 / -1; }
+  .roomCard { height:100%; gap:4px; }
+  .roomHead { align-items:flex-start; }
+  .billItem { align-content:start; }
 }
 @media (max-width:540px) { .hero { padding:20px; } }
 @media (prefers-reduced-motion:reduce) { .fill,.roomCard { transition:none; } }
