@@ -4,3 +4,28 @@
 .link, .primaryLink { display:flex; align-items:center; justify-content:center; gap:8px; min-height:48px; border:1px solid var(--line-strong); border-radius:14px; font-size:15px; font-weight:700; }
 .primaryLink { border-color:var(--primary); background:var(--primary); color:var(--on-primary); }
 .notice { display:grid; gap:14px; justify-items:center; padding:24px 8px; text-align:center; color:var(--ink-2); }
+
+.actions input { min-width:0; width:100%; min-height:44px; }
+.page { display:grid; place-items:center; min-height:100svh; padding:20px; }
+.card {
+  width:min(100%, 390px);
+  min-width:0;
+  padding:32px 24px;
+  border:1px solid var(--line);
+  border-radius:24px;
+  background:var(--surface);
+  text-align:center;
+  box-shadow:var(--shadow-card);
+}
+.card p { margin:0; color:var(--ink-2); font-size:14px; }
+.card h1 { margin:6px 0; font-size:clamp(30px, 8vw, 40px); letter-spacing:-.04em; overflow-wrap:anywhere; }
+.payee { overflow-wrap:anywhere; }
+.card .primaryLink { margin-top:24px; }
+.card .primaryLink:hover { background:var(--primary-hover); }
+.qr { display:block; width:min(240px, 100%); margin:20px auto 8px; border-radius:16px; }
+
+@media (min-width:768px) {
+  .actions { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  .actions > :first-child:nth-last-child(3), .actions input { grid-column:1 / -1; }
+  .preview { max-width:clamp(280px, 31dvh, 420px); }
+}

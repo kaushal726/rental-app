@@ -6,7 +6,7 @@
  * In the bill tabs, Units, Electric charge and Total are row formulas the script writes;
  * every other column is plain data.
  *
- * Every request must carry the access key stored in Script Properties (ACCESS_KEY):
+ * Every owner request must carry the access key stored in Script Properties (ACCESS_KEY):
  * the sheet holds Aadhaar and phone numbers, so the web-app URL alone must not be enough.
  * (View-only phones are a switch in the app's Settings, not a separate key.)
  * Setup: see README.md, "Google Sheet backend".
@@ -65,7 +65,10 @@ function doPost(e) {
   return respond_(() => {
     resetCache_();
     const body = JSON.parse(e.postData.contents);
+    // A public link can only read one signed payment snapshot. Never return load_() here.
+    if (body.action === "viewPayment") return viewPayment_(body.token);
     checkAccessKey_(body.key);
+    if (body.action === "preparePayment") return withLock_(() => paymentSnapshot_(body.stayId));
     const handler = ACTIONS[body.action];
     if (!handler) fail_("unknown_action", "Unknown action");
     return withLock_(() => {
@@ -455,4 +458,42 @@ function headersOf_(sheet, tab) {
   }
   CHECKED_[tab] = true;
   return expected;
+}
+
+// Bind the link to the outstanding bills and payee without storing links in the Sheet.
+function paymentMac_(value) {
+  const key = PropertiesService.getScriptProperties().getProperty(ACCESS_KEY_PROPERTY);
+  if (!key) fail_("no_key", "Unavailable");
+  const bytes = Utilities.computeHmacSha256Signature("payment-v1:" + value, key);
+  return Utilities.base64EncodeWebSafe(bytes).replace(/=+$/, "");
+}
+
+function viewPayment_(token) {
+  if (typeof token !== "string" || !/^[A-Za-z0-9_-]{1,80}\.[a-zA-Z0-9_-]{43}\.[a-zA-Z0-9_-]{43}$/.test(token)) {
+    fail_("invalid_link", "Unavailable");
+  }
+  const [stayId, digest, signature] = token.split(".");
+  if (paymentMac_(stayId + "." + digest) !== signature) fail_("invalid_link", "Unavailable");
+  return withLock_(() => {
+    const snapshot = paymentSnapshot_(stayId);
+    if (snapshot.token !== token) fail_("invalid_link", "Unavailable");
+    return snapshot;
+  });
+}
+
+function paymentSnapshot_(stayId) {
+  if (typeof stayId !== "string" || !/^[A-Za-z0-9_-]{1,80}$/.test(stayId)) fail_("invalid_link", "Unavailable");
+  const settings = readTab_("settings").map(row => row.record);
+  const setting = key => (settings.find(row => row.Key === key) || {}).Value || "";
+  const account = {id: setting("upiId"), name: setting("upiName")};
+  const bills = readTab_("bills").map(row => row.record)
+    .filter(b => b.StayId === stayId && (b["Rent status"] === "Due" || b["Electric status"] === "Due"))
+    .sort((a, b) => a.Month.localeCompare(b.Month));
+  if (!account.id || !bills.length) fail_("invalid_link", "Unavailable");
+  const digest = paymentMac_(JSON.stringify([stayId, account, bills]));
+  const payload = stayId + "." + digest;
+  // Explicit allowlist: no names, room details, notes or access key.
+  const fields = ["Month", "Rent", "Meter reading", "Previous reading", "Rate", "Rent status", "Electric status"];
+  const items = bills.map(b => Object.fromEntries(fields.map(field => [field, b[field]])));
+  return {token: payload + "." + paymentMac_(payload), account, items};
 }

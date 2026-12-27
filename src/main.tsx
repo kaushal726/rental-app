@@ -1,5 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { PaymentPage } from "./features/billing-share/PaymentPage";
 import { App } from "./app/App";
 import { setUpInstall } from "./app/install";
 import { setUpTheme } from "./app/theme";
@@ -12,6 +13,6 @@ setUpInstall();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <App />
+    {new URLSearchParams(location.search).has("pay") ? <PaymentPage /> : <App />}
   </StrictMode>,
 );
