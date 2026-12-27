@@ -3,8 +3,6 @@
 import qrcode from "qrcode-generator";
 
 export interface BillPicture {
-  room: string;
-  names: string;
   months: { title: string; total: string; lines: [string, string][] }[];
   totalLabel: string;
   total: string;
@@ -17,7 +15,7 @@ const WIDTH = 1080;
 const MARGIN = 72;
 const INNER = WIDTH - MARGIN * 2;
 const QR_SIZE = 560;
-const HEADER_HEIGHT = 250;
+const TOP_PADDING = 64;
 const MONTH_TITLE_HEIGHT = 84;
 const LINE_HEIGHT = 60;
 const MONTH_GAP = 36;
@@ -25,7 +23,6 @@ const TOTAL_HEIGHT = 190;
 const FONT = 'system-ui, -apple-system, "Noto Sans Devanagari", sans-serif';
 const INK = "#17202b";
 const MUTED = "#667180";
-const DARK = "#1f2a37";
 const SOFT = "#eef0f3";
 
 function monthHeight(month: BillPicture["months"][number]): number {
@@ -57,18 +54,13 @@ export function drawBill(bill: BillPicture): Promise<Blob> {
   const canvas = document.createElement("canvas");
   const monthsHeight = bill.months.reduce((sum, month) => sum + monthHeight(month), 0);
   canvas.width = WIDTH;
-  canvas.height = HEADER_HEIGHT + 48 + monthsHeight + TOTAL_HEIGHT + QR_SIZE + 240;
+  canvas.height = TOP_PADDING + monthsHeight + TOTAL_HEIGHT + QR_SIZE + 240;
   const ctx = canvas.getContext("2d");
   if (!ctx) return Promise.reject(new Error("canvas"));
 
   ctx.fillStyle = "#ffffff";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = DARK;
-  ctx.fillRect(0, 0, WIDTH, HEADER_HEIGHT);
-  write(ctx, bill.room, MARGIN, 120, 68, "#ffffff", 700);
-  write(ctx, bill.names, MARGIN, 188, 36, "#bcc6d2");
-
-  let y = HEADER_HEIGHT + 48;
+  let y = TOP_PADDING;
   for (const month of bill.months) {
     write(ctx, month.title, MARGIN, y + 44, 42, INK, 700);
     write(ctx, month.total, WIDTH - MARGIN, y + 44, 42, INK, 700, "right");
