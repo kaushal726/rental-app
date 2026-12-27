@@ -189,7 +189,7 @@ function OwesCard({ row, onGenerate }: { row: OwesRow; onGenerate: (bill: Bill) 
           </Button>
         )}
       </div>
-      {sending && <SendBillSheet room={view.room.Room} tenants={tenants} bills={dueBills} onClose={() => setSending(false)} />}
+      {sending && <SendBillSheet room={view.room.Room} bills={dueBills} onClose={() => setSending(false)} />}
     </article>
   );
 }

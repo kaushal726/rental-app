@@ -108,7 +108,7 @@ export function RoomPage({ roomId }: { roomId: string }) {
         </>
       )}
 
-      {open?.kind === "send" && active && <SendBillSheet room={room.Room} tenants={active.tenants} bills={dueBills} onClose={close} />}
+      {open?.kind === "send" && active && <SendBillSheet room={room.Room} bills={dueBills} onClose={close} />}
       {open?.kind === "bill" && active && <BillSheet stayId={active.stay.StayId} room={room} stayBills={active.bills} bill={open.bill} onClose={close} />}
       {open?.kind === "tenant" && active && <TenantSheet stayId={active.stay.StayId} roomName={room.Room} onClose={close} />}
       {open?.kind === "start" && <StartStaySheet room={room} onClose={close} />}
