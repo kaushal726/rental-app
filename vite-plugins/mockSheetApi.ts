@@ -39,6 +39,8 @@ export function loadAppsScript(codePath: string, spreadsheet: FakeSpreadsheet, a
       createTextOutput: (text: string) => ({ text, setMimeType() { return this; } }),
     },
     Utilities: {
+      computeHmacSha256Signature: (value: string, key: string) => crypto.createHmac("sha256", key).update(value).digest(),
+      base64EncodeWebSafe: (bytes: Buffer) => bytes.toString("base64url"),
       getUuid: () => crypto.randomUUID(),
       formatDate: (d: Date, tz: string) => d.toLocaleDateString("en-CA", { timeZone: tz }),
     },

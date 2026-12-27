@@ -64,7 +64,7 @@ export interface Strings {
   move: { title: Text; endMonth: Text; message: Fn<[string]>; confirm: Text; moved: Text };
   roomSettings: { title: Text; roomName: Text; electricRate: Text; dueDay: Text; notes: Text; saved: Text };
   history: { emptyTitle: Text; emptyText: Text; range: Fn<[string, string]>; billsCount: Fn<[number]>; notFound: Text; readOnly: Text };
-  send: Record<"button" | "title" | "share" | "save" | "currentReading" | "noUpi" | "openSettings" | "failed" | "scan" | "total" | "upiLabel" | "upiIdLabel" | "upiNameLabel" | "upiHint" | "upiInvalid" | "upiSaved" | "upiAdd" | "preview", Text>;
+  send: Record<"button" | "title" | "share" | "save" | "pay" | "copy" | "copied" | "unavailable" | "currentReading" | "noUpi" | "openSettings" | "failed" | "scan" | "total" | "upiLabel" | "upiIdLabel" | "upiNameLabel" | "upiHint" | "upiInvalid" | "upiSaved" | "upiAdd" | "preview", Text>;
   settings: {
     language: Text; security: Text; lockNow: Text; pinOffText: Text; pinOnText: Text; setPin: Text; removePin: Text; pinSet: Text; pinRemoved: Text; connection: Text; connected: Text; disconnect: Text;
     disconnectTitle: Text; disconnectMessage: Text; openSheet: Text; reload: Text; reloaded: Text;
@@ -192,8 +192,9 @@ export const en: Strings = {
     range: (a, b) => `${a} – ${b}`, billsCount: (n) => (n === 1 ? "1 bill" : `${n} bills`), notFound: "This stay isn't in History.", readOnly: "Past stay: read only",
   },
   send: {
-    button: "Send bill", title: "Send bill", share: "Share image", save: "Save image", currentReading: "Current reading", preview: "Bill preview",
-    noUpi: "Save your UPI ID in Settings first, so the bill can carry a payment QR code.", openSettings: "Open Settings", failed: "The bill image could not be made.",
+    button: "Send bill", title: "Send bill", share: "Share image and link", save: "Save image", currentReading: "Current reading", preview: "Bill preview",
+    noUpi: "Save your UPI ID in Settings first, so the bill can carry a payment QR code.", openSettings: "Open Settings", failed: "Unable to prepare this payment.",
+    pay: "Pay via UPI", copy: "Copy payment link", copied: "Link copied", unavailable: "This link is unavailable.",
     scan: "Scan with any UPI app to pay", total: "Total to pay",
     upiLabel: "UPI for bills", upiIdLabel: "UPI ID or UPI link", upiNameLabel: "Name shown to the payer", upiHint: "For example name@bank. Every bill gets a QR code for this account with the amount filled in.", upiInvalid: "Enter a valid UPI ID.", upiSaved: "UPI saved", upiAdd: "Add UPI",
   },
@@ -321,8 +322,9 @@ export const hi: Strings = {
     range: (a, b) => `${a} – ${b}`, billsCount: (n) => `${n} बिल`, notFound: "यह रिकॉर्ड पुराने किरायेदारों में नहीं है।", readOnly: "पुराना रिकॉर्ड: सिर्फ़ देखने के लिए",
   },
   send: {
-    button: "बिल भेजें", title: "बिल भेजें", share: "फ़ोटो शेयर करें", save: "फ़ोटो सेव करें", currentReading: "मौजूदा रीडिंग", preview: "बिल की झलक",
-    noUpi: "पहले सेटिंग में अपना UPI ID सेव करें, ताकि बिल पर पेमेंट QR कोड आ सके।", openSettings: "सेटिंग खोलें", failed: "बिल की फ़ोटो नहीं बन सकी।",
+    button: "बिल भेजें", title: "बिल भेजें", share: "फ़ोटो और लिंक शेयर करें", save: "फ़ोटो सेव करें", currentReading: "मौजूदा रीडिंग", preview: "बिल की झलक",
+    noUpi: "पहले सेटिंग में अपना UPI ID सेव करें, ताकि बिल पर पेमेंट QR कोड आ सके।", openSettings: "सेटिंग खोलें", failed: "भुगतान तैयार नहीं हो सका।",
+    pay: "UPI से भुगतान करें", copy: "भुगतान लिंक कॉपी करें", copied: "लिंक कॉपी हो गया", unavailable: "यह लिंक उपलब्ध नहीं है।",
     scan: "पैसे देने के लिए किसी भी UPI ऐप से स्कैन करें", total: "कुल देना है",
     upiLabel: "बिल के लिए UPI", upiIdLabel: "UPI ID या UPI लिंक", upiNameLabel: "पैसे देने वाले को दिखने वाला नाम", upiHint: "जैसे name@bank। हर बिल पर इस खाते का QR कोड रकम के साथ आएगा।", upiInvalid: "सही UPI ID डालें।", upiSaved: "UPI सेव हो गया", upiAdd: "UPI जोड़ें",
   },

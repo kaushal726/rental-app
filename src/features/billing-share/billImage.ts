@@ -50,6 +50,18 @@ function drawQr(ctx: CanvasRenderingContext2D, link: string, left: number, top: 
   }
 }
 
+export function paymentQr(link: string): string {
+  const canvas = document.createElement("canvas");
+  const margin = 64;
+  canvas.width = canvas.height = QR_SIZE + 2 * margin;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("canvas");
+  ctx.fillStyle = "#fff";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  drawQr(ctx, link, margin, margin);
+  return canvas.toDataURL();
+}
+
 export function drawBill(bill: BillPicture): Promise<Blob> {
   const canvas = document.createElement("canvas");
   const monthsHeight = bill.months.reduce((sum, month) => sum + monthHeight(month), 0);

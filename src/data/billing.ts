@@ -8,6 +8,8 @@
 import { addMonths, compareMonths, currentMonth } from "./months";
 import type { Bill, MonthKey, PaymentStatus, Room } from "./types";
 
+export type BillCharges = Pick<Bill, "Rent" | "Meter reading" | "Previous reading" | "Rate" | "Rent status" | "Electric status">;
+
 export interface BillAmounts {
   units: number | null;
   charge: number | null;
@@ -32,7 +34,7 @@ export function readingWentDown(bill: Pick<Bill, "Meter reading" | "Previous rea
 }
 
 /** Electricity is marked Due but can't be worked out yet: the meter reading is missing. */
-export function readingPending(bill: Bill): boolean {
+export function readingPending(bill: BillCharges): boolean {
   return bill["Electric status"] === "Due" && billAmounts(bill).charge === null;
 }
 
@@ -48,7 +50,7 @@ export function paidVersion(bill: Bill): Bill {
 }
 
 /** What is still owed on a bill: the parts marked Due. */
-export function amountDue(bill: Bill): number {
+export function amountDue(bill: BillCharges): number {
   const { charge } = billAmounts(bill);
   return (bill["Rent status"] === "Due" ? bill.Rent ?? 0 : 0) + (bill["Electric status"] === "Due" ? charge ?? 0 : 0);
 }
