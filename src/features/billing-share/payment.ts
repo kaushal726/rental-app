@@ -49,8 +49,7 @@ export async function prepareLink(stayId: string, expected: NonNullable<ReturnTy
       !actual.owed.every((item, index) => sameCharges(item, expected.owed[index]))) {
     throw new Error("Bill changed");
   }
-  const url = new URL(import.meta.env.BASE_URL, location.origin);
-  url.search = "?pay";
+  const url = new URL(import.meta.env.BASE_URL + "pay/", location.origin);
   url.hash = token;
   return url.href;
 }

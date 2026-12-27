@@ -27,6 +27,16 @@ export function pagesFallback(options: Options): Plugin {
         const index = bundle["index.html"];
         if (index?.type !== "asset") throw new Error("pagesFallback: index.html missing from the bundle");
         this.emitFile({ type: "asset", fileName: "404.html", source: index.source });
+        // Serve the payment route directly so messaging apps see a useful preview without the private fragment.
+        const title = options.appName + " | Pay via UPI";
+        const description = "Review your bill amount and pay with your UPI app.";
+        const payment = String(index.source)
+          .replace("<title>" + options.appName + "</title>", "<title>" + title + "</title>")
+          .replace(options.description, description)
+          .replace("</head>", `<meta property="og:title" content="${title}" />
+    <meta property="og:description" content="${description}" />
+  </head>`);
+        this.emitFile({ type: "asset", fileName: "pay/index.html", source: payment });
       },
     },
   };

@@ -68,7 +68,7 @@ function doPost(e) {
     // A public link can only read one signed payment snapshot. Never return load_() here.
     if (body.action === "viewPayment") return viewPayment_(body.token);
     checkAccessKey_(body.key);
-    if (body.action === "preparePayment") return withLock_(() => paymentSnapshot_(body.stayId));
+    if (body.action === "preparePayment") return withLock_(() => preparePayment_(body.stayId));
     const handler = ACTIONS[body.action];
     if (!handler) fail_("unknown_action", "Unknown action");
     return withLock_(() => {
@@ -468,7 +468,36 @@ function paymentMac_(value) {
   return Utilities.base64EncodeWebSafe(bytes).replace(/=+$/, "");
 }
 
-function viewPayment_(token) {
+// Keep one short reference per stay. Only the owner can create or replace it.
+const PAYMENT_LINK_PREFIX = "payment.link.";
+const PAYMENT_STAY_PREFIX = "payment.stay.";
+const PAYMENT_CODE = /^[A-Za-z0-9_-]{22}$/;
+
+function preparePayment_(stayId) {
+  const snapshot = paymentSnapshot_(stayId);
+  const properties = PropertiesService.getScriptProperties();
+  const stayKey = PAYMENT_STAY_PREFIX + stayId;
+  const previous = properties.getProperty(stayKey);
+  let code = previous;
+  if (!previous || properties.getProperty(PAYMENT_LINK_PREFIX + previous) !== snapshot.token) {
+    // Encode all 16 UUID bytes without padding for a compact URL fragment.
+    const bytes = Utilities.getUuid().replace(/-/g, "").match(/../g).map(hex => {
+      const byte = parseInt(hex, 16);
+      return byte > 127 ? byte - 256 : byte;
+    });
+    code = Utilities.base64EncodeWebSafe(bytes).replace(/=+$/, "");
+    if (!PAYMENT_CODE.test(code) || properties.getProperty(PAYMENT_LINK_PREFIX + code)) fail_("invalid_link", "Unavailable");
+    properties.setProperties({[PAYMENT_LINK_PREFIX + code]: snapshot.token, [stayKey]: code});
+    if (previous) properties.deleteProperty(PAYMENT_LINK_PREFIX + previous);
+  }
+  return Object.assign(snapshot, {token: code});
+}
+
+function viewPayment_(reference) {
+  // Previously shared links carry the full signed token directly.
+  const token = typeof reference === "string" && PAYMENT_CODE.test(reference)
+    ? PropertiesService.getScriptProperties().getProperty(PAYMENT_LINK_PREFIX + reference)
+    : reference;
   if (typeof token !== "string" || !/^[A-Za-z0-9_-]{1,80}\.[a-zA-Z0-9_-]{43}\.[a-zA-Z0-9_-]{43}$/.test(token)) {
     fail_("invalid_link", "Unavailable");
   }
@@ -477,7 +506,7 @@ function viewPayment_(token) {
   return withLock_(() => {
     const snapshot = paymentSnapshot_(stayId);
     if (snapshot.token !== token) fail_("invalid_link", "Unavailable");
-    return snapshot;
+    return Object.assign(snapshot, {token: reference});
   });
 }
 

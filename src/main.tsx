@@ -11,8 +11,11 @@ document.documentElement.lang = getLanguage();
 setUpTheme();
 setUpInstall();
 
+const isPayment = location.pathname === import.meta.env.BASE_URL + "pay/" ||
+  new URLSearchParams(location.search).has("pay");
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    {new URLSearchParams(location.search).has("pay") ? <PaymentPage /> : <App />}
+    {isPayment ? <PaymentPage /> : <App />}
   </StrictMode>,
 );

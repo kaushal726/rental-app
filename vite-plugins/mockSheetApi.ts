@@ -31,6 +31,8 @@ export function loadAppsScript(codePath: string, spreadsheet: FakeSpreadsheet, a
     PropertiesService: {
       getScriptProperties: () => ({
         getProperty: (k: string) => properties.get(k) ?? null,
+        setProperties: (values: Record<string, string>) => Object.entries(values).forEach(([k, v]) => properties.set(k, v)),
+        deleteProperty: (k: string) => void properties.delete(k),
         setProperty: (k: string, v: string) => void properties.set(k, v),
       }),
     },
@@ -40,7 +42,7 @@ export function loadAppsScript(codePath: string, spreadsheet: FakeSpreadsheet, a
     },
     Utilities: {
       computeHmacSha256Signature: (value: string, key: string) => crypto.createHmac("sha256", key).update(value).digest(),
-      base64EncodeWebSafe: (bytes: Buffer) => bytes.toString("base64url"),
+      base64EncodeWebSafe: (bytes: Buffer | number[]) => Buffer.from(bytes).toString("base64url"),
       getUuid: () => crypto.randomUUID(),
       formatDate: (d: Date, tz: string) => d.toLocaleDateString("en-CA", { timeZone: tz }),
     },
