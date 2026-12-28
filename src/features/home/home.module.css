@@ -100,3 +100,15 @@
 }
 @media (max-width:540px) { .hero { padding:20px; } }
 @media (prefers-reduced-motion:reduce) { .fill,.roomCard { transition:none; } }
+
+@media (width < 900px) {
+  :global(:root[data-theme="light"]) .hero {
+    --chrome: var(--surface);
+    --chrome-2: var(--surface-sunken);
+    --chrome-ink: var(--ink);
+    --chrome-ink-2: var(--ink-2);
+  }
+  :global(:root[data-theme="light"]) .fill { background:var(--primary); }
+  :global(:root[data-theme="light"]) .tileIn { background:var(--paid-bg); color:var(--paid); }
+  :global(:root[data-theme="light"]) .tileLeft { background:var(--due-bg); color:var(--due); }
+}

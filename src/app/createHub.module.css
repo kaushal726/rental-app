@@ -14,3 +14,6 @@
 .choice > svg { flex:none; color:var(--ink-3); }
 .back { justify-self:start; min-height:44px; padding:0 8px; border:0; background:none; color:var(--primary); font-weight: 600; }
 .empty { margin:8px 0 18px; color:var(--ink-2); }
+
+:global(:root[data-theme="light"]) .trigger { background:var(--primary); color:var(--on-primary); }
+:global(:root[data-theme="light"]) .trigger:hover { background:var(--primary-hover); }

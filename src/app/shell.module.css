@@ -31,10 +31,21 @@
   .sidebarAdd { padding:10px 12px; border-top:1px solid var(--chrome-2); }
   .sidebarAdd > * { width:100%; }
   .headerAdd,.tabbar { display:none; }
-  /* A light page bar, so it reads apart from the dark sidebar. */
+  /* Desktop page bar */
   .top { background:var(--surface); color:var(--ink); border-bottom:1px solid var(--line); }
   .back { color:var(--ink); }
   .top :focus-visible { outline-color:var(--primary); }
   .main { padding-bottom:64px; }
 }
 @media (max-width:420px) { .topInner { padding:8px 16px; } .main { padding:19px 15px calc(var(--tabbar-height) + var(--safe-bottom) + 28px); } }
+
+:global(:root[data-theme="light"]) .top,
+:global(:root[data-theme="light"]) .sidebar {
+  --chrome: var(--surface);
+  --chrome-2: var(--surface-sunken);
+  --chrome-ink: var(--ink);
+  --chrome-ink-2: var(--ink-2);
+}
+:global(:root[data-theme="light"]) .top { box-shadow:inset 0 -1px var(--line); }
+:global(:root[data-theme="light"]) .sidebar { box-shadow:inset -1px 0 var(--line); }
+:global(:root[data-theme="light"]) .topTab.active { background:var(--primary-soft); color:var(--primary); }
