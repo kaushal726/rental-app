@@ -19,17 +19,14 @@ interface QuickBillProps {
   room: Room;
   stayBills: Bill[];
   targetMonth?: MonthKey;
-  draftReading?: { value: string; change: (value: string) => void };
   /** Opens the full bill form, for changing month, rent or rate. */
   onFullForm: () => void;
 }
 
-export function QuickBill({ stayId, room, stayBills, targetMonth, draftReading, onFullForm }: QuickBillProps) {
+export function QuickBill({ stayId, room, stayBills, targetMonth, onFullForm }: QuickBillProps) {
   const { t, month } = useI18n();
   const { save, busy } = useSave();
-  const [localReading, setLocalReading] = useState("");
-  const reading = draftReading?.value ?? localReading;
-  const setReading = draftReading?.change ?? setLocalReading;
+  const [reading, setReading] = useState("");
   const [error, setError] = useState<string>();
   const next = targetMonth ? billDefaultsForMonth(stayBills, room, targetMonth) : nextBillDefaults(stayBills, room);
   const value = parseNumberInput(reading);

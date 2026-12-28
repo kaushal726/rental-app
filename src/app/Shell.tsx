@@ -9,7 +9,7 @@ import { canGoBackInApp, href } from "./router";
 import type { Route } from "./routes";
 import styles from "./shell.module.css";
 
-export const TABS: { route: Route; label: keyof Strings["nav"]; icon: ReactNode; matches: Route["name"][] }[] = [
+const TABS: { route: Route; label: keyof Strings["nav"]; icon: ReactNode; matches: Route["name"][] }[] = [
   { route: { name: "home" }, label: "home", icon: <HiOutlineChartBarSquare />, matches: ["home"] },
   { route: { name: "rooms" }, label: "rooms", icon: <HiOutlineSquares2X2 />, matches: ["rooms", "room"] },
   { route: { name: "tenants" }, label: "tenants", icon: <HiOutlineUserGroup />, matches: ["tenants", "tenant"] },
@@ -34,7 +34,11 @@ export function Shell({ route, title, back, backInApp, action, children }: Shell
   const tabs = TABS.map((tab) => ({ ...tab, label: t.nav[tab.label], active: tab.matches.includes(route.name) }));
   return (
     <div className={styles.shell}>
-      <Sidebar route={route}><div className={styles.sidebarAdd}><CreateHub /></div></Sidebar>
+      <aside className={styles.sidebar}>
+        <a href={href({ name: "home" })} className={styles.brand}><img className={styles.brandIcon} src={`${import.meta.env.BASE_URL}icons/icon.svg`} alt="" width={39} height={39} /><span>{APP_NAME}<small>Property ledger</small></span></a>
+        <TopTabs tabs={tabs} />
+        <div className={styles.sidebarAdd}><CreateHub /></div>
+      </aside>
       <div className={styles.workspace}>
         <header className={styles.top}>
           <div className={styles.topInner}>
@@ -72,18 +76,5 @@ function TopTabs({ tabs }: { tabs: { route: Route; label: string; icon: ReactNod
         </a>
       ))}
     </nav>
-  );
-}
-
-
-export function Sidebar({ route, children }: { route: Route; children?: ReactNode }) {
-  const { t } = useI18n();
-  const tabs = TABS.map(tab => ({ ...tab, label: t.nav[tab.label], active: tab.matches.includes(route.name) }));
-  return (
-      <aside className={styles.sidebar}>
-        <a href={href({ name: "home" })} className={styles.brand}><img className={styles.brandIcon} src={`${import.meta.env.BASE_URL}icons/icon.svg`} alt="" width={39} height={39} /><span>{APP_NAME}<small>Property ledger</small></span></a>
-        <TopTabs tabs={tabs} />
-        {children}
-      </aside>
   );
 }
