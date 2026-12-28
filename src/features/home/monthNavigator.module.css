@@ -13,3 +13,9 @@
 .monthGrid button:hover { background:var(--primary-soft); }
 .monthGrid .selected,.monthGrid .selected:hover { background:var(--primary); color:var(--on-primary); }
 .today { width:100%; min-height:45px; margin-top:16px; border:0; border-radius:14px; background:var(--primary-soft); color:var(--primary); font-weight:600; }
+
+.bar { min-height:44px; padding:0; box-shadow:none; gap:0; }
+.arrow { background:none; }
+.pick { padding:0 5px; }
+.pick strong { font-size:15px; font-weight:600; }
+.pick small { font-size:11px; font-weight:400; }

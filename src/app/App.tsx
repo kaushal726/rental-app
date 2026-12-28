@@ -53,7 +53,7 @@ function Screen({ route }: { route: Route }) {
 
   switch (route.name) {
     case "home":
-      return <Shell route={route} title={t.home.title}><HomePage /></Shell>;
+      return <HomePage />;
     case "rooms":
       return <Shell route={route} title={t.nav.rooms}><RoomsPage /></Shell>;
     case "tenants":
